@@ -21,6 +21,35 @@ jobs:
           probe "create-payment invalid + Origin" -X POST -H "Origin: https://caraw.ir" -H "Content-Type: application/json" --data '{}' https://caraw.ir/api/create-payment
           probe "cart item invalid + Origin" -X POST -H "Origin: https://caraw.ir" -H "Content-Type: application/json" --data '{}' https://caraw.ir/api/cart/items
           probe "http root" http://caraw.ir/
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Live studio assets
+        run: |
+          set -u
+          html=$(curl -sS --max-time 25 https://caraw.ir/builder.html)
+          pick() { echo "$html" | grep -Eo "$1" | head -1; }
+          css=$(pick 'css/studio\.css\?v=[A-Za-z0-9.-]+')
+          bjs=$(pick 'js/builder\.js\?v=[A-Za-z0-9.-]+')
+          pjs=$(pick 'js/palette\.js\?v=[A-Za-z0-9.-]+')
+          echo "refs: $css | $bjs | $pjs"
+          for ref in "$css" "$bjs" "$pjs"; do
+            printf '%-42s ' "$ref"
+            curl -sS -o /dev/null -w 'code=%{http_code} type=%{content_type} size=%{size_download}\n' --max-time 25 "https://caraw.ir/$ref" || true
+          done
+          curl -sS --max-time 25 "https://caraw.ir/$bjs" | grep -q 'dataset.finish' \
+            && echo 'OK builder.js paints swatches by surface finish' \
+            || { echo 'FAIL builder.js is stale'; exit 1; }
+          curl -sS --max-time 25 "https://caraw.ir/$pjs" | grep -q 'finishOf' \
+            && echo 'OK palette.js exposes surface finish' \
+            || { echo 'FAIL palette.js is stale'; exit 1; }
+          curl -sS --max-time 25 "https://caraw.ir/$css" | grep -q 'data-finish="glass"' \
+            && echo 'OK studio.css styles glass beads' \
+            || { echo 'FAIL studio.css is stale'; exit 1; }
+          curl -sS --max-time 25 "https://caraw.ir/$bjs" | grep -q 'beads/thumbs' \
+            && { echo 'FAIL palette still points at bead photos'; exit 1; } \
+            || echo 'OK palette has no bead photos'
+
   hosts:
     runs-on: ubuntu-latest
     steps:
