@@ -5,10 +5,9 @@ const path = require("node:path");
 
 const { CARA_PALETTE } = require("../js/palette.js");
 const builderSource = fs.readFileSync(path.join(__dirname, "../js/builder.js"), "utf8");
-const THUMBS = path.join(__dirname, "../img/beads/thumbs");
 
-/* «قرمز شفاف» و «قرمز آجری» با کد رنگی تقریباً یکسان دیده می‌شدند؛
-   پالت استودیو حالا عکس واقعی منجوق را نشان می‌دهد و هر رنگ سطح خودش را دارد. */
+/* «قرمز شفاف» و «قرمز آجری» کد رنگی تقریباً یکسانی دارند؛ تفکیکشان کار سطح
+   منجوق است (شیشه‌ای در برابر تخت)، نه تغییر hex. */
 test("every palette colour exposes a known surface finish", () => {
   const known = new Set(["glass", "matte", "gloss", "satin", "metal", "pearl", "solid"]);
   for (const p of CARA_PALETTE) {
@@ -21,16 +20,9 @@ test("every palette colour exposes a known surface finish", () => {
   );
 });
 
-test("every palette colour has a light bead thumbnail", () => {
-  for (const p of CARA_PALETTE) {
-    const file = path.join(THUMBS, `${p.code}.webp`);
-    assert.ok(fs.existsSync(file), `بندانگشتی ${p.code} نیست`);
-    assert.ok(fs.statSync(file).size < 12 * 1024, `بندانگشتی ${p.code} سنگین است`);
-  }
-});
-
-test("studio swatches render the real bead photo with a colour fallback", () => {
-  assert.match(builderSource, /img\/beads\/thumbs\/\$\{p\.code\}\.webp/);
-  assert.match(builderSource, /b\.classList\.add\("has-photo"\)/);
+test("studio swatches stay colour tiles with a finish, not bead photos", () => {
+  assert.doesNotMatch(builderSource, /img\/beads\/thumbs/);
   assert.match(builderSource, /b\.dataset\.finish = p\.finish/);
 });
+
+

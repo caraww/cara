@@ -7,7 +7,7 @@ const finishOf = (name) =>
   : /مات/.test(name) ? "matte"
   : /ابریشمی/.test(name) ? "satin"
   : /متالیک|نقره/.test(name) ? "metal"
-  : /صدفی/.test(name) ? "pearl"
+  : /صدفی|هفت رنگ/.test(name) ? "pearl"
   : /براق/.test(name) ? "gloss"
   : "solid";
 
