@@ -517,14 +517,8 @@ const wl = list
 const cl = PAL.map(
   (p) => `<a href="${cUrl(p)}" dir="rtl">${p.code} ${esc(p.name)}</a>`,
 ).join("");
-inject(
-  "gallery.html",
-  `${css}<nav class="seo-links" aria-label="صفحه‌ی تک‌تک دستبندها"><h2>صفحه‌ی هر دستبند</h2>${wl}</nav>`,
-);
-inject(
-  "index.html",
-  `${css}<nav class="seo-links" aria-label="لینک‌های مفید"><h2>دستبندها</h2><a href="/gallery.html">همه‌ی دستبندهای منجوقی</a><a href="/starter.html">دستبندهای خوش‌قیمت</a><a href="/name-bracelet.html">دستبند منجوقی اسم</a><h2>راهنما</h2><a href="/size.html">اندازه‌ی مچ</a><a href="/faq.html">سوال‌های پرتکرار</a><a href="/about.html">درباره کارا</a><a href="/blog/">دفتر کارا</a><h2>رنگ‌ها</h2><a href="/colors/">همه‌ی رنگ‌های دلیکای میوکی</a></nav>`,
-);
+inject("gallery.html", null);
+inject("index.html", null);
 for (const f of [
   "builder.html",
   "upload.html",

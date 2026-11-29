@@ -82,6 +82,52 @@
 }
 .sf__contact a bdi { justify-self: start; }
 
+/* Collapsed hub links keep the footer compact and the SEO links out of the page body */
+.sf__links {
+  width: min(1120px, 100%);
+  margin: 24px auto 0;
+  border-block-start: 1px solid rgba(255, 255, 255, .1);
+}
+.sf__links summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 2px;
+  color: var(--sf-gold);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.sf__links summary::-webkit-details-marker { display: none; }
+.sf__links summary::after {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(240, 219, 169, .45);
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 1;
+}
+.sf__links[open] summary::after { content: "−"; }
+.sf__links-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  padding-block: 4px 10px;
+}
+.sf__links-body a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sf-muted);
+  font-size: 13px;
+}
+.sf__links-body a:hover { color: var(--sf-gold); }
+
 /* Secondary links (game / challenge / account) live below the main columns */
 .sf__secondary {
   display: flex;

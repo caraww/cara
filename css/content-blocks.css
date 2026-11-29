@@ -1,0 +1,120 @@
+/* content-blocks.css — shared long-form blocks used by builder, upload and checkout.
+   Extracted from page-level <style> blocks so the same rules are cached once. */
+.seo-text {
+  max-width: 780px;
+  margin: 56px auto 32px;
+  line-height: 1.9;
+  font-size: 15px;
+}
+.seo-text h2 {
+  font-size: 22px;
+  font-weight: 900;
+  margin: 0 0 10px;
+}
+.seo-text .intro {
+  margin: 0 0 22px;
+  opacity: 0.85;
+}
+.faq {
+  display: grid;
+  gap: 10px;
+}
+.faq details {
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  background: rgba(128, 128, 128, 0.07);
+  border-radius: 16px;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.faq details[open] {
+  border-color: #b8975a;
+  background: rgba(184, 151, 90, 0.1);
+}
+@supports (background: color-mix(in srgb, red 10%, transparent)) {
+  .faq details {
+    border-color: color-mix(in srgb, currentColor 14%, transparent);
+    background: color-mix(in srgb, currentColor 4%, transparent);
+  }
+  .faq details[open] {
+    border-color: #b8975a;
+    background: color-mix(in srgb, #b8975a 9%, transparent);
+  }
+}
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: "+";
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #b8975a;
+  color: #fff;
+  font-size: 19px;
+  line-height: 1;
+  transition: transform 0.25s;
+}
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+.faq summary:focus-visible {
+  outline: 2px solid #b8975a;
+  outline-offset: 2px;
+}
+.faq .ans {
+  padding: 0 18px 16px;
+}
+.faq .ans p {
+  margin: 0;
+}
+.faq a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #b8975a;
+  text-underline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq summary::after,
+  .faq details {
+    transition: none;
+  }
+}
+
+/* Checkout gift options */
+.gift-fields {
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin: 4px 0 14px;
+}
+.gift-fields legend {
+  font-weight: 700;
+  padding: 0 6px;
+}
+.gift-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  font-size: 15px;
+}
+.gift-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: #b8975a;
+}
