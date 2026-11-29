@@ -58,7 +58,9 @@
 .sf a {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  min-width: 44px;
   min-height: 44px;
   color: var(--sf-muted);
   font-size: 14.5px;
@@ -78,6 +80,7 @@
   grid-template-columns: auto auto auto;
   align-items: center;
   justify-content: start;
+  min-width: 0;
   gap: 10px;
 }
 .sf__contact a bdi { justify-self: start; }

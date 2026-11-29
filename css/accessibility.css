@@ -4,7 +4,9 @@
   inset-block-start: 12px;
   inset-inline-start: 12px;
   z-index: 10000;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 12px 18px;
   border: 2px solid #b8975a;
   border-radius: 12px;
@@ -60,6 +62,8 @@
     inline-size: 20px;
     block-size: 20px;
   }
+  input[type="range"] { min-height: 44px; }
+  .dl-sound, .bs-fs-btn { min-height: 44px; }
 }
 
 /* Respect the system motion preference for every animation, including the

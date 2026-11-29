@@ -1059,6 +1059,7 @@ try {
   var btn = document.createElement("button");
   btn.type = "button";
   btn.className = "mb-color";
+  btn.setAttribute("aria-label", "انتخاب رنگ‌ها");
   btn.setAttribute("aria-expanded", "false");
   aside.id = aside.id || "mobilePalettePanel";
   btn.setAttribute("aria-controls", aside.id);
