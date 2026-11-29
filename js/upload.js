@@ -82,6 +82,23 @@
     }
   })();
   $("file").addEventListener("change", (e) => { const f = e.target.files[0]; load(f); e.target.value = ""; });
+  const cam = $("cam"), camBtn = $("camBtn");
+  if (camBtn && cam) {
+    camBtn.addEventListener("click", () => cam.click());
+    cam.addEventListener("change", (e) => { const f = e.target.files[0]; load(f); e.target.value = ""; });
+  }
+  /* «ویرایش الگو» و «ادامه سفارش» تا وقتی الگویی ساخته نشده غیرفعال می‌مانند */
+  const actions = [$("editPattern"), $("orderPattern")].filter(Boolean);
+  const syncActions = () => {
+    const on = !out.hidden;
+    actions.forEach((a) => {
+      a.classList.toggle("is-disabled", !on);
+      a.setAttribute("aria-disabled", String(!on));
+      a.tabIndex = on ? 0 : -1;
+    });
+  };
+  new MutationObserver(syncActions).observe(out, { attributes: true, attributeFilter: ["hidden"] });
+  syncActions();
   ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
   ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
   drop.addEventListener("drop", (e) => load(e.dataTransfer.files[0]));

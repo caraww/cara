@@ -197,3 +197,14 @@
   padding-top: 8px;
   border-top: 1px solid rgba(128, 128, 128, .22);
 }
+
+/* Upload: mobile title + camera shortcut + disabled actions */
+.drop__title--mobile { display: none; }
+.drop-camera { display: flex; justify-content: center; margin-top: 10px; }
+.drop-camera .btn { gap: 8px; min-height: 44px; }
+.drop-camera .ic { width: 20px; height: 20px; }
+.btn.is-disabled { opacity: .45; pointer-events: none; filter: grayscale(.3); }
+@media (max-width: 600px) {
+  .drop__title--desktop { display: none; }
+  .drop__title--mobile { display: block; }
+}
