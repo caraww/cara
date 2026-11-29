@@ -1022,7 +1022,7 @@ try {
     const sync = () => {
       mbTotal.textContent = realTotal.textContent.replace(/\s*دونه\s*$/, "");
       const n = S.data.reduce((a, r) => a + r.filter(Boolean).length, 0);
-      if (cfg && n) {
+      if (cfg) {
         const html = "حدود " + priceHTML(Math.round(cfg.baseFee + n * cfg.pricePerBead));
         if (sub) sub.innerHTML = html; if (pTxt) pTxt.innerHTML = html; if (pRow) pRow.hidden = false;
       } else { if (sub) sub.textContent = subDef; }

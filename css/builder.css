@@ -529,8 +529,35 @@
   .sp-head {
     padding: 14px 16px;
   }
+  .tools .tool.ib {
+    flex-direction: column;
+    gap: 2px;
+    width: 52px;
+    min-width: 52px;
+    height: 56px;
+    min-height: 56px;
+    padding: 4px 2px;
+  }
+  .tools .tool.ib .ic {
+    width: 19px;
+    height: 19px;
+  }
   .ib[data-tip]::after {
-    display: none;
+    content: attr(aria-label);
+    position: static;
+    display: block;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    opacity: 1;
+    transform: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1131,7 +1158,6 @@
   }
   .mb-bar .mb-info { min-width: 0; }
   .mb-bar .mb-info b { font-size: 15px; }
-  .mb-bar a.btn { display: none; }          /* «افزودن به سبد» در نوار ابزار بوم هست */
   .mb-bar #mbNext { flex: 1 1 auto; max-width: none; min-height: 46px; padding-inline: 12px; }
   .mb-bar .mb-color { min-height: 46px; padding: 0 12px; }
 }
@@ -1139,7 +1165,6 @@
 @media (max-width: 430px) {
   body:has(.builder) .wrap { padding-top: 60px; }
   .builder > section.panel:not(.sp-card) { height: calc(100svh - 60px - 76px - 10px); }
-  .mb-bar .mb-info small { display: none; }
   .builder > section.panel .tools { gap: 6px; }
 }
 
@@ -1183,20 +1208,21 @@
   .mb-bar .mb-info {
     order: 2;
     display: flex;
-    flex-direction: row;
-    align-items: baseline;
+    flex-direction: column;
+    align-items: flex-start;
     justify-content: center;
-    gap: 4px;
+    gap: 0;
     min-width: 0;
-    font-size: 14px;
+    font-size: 13px;
+    line-height: 1.35;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .mb-bar .mb-info b { font-size: 17px; }
-  .mb-bar .mb-info small { display: none; }
-  .mb-bar #mbNext { order: 3; min-height: 46px; padding-inline: 16px; }
-  .mb-bar a.btn { display: none; }
+  .mb-bar .mb-info small { display: block; font-size: 11.5px; }
+  .mb-bar .mb-info .price-list { display: none; }
+  .mb-bar #mbNext { order: 3; display: inline-flex; min-height: 46px; padding-inline: 16px; }
 }
 
 @media (max-width: 380px) {

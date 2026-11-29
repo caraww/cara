@@ -1486,3 +1486,6 @@ html[data-theme="dark"] body dialog#lb.wk-lb .wk-stage #lbImg {
   background-color: #fff !important;
   background-image: none !important;
 }
+
+/* Skip layout/paint for off-screen work cards; intrinsic size avoids scroll jumps. */
+.wk-card{content-visibility:auto;contain-intrinsic-size:auto 340px}

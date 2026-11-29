@@ -23,6 +23,7 @@ const SOURCES = [
 ];
 const BUNDLE = "css/home.bundle.css";
 const BLOCK = /<!-- HOME-CSS-SOURCES:START([\s\S]*?)HOME-CSS-SOURCES:END -->/;
+const INLINE = /<!-- HOME-CSS-INLINE:START -->[\s\S]*?<!-- HOME-CSS-INLINE:END -->/;
 
 function read(file) {
   return fs.readFileSync(path.join(root, file), "utf8");
@@ -50,22 +51,23 @@ function buildCss(sources = SOURCES) {
   return transform({ filename: BUNDLE, code: Buffer.from(out), minify: true }).code.toString();
 }
 
-function buildHtml(html, version) {
-  const link = `<link rel="stylesheet" href="/${BUNDLE}?v=${version}" data-home-bundle="1" />`;
+function buildHtml(html, css) {
+  const inline = `<!-- HOME-CSS-INLINE:START -->\n<style data-home-bundle="1">${css}</style>\n<!-- HOME-CSS-INLINE:END -->`;
+  if (INLINE.test(html)) return html.replace(INLINE, inline);
   if (/<link[^>]+data-home-bundle[^>]*>/.test(html)) {
-    return html.replace(/<link[^>]+data-home-bundle[^>]*>/, link);
+    return html.replace(/<link[^>]+data-home-bundle[^>]*>/, inline);
   }
   const block = html.match(BLOCK);
   if (!block) throw new Error("homepage stylesheet source block was not found");
   const insertAt = block.index + block[0].length;
-  return html.slice(0, insertAt) + "\n    " + link + html.slice(insertAt);
+  return html.slice(0, insertAt) + "\n    " + inline + html.slice(insertAt);
 }
 
 function build() {
   const html = read("index.html");
   const css = buildCss(extractSources(html));
   const version = crypto.createHash("sha1").update(css).digest("hex").slice(0, 10);
-  return { css, html: buildHtml(html, version), version };
+  return { css, html: buildHtml(html, css), version };
 }
 
 if (require.main === module) {

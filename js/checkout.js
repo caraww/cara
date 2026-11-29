@@ -164,7 +164,9 @@ try {
         `<div style="display:flex;gap:18px;align-items:center;margin-bottom:12px">` +
         `<img src="/${esc(work.src)}" alt="" style="width:130px;height:130px;object-fit:contain;border-radius:14px;background:#ece6f2;padding:8px">` +
         `<div>${work.title && !NUM.test(work.title) ? `<b>${esc(work.title)}</b>` : ""}<div class="muted" style="font-size:16px">دقیقاً همین دستبند برات بافته می‌شه.</div></div></div>` +
-        `<div class="stat"><span>قیمت</span><strong>${saleHTML(work.listPrice, work.price)}</strong></div>`;
+        `<div class="stat"><span>قیمت</span><strong>${saleHTML(work.listPrice, work.price)}</strong></div>` +
+        `<div class="stat"><span>هزینه ارسال</span><strong style="font-size:15px">بر اساس مقصد</strong></div>` +
+        `<p class="ship-note">هزینه‌ی ارسال بعد از مشخص شدن مقصد در مرحله‌ی پرداخت اضافه می‌شه و قبل از پرداخت می‌بینیش.</p>`;
     }
   }
 

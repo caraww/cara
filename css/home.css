@@ -1720,3 +1720,7 @@ html[data-theme="dark"] .mini-gal__quote small { color: #e0c48f; }
   .mini-gal__quote-text { font-size: 11.5px; line-height: 1.65; -webkit-line-clamp: 2; }
   .mini-gal__quote small { font-size: 10px; }
 }
+
+/* Skip layout/paint for below-the-fold swatch and gallery cards. */
+.chips li{content-visibility:auto;contain-intrinsic-size:auto 150px}
+.mini-gal>a{content-visibility:auto;contain-intrinsic-size:auto 260px}

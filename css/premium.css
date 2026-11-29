@@ -296,6 +296,14 @@ body:has(.builder) .wrap { max-width: 1400px; }
 }
 .hx__proof i { color: var(--cp-gold); font-style: normal; }
 
+@media (min-width: 901px) {
+  .hx__proof {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hx__proof span { justify-content: flex-start; }
+}
+
 /* A real, handmade bracelet sits inside the hero ring. */
 .hx__real {
   position: absolute;

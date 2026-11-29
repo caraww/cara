@@ -15,7 +15,6 @@ const SYNC = [
 const DEFER = [
   "js/featured-work.js",
   "js/home-blog-feed.js",
-  "js/nav-hero.js",
   "js/hero-stage.js",
   "js/weave.js",
   "js/decor.js",
@@ -55,7 +54,9 @@ function buildBundle(files) {
 }
 
 function replaceBundle(html, attr, file, version, defer) {
-  const tag = `<script src="/${file}?v=${version}"${defer ? " defer" : ""} data-home-${attr}="1"></script>`;
+  const tag = defer
+    ? `<script data-src="/${file}?v=${version}" data-home-${attr}="1"></script>`
+    : `<script src="/${file}?v=${version}" defer data-home-${attr}="1"></script>`;
   const re = new RegExp(`<script[^>]+data-home-${attr}[^>]*></script>`);
   if (re.test(html)) return html.replace(re, tag);
   const block = html.match(attr === "sync" ? SYNC_BLOCK : DEFER_BLOCK);
@@ -70,7 +71,7 @@ function build() {
   const deferCss = buildBundle(extractScripts(html, DEFER_BLOCK, DEFER));
   const syncVersion = crypto.createHash("sha1").update(syncCss).digest("hex").slice(0, 10);
   const deferVersion = crypto.createHash("sha1").update(deferCss).digest("hex").slice(0, 10);
-  let out = replaceBundle(html, "sync", SYNC_BUNDLE, syncVersion, true);
+  let out = replaceBundle(html, "sync", SYNC_BUNDLE, syncVersion, false);
   out = replaceBundle(out, "defer", DEFER_BUNDLE, deferVersion, true);
   return { syncCss, deferCss, html: out, syncVersion, deferVersion };
 }
