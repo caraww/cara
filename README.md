@@ -38,8 +38,8 @@
 ## CSS
 
 - `css/home.bundle.css` تنها استایل صفحه‌ی اصلی است و با
-  `node tools/build-home-css.js` از فهرست داخل `index.html` ساخته می‌شود.
-  منبع‌ها بین `HOME-CSS-SOURCES:START/END` هستند و در خروجی کامنت شده‌اند.
+  `node tools/build-home-css.js` از فهرست `SOURCES` همان ابزار ساخته می‌شود.
+  برای افزودن لایه‌ی جدید، فایل را به `SOURCES` اضافه کن و ابزار را اجرا کن.
 - `css/site-nav.css`، `css/site-footer.css`، `css/theme.css` و
   `css/accessibility.css` بین صفحه‌ها مشترک‌اند.
 - استایل هر صفحه در فایل خودش است: `builder.css`، `builder-studio.css`،
