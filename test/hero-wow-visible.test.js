@@ -8,11 +8,10 @@ const css = fs.readFileSync("css/nav-hero.css", "utf8");
 const script = fs.readFileSync("js/hero-stage.js", "utf8");
 
 test("homepage loads one versioned nav-hero stylesheet and one hero stage script", () => {
-  const links = html.match(/<link[^>]+nav-hero\.css\?v=[\w.-]+[^>]*>/g) || [];
-  assert.equal(links.length, 1, "homepage must load one authoritative nav-hero stylesheet");
-  assert.ok(html.indexOf(links[0]) > html.search(/\/css\/polish\.css\?v=\d+/));
-  const scripts = html.match(/<script[^>]+hero-stage\.js\?v=\d+[^>]*>/g) || [];
-  assert.equal(scripts.length, 1, "homepage must load the hero stage script once");
+  const styles = html.match(/<style data-home-bundle="1">/g) || [];
+  assert.equal(styles.length, 1, "homepage must inline one authoritative home stylesheet bundle");
+  const scripts = html.match(/data-home-defer="1"/g) || [];
+  assert.equal(scripts.length, 1, "homepage must load the deferred hero bundle once");
 });
 
 test("current hero styles target the hx section and the photo stage", () => {

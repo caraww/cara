@@ -23,9 +23,11 @@ test("gallery bracelet pages load their dedicated layout after the shared nav st
   assert.match(layout, /\/css\/nav-hero\.css\?v=[\w.-]+/);
   assert.ok(layout.indexOf("/css/site-nav.css") > layout.indexOf("/css/bracelet-pages.css"));
   assert.ok(layout.indexOf("/css/nav-hero.css") > layout.indexOf("/css/site-nav.css"));
-  assert.match(layout, /<header class="sh is-solid"/);
-  assert.match(layout, /class="sh__nav"/);
-  assert.match(layout, /class="sh__toggle"/);
+  assert.match(layout, /headerHTML\(\{ current: o\.path, solid: true \}\)/);
+  const header = fs.readFileSync(path.join(root, "lib/site-header.js"), "utf8");
+  assert.match(header, /<header class="sh/);
+  assert.match(header, /class="sh__nav"/);
+  assert.match(header, /class="sh__toggle"/);
   assert.match(css, /\.pg \.btns \.btn/);
   assert.match(css, /flex:\s*1 1 180px/);
   assert.match(css, /flex:\s*1 1 100%/);

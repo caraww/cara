@@ -26,8 +26,9 @@ test("hero and Black Friday images offer AVIF sources", () => {
   assert.match(index, /black-friday\.avif/);
 });
 
-test("Black Friday banner stays animated by default", () => {
-  assert.match(index, /<img[^>]+src="\/img\/black-friday\.gif\?v=\d+"/);
+test("Black Friday banner uses animated WebP and a static AVIF for reduced motion", () => {
+  assert.match(index, /<img[^>]+src="\/img\/black-friday\.webp\?v=\d+"/);
+  assert.doesNotMatch(index, /<img[^>]+src="\/img\/black-friday\.gif/);
   assert.match(
     index,
     /<source[^>]+media="\(prefers-reduced-motion: reduce\)"[^>]+black-friday\.avif/,

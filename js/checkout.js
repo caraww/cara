@@ -138,6 +138,18 @@ try {
   const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const NUM = /^[\s0-9۰-۹.\-_)]+$/; /* عنوان‌های فقط‌عددی نشون داده نمی‌شن */
   const showErr = (m) => { err.textContent = m; err.hidden = false; err.scrollIntoView({ block: "center", behavior: "smooth" }); };
+  const fieldError = (fieldId, message) => {
+    const el = document.getElementById(fieldId);
+    if (!el) return;
+    el.textContent = message || "";
+    el.hidden = !message;
+  };
+  const deliveryAddress = (fd) => [
+    String(fd.address || "").trim(),
+    String(fd.city || "").trim(),
+    String(fd.province || "").trim(),
+    fd.postalCode ? "کدپستی " + digits(String(fd.postalCode)) : "",
+  ].filter(Boolean).join("، ");
   let work = null;
 
   function render() {
@@ -152,7 +164,9 @@ try {
         `<div style="display:flex;gap:18px;align-items:center;margin-bottom:12px">` +
         `<img src="/${esc(work.src)}" alt="" style="width:130px;height:130px;object-fit:contain;border-radius:14px;background:#ece6f2;padding:8px">` +
         `<div>${work.title && !NUM.test(work.title) ? `<b>${esc(work.title)}</b>` : ""}<div class="muted" style="font-size:16px">دقیقاً همین دستبند برات بافته می‌شه.</div></div></div>` +
-        `<div class="stat"><span>قیمت</span><strong>${saleHTML(work.listPrice, work.price)}</strong></div>`;
+        `<div class="stat"><span>قیمت</span><strong>${saleHTML(work.listPrice, work.price)}</strong></div>` +
+        `<div class="stat"><span>هزینه ارسال</span><strong style="font-size:15px">بر اساس مقصد</strong></div>` +
+        `<p class="ship-note">هزینه‌ی ارسال بعد از مشخص شدن مقصد در مرحله‌ی پرداخت اضافه می‌شه و قبل از پرداخت می‌بینیش.</p>`;
     }
   }
 
@@ -162,10 +176,22 @@ try {
     err.hidden = true;
     const f = Object.fromEntries(new FormData(form));
     const customer = {};
-    for (const k of ["firstName", "lastName", "phone", "address"]) customer[k] = String(f[k] || "").trim();
+    for (const k of ["firstName", "lastName", "phone", "province", "city", "postalCode"]) customer[k] = String(f[k] || "").trim();
     customer.phone = phoneFix(customer.phone);
-    if (!customer.firstName || !customer.lastName || !customer.address) return showErr("نام، نام خانوادگی و آدرس رو کامل وارد کن.");
-    if (!/^09\d{9}$/.test(customer.phone)) return showErr("شماره موبایل باید شبیه 09123456789 باشه.");
+    customer.postalCode = digits(customer.postalCode);
+    customer.address = deliveryAddress(f);
+    if (!customer.firstName || !customer.lastName || !String(f.address || "").trim()) return showErr("نام، نام خانوادگی و آدرس رو کامل وارد کن.");
+    if (!/^09\d{9}$/.test(customer.phone)) {
+      fieldError("phoneErr", "شماره موبایل باید ۱۱ رقم و با ۰۹ شروع بشه.");
+      return showErr("شماره موبایل باید شبیه 09123456789 باشه.");
+    }
+    fieldError("phoneErr", "");
+    if (!customer.province || !customer.city) return showErr("استان و شهر رو کامل وارد کن.");
+    if (!/^\d{10}$/.test(customer.postalCode)) {
+      fieldError("postalErr", "کدپستی باید ۱۰ رقم باشه.");
+      return showErr("کدپستی باید ۱۰ رقم باشه.");
+    }
+    fieldError("postalErr", "");
     if (pay) pay.disabled = true;
     window.CARA && CARA.track && CARA.track("checkout_start", { mode: "work", provider: window.CARA_GATEWAY });
     const workValue = Number(work && work.price) || 0;
@@ -214,6 +240,13 @@ try {
 (() => {
   const C = CARA, $ = (id) => document.getElementById(id), p = C.loadPattern(), q = new URLSearchParams(location.search);
   const showErr = (t) => { const e = $("err"); e.textContent = t; e.hidden = !t; if (t) e.scrollIntoView({ behavior: "smooth", block: "center" }); };
+  const fieldError = (id, message) => { const el = $(id); if (!el) return; el.textContent = message || ""; el.hidden = !message; };
+  const deliveryAddress = (fd) => [
+    String(fd.address || "").trim(),
+    String(fd.city || "").trim(),
+    String(fd.province || "").trim(),
+    fd.postalCode ? "کدپستی " + digits(String(fd.postalCode)) : "",
+  ].filter(Boolean).join("، ");
 
   /* بارش مهره برای پرداخت موفق */
   function burst() {
@@ -345,9 +378,13 @@ try {
         price.innerHTML = saleHTML(item.originalLineTotal, item.lineTotal);
         line.append(name, price); list.append(line);
       });
-      const totalLine = document.createElement("p"); totalLine.className = "checkout-cart-total";
-      totalLine.innerHTML = "جمع کل: " + saleHTML(data.originalTotalToman, data.totalToman);
-      wrap.append(list, totalLine); $("sum").replaceChildren(wrap);
+      const priceHTML = saleHTML(data.originalTotalToman, data.totalToman);
+      const totals = document.createElement("dl"); totals.className = "checkout-totals";
+      totals.innerHTML =
+        `<div><dt>جمع کالا</dt><dd>${priceHTML}</dd></div>` +
+        `<div><dt>هزینه ارسال</dt><dd>بر اساس مقصد، در مرحله‌ی پرداخت</dd></div>` +
+        `<div class="checkout-totals__grand"><dt>مبلغ قابل پرداخت</dt><dd>${priceHTML} <small>+ هزینه ارسال</small></dd></div>`;
+      wrap.append(list, totals); $("sum").replaceChildren(wrap);
       cartReady = true; $("pay").disabled = false;
     }).catch((error) => {
       $("sum").textContent = error.message;
@@ -358,7 +395,7 @@ try {
   } else if (p && p.data.flat().some(Boolean)) {
     total = p.data.flat().filter(Boolean).length;
     const cw = Math.max(4, Math.min(10, Math.floor(160 / p.width))), ch = Math.round(cw / C.L.BEAD_ASPECT);
-    $("sum").innerHTML = `<canvas id="mini"></canvas><dl><dt>ابعاد</dt><dd dir="ltr">${C.faNum(p.width)} × ${C.faNum(p.height)}</dd><dt>تعداد منجوق</dt><dd>${C.faNum(total)}</dd><dt>هزینه</dt><dd id="price">…</dd></dl>`;
+    $("sum").innerHTML = `<canvas id="mini"></canvas><dl class="checkout-totals"><div><dt>ابعاد</dt><dd dir="ltr">${C.faNum(p.width)} × ${C.faNum(p.height)}</dd></div><div><dt>تعداد منجوق</dt><dd>${C.faNum(total)}</dd></div><div><dt>جمع کالا</dt><dd id="price">…</dd></div><div><dt>هزینه ارسال</dt><dd>بر اساس مقصد، در مرحله‌ی پرداخت</dd></div></dl><p class="ship-note">هزینه‌ی ارسال بعد از مشخص شدن مقصد اضافه می‌شه و قبل از پرداخت می‌بینیش.</p>`;
     const mini = $("mini");
     const portrait = p.height > p.width;
     if (portrait) {
@@ -383,6 +420,17 @@ try {
     $("pay").disabled = true;
   }
 
+  const phoneField = document.querySelector('#form [name="phone"]');
+  if (phoneField) phoneField.addEventListener("blur", () => {
+    const ok = /^09\d{9}$/.test(phoneFix(phoneField.value));
+    fieldError("phoneErr", ok ? "" : "شماره موبایل باید ۱۱ رقم و با ۰۹ شروع بشه.");
+  });
+  const postalField = document.querySelector('#form [name="postalCode"]');
+  if (postalField) postalField.addEventListener("blur", () => {
+    const ok = /^\d{10}$/.test(digits(postalField.value));
+    fieldError("postalErr", ok ? "" : "کدپستی باید ۱۰ رقم باشه.");
+  });
+
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault(); showErr("");
     if (workMode) return;
@@ -390,8 +438,21 @@ try {
     fd.phone = phoneFix(fd.phone);
     if (cartMode && (!cartReady || !cartData?.items?.length)) return showErr("سبد خرید هنوز آماده نیست؛ دوباره بررسیش کن.");
     if (!cartMode && (!p || !total)) return showErr("اول یه الگو بساز و چندتا منجوق بچین.");
-    if (!fd.firstName.trim() || !fd.lastName.trim() || !fd.address.trim()) return showErr("نام، نام خانوادگی و آدرس رو کامل وارد کن.");
-    if (!/^09\d{9}$/.test(fd.phone)) return showErr("شماره موبایل باید شبیه 09123456789 باشه.");
+    if (!fd.firstName.trim() || !fd.lastName.trim() || !String(fd.address || "").trim()) return showErr("نام، نام خانوادگی و آدرس رو کامل وارد کن.");
+    if (!/^09\d{9}$/.test(fd.phone)) {
+      fieldError("phoneErr", "شماره موبایل باید ۱۱ رقم و با ۰۹ شروع بشه.");
+      const phone = f.querySelector('[name="phone"]');
+      if (phone) phone.focus();
+      return showErr("شماره موبایل باید شبیه 09123456789 باشه.");
+    }
+    fieldError("phoneErr", "");
+    if (!String(fd.province || "").trim() || !String(fd.city || "").trim()) return showErr("استان و شهر رو کامل وارد کن.");
+    fd.postalCode = digits(String(fd.postalCode || ""));
+    if (!/^\d{10}$/.test(fd.postalCode)) {
+      fieldError("postalErr", "کدپستی باید ۱۰ رقم باشه.");
+      return showErr("کدپستی باید ۱۰ رقم باشه.");
+    }
+    fieldError("postalErr", "");
     const btn = $("pay"); btn.disabled = true; btn.textContent = "دارم می‌برمت به درگاه…";
     const mode = cartMode ? "cart" : "pattern";
     window.CARA && CARA.track && CARA.track("checkout_start", { mode, provider: window.CARA_GATEWAY });
@@ -400,8 +461,8 @@ try {
     try {
       const r = await fetch("/api/create-payment", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify(cartMode
-          ? { cart: true, customer: fd, discountCode: String(fd.discountCode || "").trim(), provider: window.CARA_GATEWAY, gift: giftOf(fd) }
-          : { customer: fd, discountCode: String(fd.discountCode || "").trim(), provider: window.CARA_GATEWAY, gift: giftOf(fd), pattern: { width: p.width, height: p.height, data: p.data } }) });
+          ? { cart: true, customer: { ...fd, address: deliveryAddress(fd) }, discountCode: String(fd.discountCode || "").trim(), provider: window.CARA_GATEWAY, gift: giftOf(fd) }
+          : { customer: { ...fd, address: deliveryAddress(fd) }, discountCode: String(fd.discountCode || "").trim(), provider: window.CARA_GATEWAY, gift: giftOf(fd), pattern: { width: p.width, height: p.height, data: p.data } }) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.paymentUrl) {
         if (j.orderId && j.trackToken) { try { localStorage.setItem("cara-track-" + j.orderId, j.trackToken); } catch {} }

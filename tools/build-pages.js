@@ -82,7 +82,7 @@ const write = (rel, txt) => {
 };
 
 /* فونت‌ها self-host شده‌اند؛ هیچ صفحه‌ای به Google Fonts وابسته نیست. */
-const FONT = '<link rel="stylesheet" href="/css/fonts.css">';
+const FONT = '<link rel="preload" href="/fonts/vazirmatn-var.woff2?v=subset1" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fonts.css">';
 const { HEAD, FOOT } = require(path.join(ROOT, "lib/generated-page-layout.js"))(
   { SITE, FONT, esc },
 );
@@ -328,7 +328,7 @@ const starter = list
     <div class="bf__copy">
       <p class="bf__kicker">🔥 فقط تا ۱۳ آذر</p>
       <h2 id="saleBfTitle">۳۰٪ تخفیف روی همه‌ی دستبندهای گالری</h2>
-      <p class="bf__lead"><span data-sale-countdown aria-live="polite"><b>۹</b> روز مونده؛</span> بعد از پایان حراج، قیمت‌ها به حالت قبل برمی‌گردند.</p>
+      <p class="bf__lead"><span data-sale-countdown aria-live="polite" hidden></span> بعد از پایان حراج، قیمت‌ها به حالت قبل برمی‌گردند.</p>
       <a class="bf__cta" href="/gallery.html">دیدن همه‌ی دستبندها</a>
     </div>
   </div>
@@ -517,14 +517,8 @@ const wl = list
 const cl = PAL.map(
   (p) => `<a href="${cUrl(p)}" dir="rtl">${p.code} ${esc(p.name)}</a>`,
 ).join("");
-inject(
-  "gallery.html",
-  `${css}<nav class="seo-links" aria-label="صفحه‌ی تک‌تک دستبندها"><h2>صفحه‌ی هر دستبند</h2>${wl}</nav>`,
-);
-inject(
-  "index.html",
-  `${css}<nav class="seo-links" aria-label="لینک‌های مفید"><h2>دستبندها</h2><a href="/gallery.html">همه‌ی دستبندهای منجوقی</a><a href="/starter.html">دستبندهای خوش‌قیمت</a><a href="/name-bracelet.html">دستبند منجوقی اسم</a><h2>راهنما</h2><a href="/size.html">اندازه‌ی مچ</a><a href="/faq.html">سوال‌های پرتکرار</a><a href="/about.html">درباره کارا</a><a href="/blog/">دفتر کارا</a><h2>رنگ‌ها</h2><a href="/colors/">همه‌ی رنگ‌های دلیکای میوکی</a></nav>`,
-);
+inject("gallery.html", null);
+inject("index.html", null);
 for (const f of [
   "builder.html",
   "upload.html",

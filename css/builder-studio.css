@@ -497,8 +497,61 @@ html[data-theme="dark"] .bs-zoom button:hover { background: rgba(255, 255, 255, 
   body.builder-page .builder > .summary { display: none; }
 
   /* فقط بوم و ابزارها بمانند؛ فوتر و متن سئو با اسکرول نیایند */
-  body.builder-page footer.sf,
   body.builder-page section.seo-text,
   body.builder-page .sp-wrap,
   body.builder-page .print-sheet { display: none; }
 }
+
+/* ===== Tablet/mobile: «متن به الگو» as a bottom sheet + always-visible price ===== */
+@media (max-width: 1099px) {
+  .text-quick { display: block; margin: 8px 0 0; }
+  .text-quick__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 46px;
+    border: 1px solid #b8975a;
+    border-radius: 12px;
+    background: linear-gradient(#f1ddae, #d9bb85);
+    color: #2b2130;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .text-quick__btn .ic { width: 20px; height: 20px; }
+  .text-quick__btn[aria-expanded="true"] { background: #221a2c; color: #fff; }
+
+  /* The text editor is hidden with .sp-wrap on tablet/mobile; show it only while open. */
+  body.builder-page:has(#textCard:not([hidden])) .sp-wrap {
+    display: block;
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 70;
+    max-height: 82dvh;
+    overflow: auto;
+    padding: 10px 12px calc(16px + env(safe-area-inset-bottom, 0px));
+    background: #fff;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -14px 44px rgba(27, 18, 38, .32);
+  }
+  body.builder-page:has(#textCard:not([hidden])) .sp-dock,
+  body.builder-page:has(#textCard:not([hidden])) .sp-wrap > .sp-card:not(#textCard) {
+    display: none;
+  }
+  body.builder-page:has(#textCard:not([hidden])) #textCard {
+    display: block;
+    border: 0;
+    box-shadow: none;
+  }
+  html[data-theme="dark"] body.builder-page:has(#textCard:not([hidden])) .sp-wrap {
+    background: #241d33;
+  }
+}
+@media (max-width: 760px) {
+  .mb-info small { display: block; font-size: 11.5px; white-space: nowrap; }
+  .mb-bar #mbNext { white-space: nowrap; }
+}
+@media (min-width: 1100px) { .text-quick { display: none; } }

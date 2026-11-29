@@ -14,5 +14,5 @@ test("gallery image areas stay pure white in cards and enlarged view", () => {
   assert.match(css, /html\[data-theme="dark"\] body main\.wrap #wkGrid > \.wk-card > figcaption \.wk-price[\s\S]*?background: transparent !important/);
   assert.match(css, /html\[data-theme="dark"\] body main\.wrap #wkGrid > \.wk-card > figcaption \.wk-price[\s\S]*?text-align: center !important/);
   assert.doesNotMatch(css, /html\[data-theme="dark"\][\s\S]*?#lbPrice\s*\{[^}]*background:\s*#fff/);
-  assert.match(html, /css\/gallery\.css\?v=[\w.-]+/);
+  assert.match(html, /<style data-gallery-bundle="1">/);
 });

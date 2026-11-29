@@ -560,12 +560,16 @@ try {
     document.dispatchEvent(new CustomEvent("studio:change"));
   }
   addEventListener("pagehide", () => C.savePattern(w, h, data));
-  $("next").addEventListener("click", (e) => {
-    if (!summary().total) { e.preventDefault(); $("saved").textContent = "اول چندتا منجوق بچین."; return; }
-    if (!C.savePattern(w, h, data)) {
-      e.preventDefault();
-      $("saved").textContent = "ذخیره نشد؛ فضای ذخیره‌سازی مرورگر در دسترس نیست.";
-    }
+  ["next", "addDesignToCart", "mbNext"].forEach((id) => {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener("click", (e) => {
+      if (!summary().total) { e.preventDefault(); $("saved").textContent = "اول چندتا منجوق بچین."; return; }
+      if (!C.savePattern(w, h, data)) {
+        e.preventDefault();
+        $("saved").textContent = "ذخیره نشد؛ فضای ذخیره‌سازی مرورگر در دسترس نیست.";
+      }
+    });
   });
 
   /* ساخت لینک قابل‌اشتراک از خود الگو؛ طرح در hash است و به سرور ارسال نمی‌شود. */
@@ -979,6 +983,7 @@ try {
 
   /* ================= نوار تب‌ها: هر بار فقط یه پنل باز می‌شه ================= */
   const tabs = [...document.querySelectorAll(".sp-tab")];
+  const mbText = $("mbText");
   let activePanel = tabs.find((t) => t.getAttribute("aria-expanded") === "true")?.dataset.panel || "";
   function openPanel(id) {
     const previous = activePanel;
@@ -988,11 +993,13 @@ try {
       if (panel && trigger && panel.contains(document.activeElement)) trigger.focus();
     }
     tabs.forEach((t) => { const on = t.dataset.panel === id; t.setAttribute("aria-expanded", String(on)); $(t.dataset.panel).hidden = !on; });
+    if (mbText) mbText.setAttribute("aria-expanded", String(id === "textCard"));
     activePanel = id;
     if (id === "textCard") update();
     if (id) $(id).scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
   tabs.forEach((t) => (t.onclick = () => openPanel(t.getAttribute("aria-expanded") === "true" ? "" : t.dataset.panel)));
+  if (mbText) mbText.onclick = () => openPanel(activePanel === "textCard" ? "" : "textCard");
   document.querySelectorAll("[data-close]").forEach((x) => (x.onclick = () => openPanel("")));
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape" || !activePanel) return;
@@ -1015,20 +1022,25 @@ try {
     const sync = () => {
       mbTotal.textContent = realTotal.textContent.replace(/\s*دونه\s*$/, "");
       const n = S.data.reduce((a, r) => a + r.filter(Boolean).length, 0);
-      if (cfg && n) {
+      if (cfg) {
         const html = "حدود " + priceHTML(Math.round(cfg.baseFee + n * cfg.pricePerBead));
         if (sub) sub.innerHTML = html; if (pTxt) pTxt.innerHTML = html; if (pRow) pRow.hidden = false;
-      } else { if (sub) sub.textContent = subDef; if (pRow) pRow.hidden = true; }
+      } else { if (sub) sub.textContent = subDef; }
     };
     fetch("/api/config").then((r) => r.json()).then((c) => { if (c && Number(c.pricePerBead) > 0) { cfg = { baseFee: Number(c.baseFee) || 0, pricePerBead: Number(c.pricePerBead) }; sync(); } }).catch(() => {});
     document.addEventListener("studio:change", sync);
     new MutationObserver(sync).observe(realTotal, { childList: true, characterData: true, subtree: true }); sync();
     let mt;
-    mbNext.onclick = () => {
+    const mbLabel = mbNext.textContent;
+    mbNext.addEventListener("click", (e) => {
       const empty = !S.data.some((r) => r.some(Boolean));
-      if (empty) { mbNext.textContent = "اول چندتا منجوق بچین"; clearTimeout(mt); mt = setTimeout(() => (mbNext.textContent = "ادامه سفارش"), 2200); return; }
-      $("next").click();
-    };
+      if (empty) {
+        e.preventDefault();
+        mbNext.textContent = "اول چندتا منجوق بچین";
+        clearTimeout(mt);
+        mt = setTimeout(() => (mbNext.textContent = mbLabel), 2200);
+      }
+    });
   }
 })();
 } catch (e) { console.error('builder:pro', e); }

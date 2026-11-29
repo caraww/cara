@@ -66,7 +66,7 @@ try {
       CARA.palette.forEach((p, i) =>
         chips.insertAdjacentHTML(
           "beforeend",
-          `<li data-i="${i}" tabindex="0" role="button" aria-label="کپی کد ${p.code}"><div class="bead">${bead(p, i)}</div><b>${p.code}</b><span>${p.name}</span></li>`,
+          `<li data-i="${i}" tabindex="0" aria-label="کپی کد ${p.code}"><div class="bead">${bead(p, i)}</div><b>${p.code}</b><span>${p.name}</span></li>`,
         ),
       );
       /* خطای لود عکس بابل نمی‌شه، پس توی فاز capture می‌گیریمش: ساختار بعدی یا برگشت به منجوق کشیده‌شده */
@@ -120,7 +120,7 @@ try {
               const quote = reviews[0]
                 ? `<span class="mini-gal__quote" style="--q-delay:${(index * 0.9).toFixed(1)}s"><span class="mini-gal__quote-card"><span class="mini-gal__quote-text">«${esc(reviews[0].body)}»</span><small>— ${esc(reviews[0].author)}</small></span></span>`
                 : "";
-              return `<a href="${workPath(s)}"><span class="mini-gal__media"><picture>${s.thumbAvif ? `<source type="image/avif" srcset="/${esc(s.thumbAvif)}">` : ""}<img src="${esc(s.thumb)}"${s.thumb240 ? ` srcset="/${esc(s.thumb240)} 240w, /${esc(s.thumb480)} 480w, /${esc(s.thumb)} 700w" sizes="(max-width:850px) 45vw, 220px"` : ""} alt="${esc(s.title)}"${s.w ? ` width="${s.w}" height="${s.h}"` : ""} loading="lazy" decoding="async"></picture>${quote}</span><b>${esc(s.title)}</b></a>`;
+              return `<a href="${workPath(s)}"><span class="mini-gal__media"><picture>${s.thumbAvif ? `<source type="image/avif" srcset="/${esc(s.thumbAvif)}">` : ""}<img src="${esc(s.thumb)}"${s.thumb240 ? ` srcset="/${esc(s.thumb240)} 240w, /${esc(s.thumb480)} 480w, /${esc(s.thumb)} 700w" sizes="(max-width:850px) 45vw, 220px"` : ""} alt=""${s.w ? ` width="${s.w}" height="${s.h}"` : ""} loading="lazy" decoding="async"></picture>${quote}</span><b>${esc(s.title)}</b></a>`;
             })
             .join("");
         };

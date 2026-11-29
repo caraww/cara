@@ -614,7 +614,7 @@
 .wk-grid figcaption span:not(.wk-price):not(.price){font-size:13.5px;color:var(--muted);line-height:1.9}
 .wk-grid figcaption .wk-price{
   background:none;border:0;padding:0;margin-top:6px;
-  font-size:15px;color:var(--gold);
+  font-size:15px;color:var(--cara-gold-ink,#7d5f26);
 }
 @media(max-width:560px){.wk-grid figcaption{margin:0 12px !important}}
 
@@ -632,7 +632,7 @@
 }
 .wk-info h2{font-size:30px;font-weight:900}
 .wk-info h2::after{content:"";display:block;width:56px;height:1px;margin-top:12px;background:var(--gold)}
-.wk-info .tags>*{background:none;border:1px solid var(--hair);color:var(--gold);font-size:13px}
+.wk-info .tags>*{background:none;border:1px solid var(--hair);color:var(--cara-gold-ink,#7d5f26);font-size:13px}
 
 
 @media(prefers-reduced-motion:reduce){.wk-grid>*:hover img{transform:none}}
@@ -1486,3 +1486,6 @@ html[data-theme="dark"] body dialog#lb.wk-lb .wk-stage #lbImg {
   background-color: #fff !important;
   background-image: none !important;
 }
+
+/* Skip layout/paint for off-screen work cards; intrinsic size avoids scroll jumps. */
+.wk-card{content-visibility:auto;contain-intrinsic-size:auto 340px}

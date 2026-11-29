@@ -82,6 +82,74 @@
 }
 .sf__contact a bdi { justify-self: start; }
 
+/* Collapsed hub links keep the footer compact and the SEO links out of the page body */
+.sf__links {
+  width: min(1120px, 100%);
+  margin: 24px auto 0;
+  border-block-start: 1px solid rgba(255, 255, 255, .1);
+}
+.sf__links summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 2px;
+  color: var(--sf-gold);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.sf__links summary::-webkit-details-marker { display: none; }
+.sf__links summary::after {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(240, 219, 169, .45);
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 1;
+}
+.sf__links[open] summary::after { content: "−"; }
+.sf__links-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  padding-block: 4px 10px;
+}
+.sf__links-body a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sf-muted);
+  font-size: 13px;
+}
+.sf__links-body a:hover { color: var(--sf-gold); }
+
+/* Secondary links (game / challenge / account) live below the main columns */
+.sf__secondary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 18px;
+  width: min(1120px, 100%);
+  margin: 24px auto 0;
+  padding-block-start: 10px;
+  border-block-start: 1px solid rgba(255, 255, 255, .1);
+}
+.sf__secondary a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 6px;
+  color: var(--sf-muted);
+  font-size: 13px;
+}
+.sf__secondary a:hover { color: var(--sf-gold); }
+
 /* Bottom bar */
 .sf__bottom {
   display: flex;
@@ -127,11 +195,50 @@
   .sf__brand, .sf__contact { grid-column: 1 / -1; }
   .sf a { min-height: 44px; }
   .sf__bottom { margin-block-start: 24px; }
-  .sf__bottom-note { display: none; }
+  .sf__bottom-note { flex-basis: 100%; }
 }
 @media (max-width: 380px) {
   .sf__in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
   .sf__brand, .sf__contact { grid-column: 1 / -1; }
   .sf a { font-size: 13.5px; gap: 6px; }
   .sf__title { font-size: 14px; }
+}
+
+/* نوار رضایت کوکی */
+.cookie-bar {
+  position: fixed;
+  inset-inline: 12px;
+  bottom: 12px;
+  z-index: 80;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  max-width: 640px;
+  margin-inline: auto;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #1d1527;
+  color: #f6f1fa;
+  box-shadow: 0 14px 34px rgba(20, 12, 34, .28);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.cookie-bar p { flex: 1 1 240px; margin: 0; }
+.cookie-bar a { color: #e7cfa0; text-decoration: underline; text-underline-offset: 3px; }
+.cookie-bar button {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #d9bb85;
+  color: #241d12;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cookie-bar button:hover { background: #e7cfa0; }
+@media (max-width: 760px) {
+  .cookie-bar { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 }

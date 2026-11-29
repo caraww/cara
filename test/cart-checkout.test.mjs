@@ -78,7 +78,7 @@ test("cart page exposes accessible quantity controls and cart checkout entry", (
 
 test("checkout submits a cart without trusting browser-supplied totals", () => {
   assert.match(checkout, /const cartMode = q\.get\("cart"\) === "1"/);
-  assert.match(checkout, /cart: true, customer: fd/);
+  assert.match(checkout, /cart: true, customer:/);
   assert.match(checkout, /data\.items\.some\(\(item\) => !item\.available\)/);
 });
 
