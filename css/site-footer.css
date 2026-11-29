@@ -82,6 +82,28 @@
 }
 .sf__contact a bdi { justify-self: start; }
 
+/* Secondary links (game / challenge / account) live below the main columns */
+.sf__secondary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 18px;
+  width: min(1120px, 100%);
+  margin: 24px auto 0;
+  padding-block-start: 10px;
+  border-block-start: 1px solid rgba(255, 255, 255, .1);
+}
+.sf__secondary a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 6px;
+  color: var(--sf-muted);
+  font-size: 13px;
+}
+.sf__secondary a:hover { color: var(--sf-gold); }
+
 /* Bottom bar */
 .sf__bottom {
   display: flex;
@@ -127,7 +149,7 @@
   .sf__brand, .sf__contact { grid-column: 1 / -1; }
   .sf a { min-height: 44px; }
   .sf__bottom { margin-block-start: 24px; }
-  .sf__bottom-note { display: none; }
+  .sf__bottom-note { flex-basis: 100%; }
 }
 @media (max-width: 380px) {
   .sf__in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }

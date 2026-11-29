@@ -3,20 +3,13 @@
 const fs = require("fs");
 const path = require("path");
 const { footerHTML, footerCSS } = require("../lib/site-footer.js");
+const { headerHTML } = require("../lib/site-header.js");
 const gtmSnippet = require("../lib/analytics-snippet.js");
 const ROOT = path.resolve(__dirname, "..");
 const SITE = "https://caraw.ir";
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const slug = (id) => String(id).trim().replace(/[\s\u200c]+/g, "-").replace(/[\/\\?#%.]+/g, "");
 const work = (id, text) => `<a href="/bracelet/${encodeURIComponent(slug(id))}.html">${text}</a>`;
-
-const HEADER = `<header class="sh is-solid" data-sh="solid">
-  <div class="sh__in">
-    <a href="/" class="sh__logo" aria-label="cara، صفحه‌ی اصلی"><img class="is-light" src="/img/cara-logo-light.webp?v=1" alt="cara" width="542" height="176"><img class="is-dark" aria-hidden="true" src="/img/cara-logo.webp?v=1" alt="" width="542" height="176"></a>
-    <button class="sh__toggle" type="button" aria-controls="shNav" aria-expanded="false" aria-label="باز کردن منو"><span aria-hidden="true">☰</span></button>
-    <nav class="sh__nav" id="shNav" aria-label="منوی اصلی"><a href="/builder.html">طراحی دستبند</a><a href="/upload.html">عکس به الگو</a><a href="/gallery.html">گالری</a><a href="/challenge.html">چالش</a><a href="/game.html">بازی</a><a href="/account.html">حساب کاربری</a><a href="/cart.html">سبد خرید</a><a href="/about.html">درباره کارا</a><a class="sh__cta" href="/checkout.html">سفارش</a></nav>
-  </div>
-</header>`;
 
 function head({ title, desc, p, ld }) {
   return `<!doctype html>
@@ -56,7 +49,7 @@ function head({ title, desc, p, ld }) {
 </head>
 <body>
 <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
-${HEADER}`;
+${headerHTML({ current: p, solid: true })}`;
 }
 
 function page({ p, title, desc, h1, lead, body, faqs, related }) {
