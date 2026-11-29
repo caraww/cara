@@ -1489,3 +1489,10 @@ html[data-theme="dark"] body dialog#lb.wk-lb .wk-stage #lbImg {
 
 /* Skip layout/paint for off-screen work cards; intrinsic size avoids scroll jumps. */
 .wk-card{content-visibility:auto;contain-intrinsic-size:auto 340px}
+
+/* dark theme: keep the gallery count readable on a dark chip */
+html[data-theme="dark"] .wk-count {
+  background: #2a2640;
+  border-color: #3a3550;
+  color: #ece9f6;
+}
