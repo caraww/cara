@@ -1213,3 +1213,51 @@
     mask-image: linear-gradient(to left, #000 88%, transparent 100%);
   }
 }
+
+/* «متن به الگو» is a first-class action, not a hidden extra */
+.sp-tab--primary {
+  font-weight: 800;
+  color: #2b2130;
+  background: linear-gradient(#f1ddae, #d9bb85);
+  border-color: #b8975a;
+}
+.sp-tab--primary:hover { border-color: #8a6521; }
+.sp-tab--primary[aria-expanded="true"] {
+  color: #fff;
+  background: var(--ink, #221a2c);
+  border-color: var(--ink, #221a2c);
+}
+
+/* Touch: name the six main tools under their icons (hover tooltips are useless there) */
+@media (hover: none) and (max-width: 760px) {
+  .tools .grp:first-of-type .tool.ib {
+    height: 56px;
+    min-height: 56px;
+    padding-bottom: 15px;
+  }
+  .tools .grp:first-of-type .tool.ib::after {
+    content: attr(aria-label);
+    position: absolute;
+    inset-inline: 0;
+    top: auto;
+    bottom: 3px;
+    display: block;
+    width: auto;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    font-size: 9.5px;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 1;
+    transform: none;
+    pointer-events: none;
+  }
+}

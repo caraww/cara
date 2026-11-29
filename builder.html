@@ -83,8 +83,8 @@
       }
     </script>
     <link rel="stylesheet" href="css/decor.css" />
-    <link rel="stylesheet" href="css/builder.css?v=20261128-finishtiles" />
-    <link rel="stylesheet" href="css/builder-studio.css?v=24" />
+    <link rel="stylesheet" href="css/builder.css?v=20261129-ui" />
+    <link rel="stylesheet" href="css/builder-studio.css?v=29" />
     <link rel="stylesheet" href="css/pattern-extras.css?v=2" />
     <link rel="stylesheet" href="/css/content-blocks.css?v=3" />
     <link rel="stylesheet" href="/css/accessibility.css" />
@@ -94,7 +94,7 @@
     <link rel="stylesheet" href="/css/polish.css?v=20261128-polish" />
     <link rel="stylesheet" href="/css/nav-hero.css?v=20261128-cache1" />
     <link rel="stylesheet" href="/css/premium.css?v=20261128-galtools">
-<link rel="stylesheet" href="/css/theme.css?v=20261128-cache1"><link rel="stylesheet" href="css/builder-app.css?v=12"><script src="/js/theme.js?v=20261128-cache1" defer></script>
+<link rel="stylesheet" href="/css/theme.css?v=20261128-cache1"><link rel="stylesheet" href="css/builder-app.css?v=14"><script src="/js/theme.js?v=20261128-cache1" defer></script>
 <script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({"gtm.start":new Date().getTime(),event:"gtm.js"});setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=GTM-P54M67FG";document.head.appendChild(s);},2500);</script>
 </head>
   <body class="builder-page">
@@ -283,7 +283,7 @@
             <div>
               <h1 class="page-title">دستبندت رو خودت بساز</h1>
               <p class="sub" style="margin: 0">
-                هر خانه نماینده‌ی یک منجوقه؛ با راست‌کلیک هم می‌تونی پاکش کنی.
+                هر خانه نماینده‌ی یک منجوقه؛ برای پاک‌کردن، ابزار پاک‌کن رو انتخاب کن یا روی منجوق بکش.
               </p>
             </div>
             <div class="dims">
@@ -303,6 +303,18 @@
           <p id="warn" class="warn" role="alert" hidden>
             دستبندت داره خیلی پهن می‌شه ها!
           </p>
+          <div class="text-quick">
+            <button
+              type="button"
+              class="text-quick__btn"
+              id="mbText"
+              aria-controls="textCard"
+              aria-expanded="false"
+            >
+              <svg class="ic" aria-hidden="true"><use href="#i-text" /></svg>
+              متن به الگو
+            </button>
+          </div>
           <div class="tools" role="toolbar" aria-label="ابزارها">
             <div class="grp">
               <button
@@ -512,10 +524,8 @@
                 <svg class="ic" aria-hidden="true">
                   <use href="#i-print" />
                 </svg></button
-              ><a class="btn accent sm" id="next" href="checkout.html"
-                >ادامه سفارش</a
               ><a
-                class="btn sm"
+                class="btn accent sm"
                 id="addDesignToCart"
                 href="/cart.html?add=design"
                 >افزودن به سبد</a
@@ -554,7 +564,7 @@
           <div class="stat">
             <span>ابعاد</span><strong id="dimText"></strong>
           </div>
-          <div class="stat" id="priceRow" hidden>
+          <div class="stat" id="priceRow">
             <span>قیمت تقریبی</span><strong id="priceText">—</strong>
           </div>
           <p
@@ -574,12 +584,12 @@
         <div class="sp-dock" role="group" aria-label="ابزارهای بیشتر">
           <button
             type="button"
-            class="sp-tab"
+            class="sp-tab sp-tab--primary"
             data-panel="textCard"
             aria-expanded="false"
             aria-controls="textCard"
           >
-            <svg class="ic" aria-hidden="true"><use href="#i-text" /></svg>متن
+            <svg class="ic" aria-hidden="true"><use href="#i-text" /></svg>متن به الگو
           </button>
           <button
             type="button"
@@ -1026,8 +1036,7 @@
           >آماده‌سازی تا ۷ روز</small
         ></span
       >
-      <button type="button" class="btn accent" id="mbNext">ادامه سفارش</button>
-      <a class="btn" href="/cart.html?add=design">افزودن به سبد</a>
+      <a class="btn accent" id="mbNext" href="/cart.html?add=design">افزودن به سبد</a>
     </div>
     <div class="print-sheet" id="printSheet">
       <h2 class="print-title">الگوی دستبند منجوقی کارا</h2>
@@ -1040,7 +1049,7 @@
     <script src="js/pattern-share.js?v=2"></script>
     <script src="js/pattern-narrate.js?v=1"></script>
     <script src="js/share-card.js?v=1"></script>
-    <script src="js/builder.js?v=20261128-finishtiles"></script>
+    <script src="js/builder.js?v=20261129-ui3"></script>
     <script src="js/builder-extras.js?v=1"></script>
     <script src="js/builder-studio.js?v=10"></script>
     <script src="js/decor.js?v=20261128-cache1" defer></script>
