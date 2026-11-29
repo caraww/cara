@@ -898,3 +898,15 @@ main.blog-article .blog-faq {
 @media (prefers-reduced-motion: reduce) {
   .quiz__btn, .cp__actions a, .pg .btns .btn, .recovery a, .quiz__opt { transition: none; }
 }
+
+/* قیمت شروع و گیت بنر حراج */
+.hx__price {
+  margin: 14px 0 0;
+  color: var(--nh-muted, #5d5468);
+  font-size: 17px;
+  line-height: 1.9;
+}
+.hx__price b { color: #7d5f26; font-size: 20px; }
+html[data-theme="dark"] .hx__price { color: #cfc7dc; }
+html[data-theme="dark"] .hx__price b { color: #d9bb85; }
+html:not(.is-sale) .bf { display: none; }

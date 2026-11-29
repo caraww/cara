@@ -281,7 +281,7 @@ h3 {
 }
 .steps li::before {
   content: counter(s, persian);
-  color: var(--gold);
+  color: var(--cara-gold-ink, #7d5f26);
   font-size: 22px;
 }
 .steps h3 {

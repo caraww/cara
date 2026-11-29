@@ -27,10 +27,10 @@
     <link rel="stylesheet" href="/css/polish.css?v=20261128-polish" />
     <link rel="stylesheet" href="/css/nav-hero.css?v=20261128-cache1" />
     <link rel="stylesheet" href="/css/premium.css?v=20261128-galtools">
-    <link rel="stylesheet" href="/css/site-footer.css?v=20261129-nav2" />
+    <link rel="stylesheet" href="/css/site-footer.css?v=20261129-nav3" />
     <link rel="stylesheet" href="/css/theme.css?v=20261128-cache1">
     HOME-CSS-SOURCES:END -->
-    <link rel="stylesheet" href="/css/home.bundle.css?v=a7967de929" data-home-bundle="1" />
+    <link rel="stylesheet" href="/css/home.bundle.css?v=47d3a8004f" data-home-bundle="1" />
     <link rel="preload" as="image" type="image/avif" href="img/works-thumbs/%D8%A2%D8%A8%D8%B4%D8%A7%D8%B1%20%D8%B1%D9%86%DA%AF%DB%8C.avif?v=mwwdph96" fetchpriority="high" />
     <link
       rel="preload"
@@ -98,8 +98,8 @@
             "name": "cara",
             "alternateName": "کارا",
             "url": "https://caraw.ir/",
-            "logo": "https://caraw.ir/img/cara-logo.png",
-            "image": "https://caraw.ir/img/cara-logo.png",
+            "logo": "https://caraw.ir/img/cara-logo.webp",
+            "image": "https://caraw.ir/img/cara-logo.webp",
             "description": "دستبند منجوقی دست‌باف با منجوق‌های دلیکای میوکی، با امکان طراحی دلخواه و سفارش آنلاین.",
             "telephone": "+989352528201",
             "areaServed": "IR",
@@ -133,6 +133,7 @@
 
 <script src="/js/theme.js?v=20261128-cache1" defer></script>
 <script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({"gtm.start":new Date().getTime(),event:"gtm.js"});setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=GTM-P54M67FG";document.head.appendChild(s);},2500);</script>
+<link rel="preload" href="/fonts/vazirmatn-var.woff2?v=subset1" as="font" type="font/woff2" crossorigin>
 </head>
   <body>
     <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
@@ -160,6 +161,9 @@
               عکس یا ایده‌ات رو به الگو تبدیل کن؛ بعد من همون طرح رو با منجوق‌های
               دلیکای میوکی برات می‌بافم.
             </p>
+            <p class="hx__price">
+              دستبندها از <b>۷۰۰٬۰۰۰ تومان</b> شروع می‌شه
+            </p>
             <div class="hx__btns">
               <a class="hx__btn hx__btn--gold" href="builder.html"
                 >طراحی دستبند</a
@@ -169,9 +173,10 @@
               >
             </div>
             <div class="hx__proof" aria-label="ویژگی‌های cara">
-              <span><i aria-hidden="true">✦</i> منجوق دلیکای میوکی</span>
               <span><i aria-hidden="true">✦</i> بافت کاملاً دستی</span>
-              <span><i aria-hidden="true">✦</i> ارسال به سراسر ایران</span>
+              <span><i aria-hidden="true">✦</i> آماده‌سازی حداکثر ۷ روز</span>
+              <span><i aria-hidden="true">✦</i> پرداخت امن با درگاه بانکی</span>
+              <span><i aria-hidden="true">✦</i> ارسال با پست به سراسر ایران</span>
             </div>
           </div>
           <div
@@ -270,7 +275,7 @@
             <h2 id="bfTitle">حراج بلک فرایدی: ۳۰٪ تخفیف روی همه‌ی دستبندهای گالری</h2>
             <p class="bf__lead">
               دستبند دلخواهت رو انتخاب کن و با تخفیف سفارش بده.
-              <span data-sale-countdown><b>۱۳</b> روز مونده؛</span>
+              <span data-sale-countdown aria-live="polite" hidden></span>
               بعد از ۱۳ آذر قیمت‌ها به حالت قبل برمی‌گرده.
             </p>
             <a class="bf__cta" href="/sale.html">دیدن دستبندهای تخفیف‌دار</a>
@@ -653,5 +658,6 @@
         });
       })();
     </script>
-    </body>
+    <script src="/js/consent.js?v=1" defer></script>
+</body>
 </html>
