@@ -118,3 +118,82 @@
   height: 18px;
   accent-color: #b8975a;
 }
+
+/* Checkout inline validation + pay-area trust */
+.field-error {
+  display: block;
+  margin-top: 6px;
+  color: #a3261b;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+[data-theme="dark"] .field-error { color: #ffb4a8; }
+.pay-trust {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 6px;
+  padding: 10px 12px;
+  border: 1px solid rgba(184, 151, 90, .35);
+  border-radius: 14px;
+  background: rgba(184, 151, 90, .08);
+}
+.pay-trust__seal {
+  flex: none;
+  padding: 4px;
+  border-radius: 10px;
+  background: #fff;
+}
+.pay-trust__seal img { display: block; width: 56px; height: 56px; object-fit: contain; }
+.pay-trust b { display: block; font-size: 14px; }
+.pay-trust span { display: block; color: var(--muted, #6b6377); font-size: 13px; }
+.pay-legal {
+  margin: 0 0 12px;
+  color: var(--muted, #6b6377);
+  font-size: 13px;
+  line-height: 1.9;
+}
+.pay-legal a { text-decoration: underline; text-underline-offset: 3px; }
+.checkout-totals { display: grid; gap: 6px; margin: 14px 0 0; }
+.checkout-totals > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.checkout-totals dt { color: var(--muted, #6b6377); font-size: 14px; }
+.checkout-totals dd { margin: 0; font-size: 15px; }
+.checkout-totals__grand { margin-top: 2px; padding-top: 8px; border-top: 1px solid rgba(128, 128, 128, .22); }
+.checkout-totals__grand dt,
+.checkout-totals__grand dd { color: inherit; font-weight: 800; }
+.checkout-totals small { color: var(--muted, #6b6377); font-weight: 400; }
+.ship-note { margin: 8px 0 0; color: var(--muted, #6b6377); font-size: 13px; line-height: 1.8; }
+
+/* Order summary: override the legacy horizontal pills when rows are used */
+#sumCard .sum dl.checkout-totals {
+  display: grid;
+  grid-auto-flow: row;
+  grid-template-columns: 1fr;
+  grid-template-rows: none;
+  gap: 6px;
+  text-align: start;
+}
+#sumCard .sum dl.checkout-totals > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+#sumCard .sum dl.checkout-totals dt {
+  color: var(--cp-muted, #6b6274);
+  font-size: 14px;
+}
+#sumCard .sum dl.checkout-totals dd {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 700;
+}
+#sumCard .sum dl.checkout-totals .checkout-totals__grand {
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(128, 128, 128, .22);
+}
