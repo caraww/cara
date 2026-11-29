@@ -99,6 +99,8 @@ npm test
 - خروجی استاتیک از GitHub Pages منتشر می‌شود.
 - Worker جداگانه با `npx wrangler deploy` منتشر می‌شود؛ تغییر `index.js`،
   `game-worker.js` یا `wrangler.jsonc` به‌تنهایی سایت را عوض نمی‌کند.
+- `SHIPPING_TOMAN` (پیش‌فرض `100000`) هزینه‌ی ثابت ارسال است و Worker آن را
+  بعد از تخفیف کالا به مبلغ درگاه اضافه می‌کند.
 - هیچ secretای در مخزن نگذار. انتشار دستی Worker از Actions به
   `CLOUDFLARE_API_TOKEN` و `CLOUDFLARE_ACCOUNT_ID` نیاز دارد.
 

@@ -20,6 +20,12 @@ const saleHTML = (original, current) => {
   const S = window.CARA_SALE, before = Number(original) || Number(current) || 0;
   return S && before > Number(current) ? S.priceHTML(before) : Number(current).toLocaleString("fa-IR") + " تومان";
 };
+let shippingToman = 100000;
+const shippingText = () => Number(shippingToman).toLocaleString("fa-IR") + " تومان";
+fetch("/api/config", { cache: "no-store" }).then((r) => r.json()).then((cfg) => {
+  const value = Number(cfg && cfg.shippingToman);
+  if (Number.isFinite(value) && value >= 0) shippingToman = value;
+}).catch(() => {});
 
 
 /* ==================================================================
@@ -164,9 +170,10 @@ try {
         `<div style="display:flex;gap:18px;align-items:center;margin-bottom:12px">` +
         `<img src="/${esc(work.src)}" alt="" style="width:130px;height:130px;object-fit:contain;border-radius:14px;background:#ece6f2;padding:8px">` +
         `<div>${work.title && !NUM.test(work.title) ? `<b>${esc(work.title)}</b>` : ""}<div class="muted" style="font-size:16px">دقیقاً همین دستبند برات بافته می‌شه.</div></div></div>` +
-        `<div class="stat"><span>قیمت</span><strong>${saleHTML(work.listPrice, work.price)}</strong></div>` +
-        `<div class="stat"><span>هزینه ارسال</span><strong style="font-size:15px">بر اساس مقصد</strong></div>` +
-        `<p class="ship-note">هزینه‌ی ارسال بعد از مشخص شدن مقصد در مرحله‌ی پرداخت اضافه می‌شه و قبل از پرداخت می‌بینیش.</p>`;
+        `<div class="stat"><span>قیمت کالا</span><strong>${saleHTML(work.listPrice, work.price)}</strong></div>` +
+        `<div class="stat"><span>هزینه ارسال</span><strong style="font-size:15px">${shippingText()}</strong></div>` +
+        `<div class="stat"><span>مبلغ قابل پرداخت</span><strong>${(Number(work.price) + Number(shippingToman)).toLocaleString("fa-IR")} تومان</strong></div>` +
+        `<p class="ship-note">ارسال با پست به سراسر ایران؛ هزینه‌ی ارسال در مبلغ پرداخت لحاظ شده است.</p>`;
     }
   }
 
@@ -197,7 +204,8 @@ try {
     const workValue = Number(work && work.price) || 0;
     const workPayload = {
       currency: "IRT",
-      value: workValue,
+      value: workValue + Number(shippingToman),
+      shipping: Number(shippingToman),
       items: workValue
         ? [{ item_id: String(id), item_name: (work && work.title) || id, item_category: "دستبند منجوقی", price: workValue, quantity: 1 }]
         : [],
@@ -310,7 +318,7 @@ try {
             currency: (snapshot && snapshot.currency) || "IRT",
             value: Number(snapshot && snapshot.value) || 0,
             tax: 0,
-            shipping: 0,
+            shipping: Number(snapshot && snapshot.shipping) || 0,
             items: (snapshot && snapshot.items) || [],
           });
           try { sessionStorage.removeItem("cara-order-" + id); } catch {}
@@ -341,7 +349,8 @@ try {
     if (cartMode && cartData && Array.isArray(cartData.items)) {
       return {
         currency: "IRT",
-        value: Number(cartData.totalToman) || 0,
+        value: (Number(cartData.totalToman) || 0) + Number(shippingToman),
+        shipping: Number(shippingToman),
         items: cartData.items.map((item) => ({
           item_id: String(item.workId || item.id),
           item_name: item.title || "دستبند",
@@ -354,7 +363,8 @@ try {
     const value = Number(patternValue) || 0;
     return {
       currency: "IRT",
-      value,
+      value: value + Number(shippingToman),
+      shipping: Number(shippingToman),
       items: value
         ? [{ item_id: "custom-pattern", item_name: "دستبند با الگوی سفارشی", item_category: "طرح سفارشی", price: value, quantity: 1 }]
         : [],
@@ -382,8 +392,8 @@ try {
       const totals = document.createElement("dl"); totals.className = "checkout-totals";
       totals.innerHTML =
         `<div><dt>جمع کالا</dt><dd>${priceHTML}</dd></div>` +
-        `<div><dt>هزینه ارسال</dt><dd>بر اساس مقصد، در مرحله‌ی پرداخت</dd></div>` +
-        `<div class="checkout-totals__grand"><dt>مبلغ قابل پرداخت</dt><dd>${priceHTML} <small>+ هزینه ارسال</small></dd></div>`;
+        `<div><dt>هزینه ارسال</dt><dd>${shippingText()}</dd></div>` +
+        `<div class="checkout-totals__grand"><dt>مبلغ قابل پرداخت</dt><dd>${(Number(data.totalToman) + Number(shippingToman)).toLocaleString("fa-IR")} تومان</dd></div>`;
       wrap.append(list, totals); $("sum").replaceChildren(wrap);
       cartReady = true; $("pay").disabled = false;
     }).catch((error) => {
@@ -395,7 +405,7 @@ try {
   } else if (p && p.data.flat().some(Boolean)) {
     total = p.data.flat().filter(Boolean).length;
     const cw = Math.max(4, Math.min(10, Math.floor(160 / p.width))), ch = Math.round(cw / C.L.BEAD_ASPECT);
-    $("sum").innerHTML = `<canvas id="mini"></canvas><dl class="checkout-totals"><div><dt>ابعاد</dt><dd dir="ltr">${C.faNum(p.width)} × ${C.faNum(p.height)}</dd></div><div><dt>تعداد منجوق</dt><dd>${C.faNum(total)}</dd></div><div><dt>جمع کالا</dt><dd id="price">…</dd></div><div><dt>هزینه ارسال</dt><dd>بر اساس مقصد، در مرحله‌ی پرداخت</dd></div></dl><p class="ship-note">هزینه‌ی ارسال بعد از مشخص شدن مقصد اضافه می‌شه و قبل از پرداخت می‌بینیش.</p>`;
+    $("sum").innerHTML = `<canvas id="mini"></canvas><dl class="checkout-totals"><div><dt>ابعاد</dt><dd dir="ltr">${C.faNum(p.width)} × ${C.faNum(p.height)}</dd></div><div><dt>تعداد منجوق</dt><dd>${C.faNum(total)}</dd></div><div><dt>جمع کالا</dt><dd id="price">…</dd></div><div><dt>هزینه ارسال</dt><dd>${shippingText()}</dd></div><div class="checkout-totals__grand"><dt>مبلغ قابل پرداخت</dt><dd id="grand">…</dd></div></dl><p class="ship-note">ارسال با پست به سراسر ایران؛ هزینه‌ی ارسال در مبلغ پرداخت لحاظ شده است.</p>`;
     const mini = $("mini");
     const portrait = p.height > p.width;
     if (portrait) {
@@ -411,9 +421,12 @@ try {
     }
     fetch("/api/config").then((r) => r.json()).then((cfg) => {
       if (!cfg.pricePerBead) { $("price").textContent = "قیمت این طرح بعد از بررسی مشخص می‌شه."; return; }
+      const ship = Number(cfg.shippingToman);
+      if (Number.isFinite(ship) && ship >= 0) shippingToman = ship;
       const listPrice = Math.round(cfg.baseFee + total * cfg.pricePerBead);
       patternValue = window.CARA_SALE ? CARA_SALE.final(listPrice) : listPrice;
       $("price").innerHTML = saleHTML(listPrice, patternValue);
+      const grand = $("grand"); if (grand) grand.textContent = (patternValue + Number(shippingToman)).toLocaleString("fa-IR") + " تومان";
     }).catch(() => { $("price").textContent = "—"; });
   } else {
     $("sum").innerHTML = `<div class="sum-empty"><div class="sum-empty__art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>هنوز الگویی برای سفارش نداری. می‌تونی از گالری دستبند انتخاب کنی یا طرح خودت رو در استودیو بسازی.</p><div class="sum-empty__actions"><a class="btn sm dark" href="builder.html">ساخت الگو</a><a class="btn sm line" href="gallery.html">دیدن گالری</a></div></div>`;

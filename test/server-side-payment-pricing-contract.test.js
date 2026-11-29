@@ -40,3 +40,10 @@ test("payment creation rejects missing, foreign, and insecure Origin headers", (
   assert.ok(createPayment.includes('if (!isSameSiteRequest(request, env)) return json({ error: "درخواست معتبر نیست." }, 403);'));
   assert.ok(createPayment.indexOf("isSameSiteRequest") < createPayment.indexOf("rateLimit"));
 });
+
+test("flat shipping is added by the Worker after the product total", () => {
+  assert.match(createPayment, /const shippingToman = C\.shipping;/);
+  assert.match(createPayment, /priceToman \+= shippingToman;/);
+  assert.match(createPayment, /shippingToman > 0 \? \{ shippingToman \}/);
+  assert.match(worker, /shipping: Number\(env\.SHIPPING_TOMAN\) \|\| 0/);
+});

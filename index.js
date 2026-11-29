@@ -78,6 +78,7 @@ function cfg(env) {
     payUrl: String(env.RELAY_PAY_URL || "https://relay.caraw.ir/pay.php").trim(),
     price: Number(env.PRICE_PER_BEAD) || 0,
     base: Number(env.BASE_FEE) || 0,
+    shipping: Number(env.SHIPPING_TOMAN) || 0,
     callback: String(env.CALLBACK_URL || "").trim(),
     site: (env.BASE_URL || "https://caraw.ir").replace(/\/+$/, "").replace(/^(?!https?:\/\/)/, "https://"),
   };
@@ -322,6 +323,10 @@ async function createPayment(request, env, ctx) {
     priceToman = Math.round(priceToman * (1 - ((await codeDiscount(env, dc)) || DISCOUNT)));
   }
 
+  /* هزینه‌ی ارسال بعد از تخفیف کالا اضافه می‌شه و خودِ سرور مبلغ درگاه را می‌سازد. */
+  const shippingToman = C.shipping;
+  priceToman += shippingToman;
+
   const provider = body.provider === "digipay" ? "digipay" : "zibal";
   if (provider === "digipay") {
     if (!digipayConfigured(env)) return json({ error: "درگاه دیجی‌پی روی Worker تنظیم نشده." }, 503);
@@ -339,6 +344,7 @@ async function createPayment(request, env, ctx) {
     sandbox: (provider === "digipay" ? /uat\.|\.info/i.test(String(env.DIGIPAY_BASE || "")) : C.sandbox) || !!(extra.work && extra.work.id === TEST_WORK.id),
     provider,
     priceToman,
+    ...(shippingToman > 0 ? { shippingToman } : {}),
     ...(siteDiscountToman > 0 ? { listPriceToman, siteDiscountToman } : {}),
     customer,
     ...(account ? { userId: account.id } : {}),
@@ -838,7 +844,7 @@ async function debug(request, env, url) {
   if (!authed(request, env)) return json({ error: "unauthorized" }, 401);
   const C = cfg(env), raw = String(env.ZIBAL_MERCHANT || "");
   const out = { sandbox: C.sandbox, hasMerchant: !!C.merchant, merchant: { length: raw.length, cleanLength: C.merchant.length, masked: C.merchant.slice(0, 2) + "…" + C.merchant.slice(-2) },
-    telegram: !!(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID), api: C.api, viaRelay: !!C.relayKey, kv: !!env.ORDERS, site: C.site, pricePerBead: C.price, baseFee: C.base, callback: callbackOf(C), digipay: digipayConfigured(env) };
+    telegram: !!(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID), api: C.api, viaRelay: !!C.relayKey, kv: !!env.ORDERS, site: C.site, pricePerBead: C.price, baseFee: C.base, shippingToman: C.shipping, callback: callbackOf(C), digipay: digipayConfigured(env) };
   try {
     const r = await fetch(`${C.site}/js/works.js`);
     const txt = await r.text();
@@ -890,6 +896,7 @@ export default {
         return json({
           pricePerBead: C.price,
           baseFee: C.base,
+          shippingToman: C.shipping,
           digipay: digipayConfigured(env),
           promo: globalThis.CARA_WORK_PRICING.sale.info(),
         });

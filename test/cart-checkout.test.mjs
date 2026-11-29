@@ -123,3 +123,11 @@ test("cart quantity and removal changes are announced through the live status re
   assert.ok(client.includes('message("کالا از سبد خرید حذف شد.");'));
   assert.match(page, /\/js\/cart\.js\?v=[\w.-]+/);
 });
+
+test("checkout and cart show the flat shipping line and grand total", () => {
+  assert.match(checkout, /let shippingToman = 100000/);
+  assert.match(checkout, /هزینه ارسال/);
+  assert.match(checkout, /مبلغ قابل پرداخت/);
+  assert.match(page, /id="cartShipping"/);
+  assert.match(client, /cartGrand/);
+});
