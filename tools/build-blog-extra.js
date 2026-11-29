@@ -54,7 +54,7 @@ function article({ slug, title, desc, h1, kicker, date, body, faqs }) {
         datePublished: date,
         dateModified: date,
         author: { "@type": "Organization", name: "cara" },
-        publisher: { "@type": "Organization", name: "cara", logo: { "@type": "ImageObject", url: SITE + "/img/cara-logo.png" } },
+        publisher: { "@type": "Organization", name: "cara", logo: { "@type": "ImageObject", url: SITE + "/img/cara-logo.webp" } },
         mainEntityOfPage: url,
       },
       {

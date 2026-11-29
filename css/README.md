@@ -1,26 +1,21 @@
 # راهنمای CSS
 
-| فایل | صفحه‌ها | از چی ساخته شده |
+| فایل | صفحه‌ها | نکته |
 |---|---|---|
-| `home.css` | index | home + home-mobile + بخش mini-gal از gallery-editorial |
-| `studio.css` | builder, upload, gallery, checkout, game | studio (بدون کدهای قدیمی) + polish |
-| `decor.css` | همه‌ی صفحه‌ها (غیر از admin) | delight + details |
-| `builder.css` | builder | studio-controls (بخش سازنده) + studio-pro + studio-minimal |
-| `upload.css` | upload | studio-controls (بخش آپلود) + upload-crop |
-| `gallery.css` | gallery | works + gallery-fix + gallery-soft + gallery-editorial + gallery-tools |
-| `name-bracelet.css` | name-bracelet | استایل اختصاصی ساخت دستبند اسم |
-| `accessibility.css` | همه‌ی صفحه‌ها، شامل admin و offline | skip link و focus مشترک |
+| `home.bundle.css` | index | ساخته‌شده با `tools/build-home-css.js`؛ دستی ویرایش نکن |
+| `home.css` `weave.css` `decor.css` `home-blog-feed.css` `weaving.css` `page-frame.css` `polish.css` `nav-hero.css` `premium.css` | منبع باندل index | ترتیب داخل `index.html` بین `HOME-CSS-SOURCES` تعیین می‌شود |
+| `site-nav.css` `site-footer.css` `theme.css` `accessibility.css` | مشترک | هدر، فوتر، تم روشن/تیره و دسترس‌پذیری |
+| `tokens.css` | مشترک | متغیرهای رنگ و فاصله |
+| `studio.css` | builder, upload, gallery, checkout, game | پایه‌ی استودیو |
+| `builder.css` `builder-studio.css` `builder-app.css` | builder | چیدمان، پنل‌ها و حالت موبایل |
+| `upload.css` | upload | برش و تنظیمات عکس |
+| `gallery.css` | gallery | شبکه، فیلتر و نمایش بزرگ |
+| `cart.css` `content-blocks.css` | cart, checkout | سبد، فرم و خلاصه‌ی سفارش |
+| `game.css` `challenge.css` `daily.css` `quiz.css` | بازی و چالش | — |
+| `name-bracelet.css` `bracelet-pages.css` `content-pages.css` `blog.css` | صفحه‌های محتوایی | — |
+| `account.css` `trust.css` `reviews.css` `order-message.css` `pattern-extras.css` `fixes.css` `recovery.css` `mobile-nav.css` | موردی | لایه‌های تکمیلی |
 
-## ترتیب لود
-- index:    home.css → decor.css
-- builder:  studio.css → decor.css → builder.css
-- upload:   studio.css → decor.css → upload.css
-- gallery:  studio.css → gallery.css → decor.css   (گالری قبلاً هم decor رو بعد از فایل‌های خودش می‌گرفت)
-- checkout, game: studio.css → decor.css
-- name-bracelet: fonts.css → studio.css → decor.css → name-bracelet.css → accessibility.css
-- همه‌ی صفحه‌ها: accessibility.css در پایان CSSهای صفحه لود می‌شود
-- admin: CSS مشترک نداره (استایل خودش inline هست)
-
-## حذف‌شده از studio.css (در هیچ صفحه‌ی استودیو استفاده نمی‌شد)
-.hero, .hero-card, .sec, .lead, .paths/.path, .steps, .chips, .foot (کپی قدیمی صفحه‌ی اصلی)،
-.gal-grid, .gcard, .fav, .dlg, .dstats (گالری قدیمی)، .logo i و keyframes bob.
+- استایل‌های تکراری قدیمی (hero/nav/polish/fixes/recovery) در باندل صفحه‌ی اصلی
+  ادغام شده‌اند. فایل‌های منبع برای صفحه‌های دیگر باقی مانده‌اند.
+- بعد از تغییر هر فایل، `?v=` همان فایل را در HTML بالا ببر.
+- بررسی یکدستی نسخه‌ها: `node tools/asset-versions.js check --no-git`.

@@ -82,7 +82,7 @@ const write = (rel, txt) => {
 };
 
 /* فونت‌ها self-host شده‌اند؛ هیچ صفحه‌ای به Google Fonts وابسته نیست. */
-const FONT = '<link rel="stylesheet" href="/css/fonts.css">';
+const FONT = '<link rel="preload" href="/fonts/vazirmatn-var.woff2?v=subset1" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fonts.css">';
 const { HEAD, FOOT } = require(path.join(ROOT, "lib/generated-page-layout.js"))(
   { SITE, FONT, esc },
 );

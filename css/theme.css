@@ -831,7 +831,7 @@ html:not([data-theme="dark"]) .sf {
   color: var(--sf-ink);
 }
 html:not([data-theme="dark"]) .sf__bottom { border-block-start-color: rgba(60, 40, 20, .14); }
-html:not([data-theme="dark"]) .sf__logo img { content: url("/img/cara-logo-fa.png"); }
+html:not([data-theme="dark"]) .sf__logo img { content: url("/img/cara-logo-fa.webp"); }
 html:not([data-theme="dark"]) .sf__seal { box-shadow: 0 10px 26px rgba(60, 44, 20, .14); }
 
 /* 7) علاقه‌مندی و اشتراک‌گذاری روی کارت: کنتراست بیشتر */
