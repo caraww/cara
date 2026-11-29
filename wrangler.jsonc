@@ -12,6 +12,7 @@
     "BASE_URL": "https://caraw.ir",
     "PRICE_PER_BEAD": "1500",
     "BASE_FEE": "150000",
+    "SHIPPING_TOMAN": "100000",
     "ZIBAL_BASE": "https://relay.caraw.ir/relay.php",
     "TEST_MODE": "0", // محصول آزمایشی فقط در Preview فعال است؛ در Production غیرفعال
     "GAME_GOAL": "12",
@@ -25,6 +26,7 @@
       "BASE_URL": "https://preview.invalid",
       "PRICE_PER_BEAD": "1500",
       "BASE_FEE": "150000",
+      "SHIPPING_TOMAN": "100000",
       "ZIBAL_BASE": "https://preview.invalid/relay.php",
       "TEST_MODE": "1",
       "GAME_GOAL": "12",

@@ -19,7 +19,21 @@
       quantity: Number(i.quantity) || 1,
     }));
   }
-  function ecom(name, cart, items) {
+  let shippingToman = 100000;
+  let lastCartTotal = 0;
+  const shippingText = () => Number(shippingToman).toLocaleString("fa-IR") + " تومان";
+  function paintTotals() {
+    const ship = $("cartShipping"), grand = $("cartGrand");
+    if (ship) ship.textContent = shippingText();
+    if (grand) grand.textContent = (lastCartTotal + Number(shippingToman)).toLocaleString("fa-IR") + " تومان";
+  }
+  fetch("/api/config", { cache: "no-store" }).then((r) => r.json()).then((cfg) => {
+    const value = Number(cfg && cfg.shippingToman);
+    if (Number.isFinite(value) && value >= 0) shippingToman = value;
+    paintTotals();
+  }).catch(() => {});
+
+    function ecom(name, cart, items) {
     if (!window.CARA || !CARA.ecom) return;
     CARA.ecom(name, {
       currency: "IRT",
@@ -72,7 +86,9 @@
       return;
     }
     $("cartCount").textContent = fa(cart.totalItems);
+    lastCartTotal = Number(cart.totalToman) || 0;
     $("cartTotal").innerHTML = saleHTML(cart.originalTotalToman, cart.totalToman);
+    paintTotals();
     $("checkoutButton").href = cart.items.every((item) => item.available) ? "/checkout.html?cart=1" : "#";
     $("checkoutButton").setAttribute("aria-disabled", String(!cart.items.every((item) => item.available)));
     $("checkoutButton").style.opacity = cart.items.every((item) => item.available) ? "1" : ".45";
