@@ -20,6 +20,14 @@ test("shared cara visual system is loaded after page styles on primary pages", (
     "customers.html",
   ]) {
     const html = read(file);
+    if (file === "index.html") {
+      assert.match(html, /<style data-home-bundle="1">/, file + " should load the bundled shared layer");
+      continue;
+    }
+    if (file === "gallery.html") {
+      assert.match(html, /<style data-gallery-bundle="1">/, file + " should load the bundled shared layer");
+      continue;
+    }
     const polishMatch = html.match(/\/css\/polish\.css\?v=\d+/);
     assert.ok(polishMatch, file + " should load polish.css");
     const polishPath = polishMatch[0];

@@ -18,7 +18,7 @@ test("homepage contains one interactive live-weaving section and all controls", 
   assert.match(html, /<section\s+class="cara-weaving"[\s\S]*?id="weaving"/);
   assert.match(html, /ببین چطور می‌بافم/);
   assert.match(html, /src="\/media\/cara-weaving\.MP4(?:\?v=\d+)?"/);
-  assert.match(html, /css\/weaving\.css\?v=\d+/);
+  assert.match(html, /<style data-home-bundle="1">/);
   assert.match(html, /querySelector\("\.cara-weaving__video"\)/);
   assert.ok(html.indexOf('class="cara-weaving"') < html.indexOf('class="wv-home"'), "video section should appear before interactive name weaving");
   assert.equal((html.match(/class="cara-weaving"/g) || []).length, 1, "the video section appears exactly once");
@@ -29,10 +29,11 @@ test("weaving script loads after the shared palette and before decor", () => {
   const html = read("index.html");
   const pos = (re) => { const m = html.match(re); return m ? m.index : -1; };
   const palette = pos(/src="js\/palette\.js\?v=[\w.-]+"/);
-  const weave = pos(/src="js\/weave\.js\?v=[\w.-]+"/);
-  const decor = pos(/src="js\/decor\.js\?v=[\w.-]+"/);
-  assert.ok(palette >= 0 && weave > palette && decor > weave);
-  assert.match(html, /href="css\/weave\.css\?v=[\w.-]+"/);
+  const defer = pos(/data-src="\/js\/home-defer\.bundle\.js\?v=[\w.-]+"/);
+  assert.ok(palette >= 0 && defer > palette, "the deferred bundle loads after palette");
+  const build = read("tools/build-home-js.js");
+  assert.ok(build.indexOf('"js/weave.js"') < build.indexOf('"js/decor.js"'), "weave runs before decor inside the bundle");
+  assert.match(html, /<style data-home-bundle="1">/);
 });
 
 test("decor keeps the shared loom dialog and restores the original homepage loom animation", () => {

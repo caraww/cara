@@ -13,7 +13,7 @@ test("homepage uses the hx hero with the photo stage and the shared header", () 
   assert.match(html, /class="hx__copy"/);
   assert.match(html, /class="hx__stage"/);
   assert.match(html, /id="heroStage"/);
-  assert.match(html, /nav-hero\.css\?v=[\w.-]+/);
+  assert.match(html, /<style data-home-bundle="1">/);
   assert.match(html, /nav-hero\.js\?v=[\w.-]+/);
   assert.match(css, /\.hx__in/);
   assert.match(css, /\.hx__copy/);
@@ -49,7 +49,7 @@ test("legacy cn and hero2 markup is not required by the current homepage", () =>
   const html = read("index.html");
   assert.doesNotMatch(html, /class="hero hero2"/);
   assert.doesNotMatch(html, /class="cn-header"/);
-  assert.doesNotMatch(html, /cara-bracelet-lineup/);
+  assert.doesNotMatch(html, /class="cara-bracelet-lineup"/);
   assert.match(html, /class="sh"/);
   assert.match(html, /class="sh__toggle"/);
 });

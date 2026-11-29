@@ -36,12 +36,18 @@ test("all primary and generated pages receive the shared mobile menu", () => {
   const pages = ["index.html", "builder.html", "upload.html", "gallery.html", "checkout.html", "game.html", "name-bracelet.html", "account.html"];
   for (const page of pages) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
-    const navCss = html.indexOf("/css/nav-hero.css?v=");
     const navScript = html.indexOf("js/nav-hero.js?v=");
-    const polishCss = html.search(/\/css\/polish\.css\?v=\d+/);
-    assert.ok(navCss >= 0, page + " loads the current shared header stylesheet");
     assert.ok(navScript >= 0, page + " loads the current shared header behavior");
-    assert.ok(polishCss >= 0 && navCss > polishCss, page + " loads the header layer after shared polish");
+    if (page === "index.html") {
+      assert.match(html, /<style data-home-bundle="1">/, page + " loads the bundled shared styles");
+    } else if (page === "gallery.html") {
+      assert.match(html, /<style data-gallery-bundle="1">/, page + " inlines the bundled shared styles");
+    } else {
+      const navCss = html.indexOf("/css/nav-hero.css?v=");
+      const polishCss = html.search(/\/css\/polish\.css\?v=\d+/);
+      assert.ok(navCss >= 0, page + " loads the current shared header stylesheet");
+      assert.ok(polishCss >= 0 && navCss > polishCss, page + " loads the header layer after shared polish");
+    }
     if (page === "index.html") {
       assert.match(html, /class="sh"/);
       assert.match(html, /class="sh__toggle"/);

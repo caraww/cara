@@ -49,6 +49,6 @@ test("all homepage content uses one shared 1240px frame and matching gutters", (
   assert.match(frame, /padding-inline: var\(--page-frame-gutter\)/);
   assert.match(frame, /\.sec,[\s\S]*?\.cara-weaving,[\s\S]*?\.wv-home/);
   assert.match(frame, /\.foot \{[\s\S]*?padding-inline: max\(/);
-  assert.match(html, /css\/page-frame\.css\?v=2/);
+  assert.match(html, /<style data-home-bundle="1">/);
   assert.equal((html.match(/class="hx__card/g) || []).length, 3);
 });
