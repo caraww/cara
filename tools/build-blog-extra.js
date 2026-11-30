@@ -84,7 +84,7 @@ function article({ slug, title, desc, h1, kicker, date, body, faqs }) {
   <link rel="stylesheet" href="/css/fonts.css?v=20261128-cache1">
   <link rel="stylesheet" href="/css/blog.css?v=20261128-cache1">
   ${footerCSS}
-  <link rel="stylesheet" href="/css/premium.css?v=20261128-galtools">
+  <link rel="stylesheet" href="/css/premium.css?v=20261130-cache2">
   <link rel="alternate" type="application/rss+xml" title="دفتر کارا | cara journal" href="/feed.xml">
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
   ${gtmSnippet()}

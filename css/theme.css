@@ -1068,3 +1068,95 @@ html[data-theme="dark"] body .mini-gal > a b {
 html[data-theme="dark"] body .mini-gal > a:hover {
   border-color: rgba(217, 187, 133, .6) !important;
 }
+
+/* ==========================================================================
+   کارت ویدیوی «ببین چطور می‌بافم» — قاب طلایی-یاسی، درخشش نرم، کپشن گرد
+   (فقط ظاهر؛ HTML و اسکریپت پخش‌خودکار دست‌نخورده)
+   ========================================================================== */
+html body .cara-weaving__media {
+  position: relative;
+  isolation: isolate;
+  max-width: 300px;
+}
+/* هاله‌ی نرم پشت ویدیو تا کارت روی صفحه شناور بشه */
+html body .cara-weaving__media::before {
+  content: "";
+  position: absolute;
+  inset: 6% -16% 14%;
+  z-index: -1;
+  background: radial-gradient(60% 55% at 50% 50%, rgba(184, 151, 90, .28), rgba(155, 143, 193, .18) 55%, transparent 76%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+html body .cara-weaving__stage {
+  max-width: 300px;
+  padding: 6px;
+  border: 0;
+  border-radius: 30px;
+  background: linear-gradient(150deg, #ecd8ab 0%, #b8975a 40%, #9b8fc1 100%);
+  box-shadow: 0 2px 4px rgba(36, 36, 49, .08), 0 26px 50px rgba(36, 36, 49, .24);
+  transition: transform .35s var(--cc-ease, ease), box-shadow .35s var(--cc-ease, ease);
+}
+html body .cara-weaving__video {
+  border-radius: 24px;
+  background: #17192e;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07);
+}
+@media (hover: hover) and (pointer: fine) {
+  html body .cara-weaving__stage:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(36, 36, 49, .1), 0 34px 64px rgba(36, 36, 49, .3);
+  }
+}
+html body .cara-weaving__stage:focus-within {
+  box-shadow: 0 26px 50px rgba(36, 36, 49, .24), var(--cc-ring, 0 0 0 3px rgba(155, 143, 193, .45));
+}
+/* کپشن به شکل قرص کوچک با نقطه‌ی طلایی */
+html body .cara-weaving__caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 7px 16px;
+  border: 1px solid rgba(184, 151, 90, .38);
+  border-radius: 999px;
+  background: rgba(184, 151, 90, .08);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+html body .cara-weaving__caption::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b8975a;
+  flex: none;
+}
+
+/* شب */
+html[data-theme="dark"] body .cara-weaving__media::before {
+  background: radial-gradient(60% 55% at 50% 50%, rgba(217, 187, 133, .22), rgba(155, 143, 193, .2) 55%, transparent 76%);
+}
+html[data-theme="dark"] body .cara-weaving__stage {
+  background: linear-gradient(150deg, #d9bb85 0%, #8a6d3b 45%, #6d628f 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .35), 0 28px 54px rgba(0, 0, 0, .55);
+}
+html[data-theme="dark"] body .cara-weaving__caption {
+  border-color: rgba(217, 187, 133, .3);
+  background: rgba(217, 187, 133, .08);
+}
+
+/* موبایل: کارت مرکز و کمی بزرگ‌تر از قبل */
+@media (max-width: 760px) {
+  html body .cara-weaving__media,
+  html body .cara-weaving__stage {
+    max-width: min(260px, 74vw);
+  }
+  html body .cara-weaving__media { margin-inline: auto; }
+  html body .cara-weaving__stage { border-radius: 26px; padding: 5px; }
+  html body .cara-weaving__video { border-radius: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .cara-weaving__stage { transition: none; }
+  html body .cara-weaving__stage:hover { transform: none; }
+}
