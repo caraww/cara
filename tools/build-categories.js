@@ -42,7 +42,7 @@ function head({ title, desc, p, ld }) {
   <link rel="stylesheet" href="/css/site-nav.css?v=20261128-cache1">
   <link rel="stylesheet" href="/css/nav-hero.css?v=20261129-navfix">
   <link rel="stylesheet" href="/css/premium.css?v=20261130-cache2">
-  <link rel="stylesheet" href="/css/theme.css?v=20261130-videocard">
+  <link rel="stylesheet" href="/css/theme.css?v=20261130-sitepolish">
   <script src="/js/theme.js?v=20261128-cache1" defer></script>
   ${gtmSnippet()}
   <script type="application/ld+json">${JSON.stringify(ld)}</script>

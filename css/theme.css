@@ -1160,3 +1160,79 @@ html[data-theme="dark"] body .cara-weaving__caption {
   html body .cara-weaving__stage { transition: none; }
   html body .cara-weaving__stage:hover { transform: none; }
 }
+
+/* ==========================================================================
+   site-polish.css — زیباسازی عمومی: دکمه‌ها، سؤالات متداول، انتخاب متن
+   فقط سطح ظاهری؛ استودیو و پالت دست‌نخورده. روشن/تیره پشتیبانی می‌شود.
+   ========================================================================== */
+::selection { background: rgba(184, 151, 90, .32); color: inherit; }
+
+/* ---- دکمه‌ها ---- */
+html body:not(.builder-page) .btn {
+  border-radius: 14px;
+  font-weight: 700;
+  transition: transform .25s var(--cc-ease, ease), box-shadow .25s var(--cc-ease, ease),
+    background .2s, color .2s, border-color .2s;
+}
+html body:not(.builder-page) :is(.btn.plum, .btn.dark, .btn.accent) {
+  box-shadow: 0 1px 2px rgba(36, 36, 49, .1), 0 10px 22px rgba(52, 59, 100, .22);
+}
+html body:not(.builder-page) .btn.line { border-color: rgba(52, 59, 100, .38); }
+html[data-theme="dark"] body:not(.builder-page) .btn.line { border-color: rgba(236, 233, 246, .42); }
+@media (hover: hover) and (pointer: fine) {
+  html body:not(.builder-page) .btn:not(:disabled):not(.is-disabled):hover { transform: translateY(-2px); }
+  html body:not(.builder-page) :is(.btn.plum, .btn.dark, .btn.accent):not(:disabled):hover {
+    box-shadow: 0 2px 4px rgba(36, 36, 49, .12), 0 16px 30px rgba(52, 59, 100, .3);
+  }
+}
+html body:not(.builder-page) .btn:not(:disabled):not(.is-disabled):active { transform: scale(.98); }
+
+/* ---- سؤالات متداول (صفحه‌ی faq) ---- */
+html body .cp__faq details {
+  border-radius: 18px;
+  border: 1px solid rgba(184, 151, 90, .26);
+  box-shadow: 0 1px 2px rgba(36, 36, 49, .04);
+  transition: box-shadow .3s var(--cc-ease, ease), border-color .3s;
+}
+html body .cp__faq details[open] {
+  border-color: rgba(184, 151, 90, .55);
+  box-shadow: var(--cc-shadow, 0 8px 24px rgba(36, 36, 49, .08));
+}
+html body .cp__faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  list-style: none;
+  padding: 16px 18px;
+  font-weight: 700;
+}
+html body .cp__faq summary::-webkit-details-marker { display: none; }
+html body .cp__faq summary::after {
+  content: "+";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(184, 151, 90, .14);
+  color: #8a6d3b;
+  font-size: 20px;
+  line-height: 1;
+  transition: transform .25s var(--cc-ease, ease), background .25s;
+}
+html body .cp__faq details[open] summary::after { content: "−"; background: rgba(184, 151, 90, .26); }
+html body .cp__faq details > div { padding: 0 18px 16px; line-height: 1.95; }
+html[data-theme="dark"] body .cp__faq details {
+  background: var(--cara-surface);
+  border-color: var(--cara-line);
+}
+html[data-theme="dark"] body .cp__faq summary { color: var(--cara-text); }
+html[data-theme="dark"] body .cp__faq summary::after { color: #d9bb85; background: rgba(217, 187, 133, .14); }
+html[data-theme="dark"] body .cp__faq details[open] { border-color: rgba(217, 187, 133, .5); }
+
+@media (prefers-reduced-motion: reduce) {
+  html body:not(.builder-page) .btn, html body .cp__faq details, html body .cp__faq summary::after { transition: none; }
+  html body:not(.builder-page) .btn:hover, html body:not(.builder-page) .btn:active { transform: none !important; }
+}
