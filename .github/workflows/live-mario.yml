@@ -1,0 +1,20 @@
+name: Live Mario media check
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe gallery media
+        run: |
+          for u in \
+            "https://caraw.ir/img/works-thumbs/%D9%85%D8%A7%D8%B1%DB%8C%D9%88-480.webp?v=mx21bwy0" \
+            "https://caraw.ir/img/works-thumbs/%D9%85%D8%A7%D8%B1%DB%8C%D9%88-240.webp?v=mx21bwy0" \
+            "https://caraw.ir/img/works-thumbs/%D9%85%D8%A7%D8%B1%DB%8C%D9%88.webp?v=mx21bwy0" \
+            "https://caraw.ir/img/works-thumbs/%D9%85%D8%A7%D8%B1%DB%8C%D9%88.avif?v=mx21bwy0" \
+            "https://caraw.ir/img/works-view/%D9%85%D8%A7%D8%B1%DB%8C%D9%88.webp?v=mx21bwy0" \
+            "https://caraw.ir/img/works-thumbs/%DA%A9%D9%88%DA%A9%D8%A7-480.webp?v=mx21bwy0" \
+          ; do
+            echo "== $u"
+            curl -sS -o /tmp/media -w 'status=%{http_code} type=%{content_type} size=%{size_download}\n' --max-time 25 "$u" || true
+            head -c 40 /tmp/media | od -An -tx1 | head -2
+          done
