@@ -119,9 +119,9 @@
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .45));
 }
 
-/* The 6px top padding keeps the lifted pair clear of the fixed header. */
+/* The 6px top padding keeps the lifted card clear of the fixed header. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html body .cara-weaving__media-group:hover .cara-weaving__stage {
+  html body .cara-weaving__media-group .cara-weaving__stage:hover {
     transform: translateY(-5px);
   }
 }
