@@ -33,10 +33,10 @@ h3,
   font-size: 13.5px;
 }
 
-/* ۵) ویدیوی بافت روی دسکتاپ خیلی کوچیکه (۲۲۰ پیکسل) و کنترل‌هاش فشرده می‌شن */
-@media (min-width: 761px) {
+/* ۵) دو کارت ویدیوی بافت روی دسکتاپ کنار هم جا بشن */
+@media (min-width: 981px) {
   .cara-weaving__inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 502px);
   }
   .cara-weaving__media {
     max-width: 280px;
