@@ -32,8 +32,10 @@ test("handmade video feature is compact and proportionate", () => {
     assert.match(video, /poster="[^"]+firstframe"/);
   }
   assert.match(html, /class="cara-weaving__logo"/);
+  assert.equal((html.match(/class="cara-weaving__screen"/g) || []).length, 2);
   assert.match(css, /\.cara-weaving__media-group \{[\s\S]*?padding-block-start: 6px/);
   assert.match(css, /\.cara-weaving__media-group \.cara-weaving__stage:hover/);
+  assert.match(css, /\.cara-weaving__logo \{[\s\S]*?width: 22\.6%/);
 });
 
 test("name bracelet starts with Cara in gold on purple", () => {
