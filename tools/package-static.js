@@ -74,7 +74,10 @@ for (const name of fs.readdirSync(root)) {
 }
 for (const dir of dirs) {
   const from = path.join(root, dir);
-  if (fs.existsSync(from)) fs.cpSync(from, path.join(out, dir), { recursive: true, preserveTimestamps: true });
+  if (!fs.existsSync(from)) continue;
+  const options = { recursive: true, preserveTimestamps: true };
+  if (dir === "media") options.filter = (src) => !/\.(mov)$/i.test(src);
+  fs.cpSync(from, path.join(out, dir), options);
 }
 for (const name of files) {
   const from = path.join(root, name);
