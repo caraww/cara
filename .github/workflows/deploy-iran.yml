@@ -80,7 +80,7 @@ jobs:
           FTP_DIR: ${{ secrets.IRAN_FTP_DIR }}
         run: |
           set -euo pipefail
-          echo "Uploading the two weaving clips and the backstage poster."
+          echo "Uploading the two weaving clips and both first-frame posters."
           lftp -c "
             set ftp:ssl-allow yes;
             set ssl:verify-certificate no;
@@ -89,6 +89,7 @@ jobs:
             open -u \"$FTP_USER\",\"$FTP_PASS\" \"$FTP_HOST\";
             put dist/site/media/cara-weaving.MP4 -o \"${FTP_DIR:-public_html}/media/cara-weaving.MP4\";
             put dist/site/media/cara-weaving-backstage-portrait.mp4 -o \"${FTP_DIR:-public_html}/media/cara-weaving-backstage-portrait.mp4\";
+            put dist/site/img/cara-weaving-loom-poster-540.webp -o \"${FTP_DIR:-public_html}/img/cara-weaving-loom-poster-540.webp\";
             put dist/site/img/cara-weaving-backstage-poster-portrait.webp -o \"${FTP_DIR:-public_html}/img/cara-weaving-backstage-poster-portrait.webp\";
             bye
           "
@@ -122,6 +123,7 @@ jobs:
             "https://caraw.ir/img/works-view/%D9%85%D8%A7%D8%B1%DB%8C%D9%88.webp" \
             "https://caraw.ir/media/cara-weaving.MP4" \
             "https://caraw.ir/media/cara-weaving-backstage-portrait.mp4" \
+            "https://caraw.ir/img/cara-weaving-loom-poster-540.webp" \
             "https://caraw.ir/img/cara-weaving-backstage-poster-portrait.webp" \
           ; do
             code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 -r 0-0 "$u" || true)
