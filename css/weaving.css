@@ -69,6 +69,7 @@
   justify-content: center;
   width: 100%;
   min-width: 0;
+  padding-block-start: 6px;
 }
 .cara-weaving__media {
   width: 100%;
@@ -78,6 +79,7 @@
   text-align: center;
 }
 .cara-weaving__stage {
+  position: relative;
   display: block;
   width: 100%;
   max-width: 240px;
@@ -106,10 +108,21 @@
   font-size: 13px;
 }
 
-/* Keep the hover lift on the shadow only; moving the card up can slide its top under the fixed header. */
-@media (hover: hover) and (pointer: fine) {
-  html body .cara-weaving__media-group .cara-weaving__stage:hover {
-    transform: none;
+.cara-weaving__logo {
+  position: absolute;
+  inset-block-start: 14px;
+  left: 14px;
+  z-index: 2;
+  width: clamp(48px, 32%, 76px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .45));
+}
+
+/* The 6px top padding keeps the lifted pair clear of the fixed header. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html body .cara-weaving__media-group:hover .cara-weaving__stage {
+    transform: translateY(-5px);
   }
 }
 @media (max-width: 980px) {
@@ -133,6 +146,7 @@
   .cara-weaving__media-group .cara-weaving__media { max-width: none; }
   .cara-weaving__media-group .cara-weaving__stage { max-width: none; }
   .cara-weaving__caption { margin-top: 10px; font-size: 12px; }
+  .cara-weaving__logo { inset-block-start: 9px; left: 9px; width: clamp(44px, 32%, 60px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .cara-weaving__link { transition: none; }
