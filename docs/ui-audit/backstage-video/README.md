@@ -20,7 +20,8 @@
 - فید ورود/خروج کوتاه.
 - خروجی `media/cara-weaving-backstage-portrait.mp4`: ۷۲۰×۱۲۸۰ (۹:۱۶)، H.264،
   CRF 24، ۱۶ ثانیه، ۳٫۲MB، با `faststart`.
-- پوستر `img/cara-weaving-backstage-poster-portrait.webp`: ۳۲KB.
+- پوستر `img/cara-weaving-backstage-poster-portrait.webp`: ۵۱KB، اولین فریم روشنِ همین ویدیو (ویدیو یک فید کوتاه از سیاه دارد).
+- هر دو کارت یک رفتار دارند: `autoplay`، `muted`، `loop`، `controls` و `preload="metadata"`. مرورگرها autoplay با صدا را بلاک می‌کنند؛ صدا با کلیک روی آیکن بلندگو روشن می‌شود.
 
 ## موسیقی
 
@@ -50,8 +51,9 @@
 ## بررسی
 
 - بدون سرریز افقی در ۳۷۵، ۷۶۸ و ۱۲۸۰.
-- پخش با کلیک شروع می‌شود؛ `readyState` بعد از پخش ۴، `muted=false`.
-- `preload="none"` و بدون autoplay؛ پوستر تنها ۳۲KB است.
+- هر دو ویدیو بی‌صدا autoplay می‌شوند؛ `readyState` بعد از پخش ۴.
+- صدا با کلیک روی آیکن بلندگو روشن می‌شود؛ autoplay با صدا توسط مرورگر بلاک می‌شود.
+- پوسترها از اولین فریم روشن همان ویدیو ساخته شدند؛ ۳۲KB و ۵۱KB.
 - `npm test`، `check:seo` و `check:cache` پاس.
 - بستهٔ استاتیک `dist/site` فایل `.MOV` را شامل نمی‌شود؛ آپلود ایران هم
   فقط دو کلیپ به‌علاوهٔ پوستر را می‌فرستد.

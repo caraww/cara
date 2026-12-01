@@ -21,7 +21,16 @@ test("handmade video feature is compact and proportionate", () => {
   const css = read("css/weaving.css");
   assert.match(css, /\.cara-weaving__media-group \{[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 240px\)\)/);
   assert.match(css, /max-width: 240px/);
-  assert.match(read("index.html"), /<h2 id="weaving-title">ببین چطور می‌بافم<\/h2>/);
+  const html = read("index.html");
+  assert.match(html, /<h2 id="weaving-title">ببین چطور می‌بافم<\/h2>/);
+  const videos = html.match(/<video[\s\S]*?class="cara-weaving__video"[\s\S]*?<\/video>/g) || [];
+  assert.equal(videos.length, 2);
+  for (const video of videos) {
+    assert.match(video, /autoplay/);
+    assert.match(video, /muted/);
+    assert.match(video, /loop/);
+    assert.match(video, /poster="[^"]+firstframe"/);
+  }
 });
 
 test("name bracelet starts with Cara in gold on purple", () => {
