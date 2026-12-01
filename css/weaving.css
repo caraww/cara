@@ -121,18 +121,6 @@
   font-size: clamp(15px, 1.3vw, 18px);
   line-height: 2.05;
 }
-.cara-weaving__backstage-note {
-  display: inline-flex;
-  align-items: center;
-  margin-top: 16px;
-  padding: 5px 12px;
-  color: #7a6a4b;
-  background: rgba(184, 151, 90, .08);
-  border: 1px solid rgba(184, 151, 90, .32);
-  border-radius: 999px;
-  font-size: 12.5px;
-  line-height: 1.7;
-}
 .cara-weaving__backstage-media {
   position: relative;
   isolation: isolate;
@@ -180,11 +168,6 @@
 html[data-theme="dark"] .cara-weaving__backstage { border-top-color: rgba(217, 187, 133, .24); }
 html[data-theme="dark"] .cara-weaving__backstage-copy h3 { color: var(--cara-text, #efeaf9); }
 html[data-theme="dark"] .cara-weaving__backstage-copy p { color: var(--cara-muted, #c9bfd6); }
-html[data-theme="dark"] .cara-weaving__backstage-note {
-  color: #d9bb85;
-  background: rgba(217, 187, 133, .08);
-  border-color: rgba(217, 187, 133, .32);
-}
 html[data-theme="dark"] .cara-weaving__backstage-stage {
   background: linear-gradient(150deg, #d9bb85 0%, #8a6d3b 45%, #6d628f 100%);
   box-shadow: 0 2px 4px rgba(0, 0, 0, .35), 0 26px 50px rgba(0, 0, 0, .5);
