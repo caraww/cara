@@ -68,7 +68,28 @@ jobs:
             set ftp:passive-mode yes;
             set net:max-retries 3;
             open -u \"$FTP_USER\",\"$FTP_PASS\" \"$FTP_HOST\";
-            mirror -R --only-newer --parallel=8 --verbose=1 --exclude-glob '*.webp' --exclude-glob '*.avif' --exclude-glob '*.png' --exclude-glob '*.jpg' --exclude-glob '*.jpeg' --exclude-glob '*.gif' --exclude-glob '*.mp4' --exclude-glob '*.webm' dist/site/ \"${FTP_DIR:-public_html}\";
+            mirror -R --only-newer --parallel=8 --verbose=1 --exclude-glob '*.webp' --exclude-glob '*.avif' --exclude-glob '*.png' --exclude-glob '*.jpg' --exclude-glob '*.jpeg' --exclude-glob '*.gif' --exclude-glob '*.mp4' --exclude-glob '*.MP4' --exclude-glob '*.webm' --exclude-glob '*.MOV' --exclude-glob '*.mov' dist/site/ \"${FTP_DIR:-public_html}\";
+            bye
+          "
+      - name: Upload weaving video
+        if: steps.ftp.outputs.configured == 'true'
+        env:
+          FTP_HOST: ${{ secrets.IRAN_FTP_HOST }}
+          FTP_USER: ${{ secrets.IRAN_FTP_USER }}
+          FTP_PASS: ${{ secrets.IRAN_FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.IRAN_FTP_DIR }}
+        run: |
+          set -euo pipefail
+          echo "Uploading the two weaving clips and the backstage poster."
+          lftp -c "
+            set ftp:ssl-allow yes;
+            set ssl:verify-certificate no;
+            set ftp:passive-mode yes;
+            set net:max-retries 3;
+            open -u \"$FTP_USER\",\"$FTP_PASS\" \"$FTP_HOST\";
+            put dist/site/media/cara-weaving.MP4 -o \"${FTP_DIR:-public_html}/media/cara-weaving.MP4\";
+            put dist/site/media/cara-weaving-backstage.mp4 -o \"${FTP_DIR:-public_html}/media/cara-weaving-backstage.mp4\";
+            put dist/site/img/cara-weaving-backstage-poster-1280.webp -o \"${FTP_DIR:-public_html}/img/cara-weaving-backstage-poster-1280.webp\";
             bye
           "
       - name: Upload gallery media
@@ -99,10 +120,13 @@ jobs:
             "https://caraw.ir/img/works-thumbs/%D9%85%D8%A7%D8%B1%DB%8C%D9%88.webp" \
             "https://caraw.ir/img/works-thumbs/%D9%85%D8%A7%D8%B1%DB%8C%D9%88-480.webp" \
             "https://caraw.ir/img/works-view/%D9%85%D8%A7%D8%B1%DB%8C%D9%88.webp" \
+            "https://caraw.ir/media/cara-weaving.MP4" \
+            "https://caraw.ir/media/cara-weaving-backstage.mp4" \
+            "https://caraw.ir/img/cara-weaving-backstage-poster-1280.webp" \
           ; do
-            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$u" || true)
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 -r 0-0 "$u" || true)
             echo "$code $u"
-            [ "$code" = "200" ] || { echo "::error::Gallery media is missing: $u"; exit 1; }
+            [ "$code" = "200" ] || [ "$code" = "206" ] || { echo "::error::Gallery media is missing: $u"; exit 1; }
           done
 
       - name: Verify API proxy
