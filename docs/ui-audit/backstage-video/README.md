@@ -6,7 +6,7 @@
 
 - **ویدیوی قبلی** کارت اصلی و عمودی بخش «ببین چطور می‌بافم» است؛ ماکرو،
   کم‌حجم و آمادهٔ پخش خودکار بی‌صدا.
-- **ویدیوی جدید** یک ردیف عریض «پشت صحنه» زیر همان بخش است؛ زاویهٔ شخصی،
+- **ویدیوی جدید** یک کارت عمودی ۹:۱۶ «پشت صحنه» زیر همان بخش است؛ زاویهٔ شخصی،
   دست‌ها و میز بافت را نشان می‌دهد و اعتماد می‌سازد. جایگزین ویدیوی قبلی
   نشد، چون آن کارت هویت بصری بخش را می‌سازد و نسخهٔ خام جدید برای قاب
   عمودی ۹:۱۶ کراپ بدی می‌داد.
@@ -17,18 +17,18 @@
 - اصلاح نور و رنگ: روشن‌تر، کمی گرم‌تر، کنتراست و اشباع بیشتر، بدون
   تغییر رنگ واقعی منجوق‌ها.
 - فید ورود/خروج کوتاه.
-- خروجی `media/cara-weaving-backstage-mixkit.mp4`: ۱۲۸۰×۷۲۰، H.264، CRF 24،
-  ۱۶ ثانیه، ۳٫۴MB، با `faststart`.
-- پوستر `img/cara-weaving-backstage-poster-mixkit.webp`: ۳۷KB.
+- خروجی `media/cara-weaving-backstage-portrait.mp4`: ۷۲۰×۱۲۸۰ (۹:۱۶)، H.264،
+  CRF 24، ۱۶ ثانیه، ۳٫۲MB، با `faststart`.
+- پوستر `img/cara-weaving-backstage-poster-portrait.webp`: ۳۲KB.
 
 ## موسیقی
 
-- قطعه: **Forever Love** از **Ahjay Stelino**
-- منبع: <https://mixkit.co/free-stock-music/tag/lullabies/> (فایل
-  `https://assets.mixkit.co/music/38/38.mp3`)
+- قطعه: **Smile** از **Michael Ramir C.**
+- منبع: <https://mixkit.co/free-stock-music/tag/children/> (فایل
+  `https://assets.mixkit.co/music/1076/1076.mp3`)
 - لایسنس: [Mixkit License](https://mixkit.co/license/#musicFree)؛ استفادهٔ تجاری رایگان و بدون نیاز به ذکر منبع
-- برش: ثانیهٔ ۶۴ تا ۸۰، با فید ورود/خروج
-- بلندی: حدود ‎-۱۶٫۷ LUFS، AAC 160k استریو
+- برش: ثانیهٔ ۱۶ تا ۳۲، با فید ورود/خروج
+- بلندی: حدود ‎-۱۷٫۸ LUFS، AAC 160k استریو
 - قطعه در مخزن جدا ذخیره نمی‌شود؛ فقط داخل ویدیو mux شده است.
 
 ## فایل‌ها
@@ -36,8 +36,8 @@
 | فایل | نقش |
 | --- | --- |
 | `media/cara-weaving2.MOV` | سورس خام؛ در بستهٔ انتشار نمی‌آید |
-| `media/cara-weaving-backstage-mixkit.mp4` | نسخهٔ وب با صدا |
-| `img/cara-weaving-backstage-poster-mixkit.webp` | پوستر |
+| `media/cara-weaving-backstage-portrait.mp4` | نسخهٔ وب با صدا |
+| `img/cara-weaving-backstage-poster-portrait.webp` | پوستر |
 | `css/weaving.css` | چیدمان ردیف پشت صحنه |
 | `index.html` | مارک‌آپ ویدیو و متن |
 
@@ -50,7 +50,7 @@
 
 - بدون سرریز افقی در ۳۷۵، ۷۶۸ و ۱۲۸۰.
 - پخش با کلیک شروع می‌شود؛ `readyState` بعد از پخش ۴، `muted=false`.
-- `preload="none"` و بدون autoplay؛ پوستر تنها ۳۷KB است.
+- `preload="none"` و بدون autoplay؛ پوستر تنها ۳۲KB است.
 - `npm test`، `check:seo` و `check:cache` پاس.
 - بستهٔ استاتیک `dist/site` فایل `.MOV` را شامل نمی‌شود؛ آپلود ایران هم
   فقط دو کلیپ به‌علاوهٔ پوستر را می‌فرستد.
