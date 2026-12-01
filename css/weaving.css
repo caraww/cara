@@ -90,11 +90,6 @@
   background: linear-gradient(145deg, #292b46 0%, #17192e 100%);
   box-shadow: 0 18px 38px rgba(23, 25, 46, .22);
 }
-.cara-weaving__screen {
-  position: relative;
-  display: block;
-  line-height: 0;
-}
 .cara-weaving__video {
   display: block;
   width: 100%;
@@ -111,17 +106,6 @@
   margin-top: 12px;
   color: #6d6274;
   font-size: 13px;
-}
-
-.cara-weaving__logo {
-  position: absolute;
-  inset-block-start: 6.25%;
-  left: 7.6%;
-  z-index: 2;
-  width: 22.6%;
-  height: auto;
-  pointer-events: none;
-  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .32));
 }
 
 /* The 6px top padding keeps the lifted card clear of the fixed header. */
@@ -184,4 +168,15 @@
   border-radius: 999px;
   background: linear-gradient(90deg, #a7853f 0%, #cfae6c 38%, #f0dba9 68%, #b8975a 100%);
   box-shadow: 0 2px 5px rgba(167, 133, 63, .16);
+}
+
+.cara-weaving__video:fullscreen,
+.cara-weaving__video:-webkit-full-screen {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 0;
+  background: #000;
 }
