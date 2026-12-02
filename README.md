@@ -96,7 +96,9 @@ npm run check:palette
 npm test
 ```
 
-- خروجی استاتیک از GitHub Pages منتشر می‌شود.
+- خروجی استاتیک از GitHub Pages منتشر می‌شود. استقرار ایران علاوه بر
+  `img/works-thumbs` و `img/works-view`، پوشه‌ی `img/works-cutouts` را هم
+  آپلود می‌کند تا لینک «از روی این عکس الگو بساز» صفحه‌های محصول کار کند.
 - Worker جداگانه با `npx wrangler deploy` منتشر می‌شود؛ تغییر `index.js`،
   `game-worker.js` یا `wrangler.jsonc` به‌تنهایی سایت را عوض نمی‌کند.
 - `SHIPPING_TOMAN` (پیش‌فرض `100000`) هزینه‌ی ثابت ارسال است و Worker آن را
