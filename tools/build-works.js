@@ -207,7 +207,9 @@ const works = [...groups].map(([base, items]) => {
         it.file,
       );
   });
-  const originalName = DIR === ORIGINAL_DIR ? file : fs.readdirSync(ORIGINAL_DIR).find((f) => f.replace(EXT, "") === base) || file;
+  const originalName = DIR === ORIGINAL_DIR
+    ? file
+    : fs.readdirSync(ORIGINAL_DIR).find((f) => fixFa(f.replace(EXT, "")).trim() === base) || file;
   const original = enc("img/works-cutouts/" + originalName) + verIn(ORIGINAL_DIR, originalName);
   const images = items.map((it) => { const d = derived.get(it.file); return d ? enc(d.view) + "?v=" + STAMP : enc("img/works-cutouts/" + it.file) + ver(it.file); });
   const d0 = derived.get(items[0].file), thumb = d0 ? enc(d0.thumb) + "?v=" + STAMP : images[0];
