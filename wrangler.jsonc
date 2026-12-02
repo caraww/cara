@@ -4,6 +4,9 @@
   "main": "index.js",
   "compatibility_date": "2026-10-01",
   "observability": { "enabled": true },
+
+  // Workers AI برای دستیار «کارا»؛ فقط مدل رایگان و با سقف درخواست در lib/assistant.mjs
+  "ai": { "binding": "AI" },
   // Lets /api/version report the deployed Worker version and the git tag set by CI.
   "version_metadata": { "binding": "CF_VERSION_METADATA" },
 

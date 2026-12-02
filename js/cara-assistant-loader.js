@@ -6,13 +6,13 @@
     if (!document.querySelector('link[data-cara-ai]')) {
       const css = document.createElement("link");
       css.rel = "stylesheet";
-      css.href = "/css/cara-assistant.css?v=20261202-1";
+      css.href = "/css/cara-assistant.css?v=20261202-5";
       css.dataset.caraAi = "1";
       document.head.appendChild(css);
     }
     if (!document.querySelector('script[data-cara-ai]')) {
       const js = document.createElement("script");
-      js.src = "/js/cara-assistant.js?v=20261202-1";
+      js.src = "/js/cara-assistant.js?v=20261202-5";
       js.defer = true;
       js.dataset.caraAi = "1";
       document.body.appendChild(js);
