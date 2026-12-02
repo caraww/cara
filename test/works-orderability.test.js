@@ -79,10 +79,10 @@ test("Album noOrder flag in source metadata matches both generated catalogs", ()
   assert.equal(sourceInfo["آلبوم.JPG"].noOrder, true);
 });
 
-test("all non-Album IDs, prices and orderability match the main-branch baseline", () => {
+test("all non-Album IDs, prices and orderability match the catalog baseline", () => {
   const currentById = new Map(browserWorks.map((w) => [w.id, w]));
   const baselineById = new Map(baseline.works.map((w) => [w.id, w]));
-  assert.equal(currentById.size, baselineById.size, "work count must not change");
+  assert.equal(currentById.size, baselineById.size, "existing catalog count must not change");
   assert.deepEqual([...currentById.keys()].sort(), [...baselineById.keys()].sort());
 
   for (const [id, before] of baselineById) {
