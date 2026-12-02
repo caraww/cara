@@ -58,7 +58,7 @@ test("generated bracelet and color pages share the same navigation and visual sy
   assert.ok(layout.includes("/css/bracelet-pages.css?v=12"));
   assert.match(layout, /\/css\/polish\.css\?v=[\w.-]+/);
   assert.ok(layout.includes("/css/premium.css?v=2"));
-  assert.match(layout, /\/js\/contact\.js\?v=[\w.-]+/);
+  assert.doesNotMatch(layout, /\/js\/contact\.js/);
   assert.match(layout, /\/css\/nav-hero\.css\?v=[\w.-]+/);
   assert.match(layout, /\/js\/nav-hero\.js\?v=[\w.-]+/);
 });

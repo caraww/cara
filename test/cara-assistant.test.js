@@ -112,9 +112,10 @@ test("assistant route rejects phone/email before calling the model", async () =>
   assert.equal((await response.json()).error, "sensitive_message");
 });
 
-test("mobile assistant tab peeks above the contact button", () => {
+test("mobile assistant tab sits at the bottom-left and above CTA bars", () => {
   const css = read("css/cara-assistant.css");
   assert.match(css, /cara-ai-peek/);
-  assert.match(css, /body:has\(#cara-contact\.is-open\) #cara-ai/);
-  assert.match(css, /#cara-ai\{left:0;right:auto;bottom:calc\(70px/);
+  assert.doesNotMatch(css, /cara-contact/);
+  assert.match(css, /#cara-ai\{left:0;right:auto;bottom:calc\(18px/);
+  assert.match(css, /body:has\(\.m-cta\.on\) #cara-ai[\s\S]*?bottom:calc\(88px/);
 });

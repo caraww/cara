@@ -17,7 +17,6 @@ const DEFER = [
   "js/home-blog-feed.js",
   "js/weave.js",
   "js/decor.js",
-  "js/contact.js",
   "js/pwa.js",
   "js/analytics.js",
   "js/recovery.js",
