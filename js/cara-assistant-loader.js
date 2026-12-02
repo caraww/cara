@@ -6,7 +6,7 @@
     if (!document.querySelector('link[data-cara-ai]')) {
       const css = document.createElement("link");
       css.rel = "stylesheet";
-      css.href = "/css/cara-assistant.css?v=20261202-aipolish";
+      css.href = "/css/cara-assistant.css?v=20261202-aipolish2";
       css.dataset.caraAi = "1";
       document.head.appendChild(css);
     }

@@ -1,5 +1,5 @@
 /* دستیار کارا — ویجت گوشهٔ سایت. استایل مستقل؛ با تم روشن/تیره هماهنگ می‌شود. */
-#cara-ai{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;font-family:var(--cara-font,"Vazir",Tahoma,system-ui,sans-serif);direction:rtl;color:var(--cara-text,#242431);--ai-gold:#b8975a;--ai-gold-ink:#7d5f26;--ai-plum:#241d31;--ai-plum-2:#3b2650;--ai-paper:#fffdf9;--ai-muted:#6b6274;--ai-line:#e4dccf}
+#cara-ai{position:fixed;left:16px;right:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;font-family:var(--cara-font,"Vazir",Tahoma,system-ui,sans-serif);direction:rtl;color:var(--cara-text,#242431);--ai-gold:#b8975a;--ai-gold-ink:#7d5f26;--ai-plum:#241d31;--ai-plum-2:#3b2650;--ai-paper:#fffdf9;--ai-muted:#6b6274;--ai-line:#e4dccf}
 #cara-ai *{box-sizing:border-box}
 #cara-ai button,#cara-ai input,#cara-ai textarea{font:inherit}
 #cara-ai .cara-ai__launcher{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 16px;border:1px solid #ffffff2e;border-radius:999px;background:linear-gradient(135deg,var(--ai-plum),var(--ai-plum-2));color:#fff;box-shadow:0 12px 30px #241d313d,0 0 0 1px #b8975a3d inset;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
@@ -10,13 +10,13 @@
 #cara-ai .cara-ai__mark:after{content:"";position:absolute;inset:auto 1px 1px auto;width:9px;height:9px;border:2px solid var(--ai-plum);border-radius:50%;background:#5bd39a}
 #cara-ai .cara-ai__label{font-size:15px;font-weight:700;white-space:nowrap;line-height:1.2}
 #cara-ai .cara-ai__label small{display:block;color:#d9c9a9;font-size:11px;font-weight:400;margin-top:2px}
-#cara-ai .cara-ai__hint{position:absolute;right:0;bottom:calc(100% + 10px);width:min(286px,calc(100vw - 32px));padding:13px 38px 13px 14px;border:1px solid #d9c8a8;border-radius:18px 18px 6px 18px;background:var(--ai-paper);color:#33283f;box-shadow:0 14px 34px #241d3126;font-size:13.5px;line-height:1.9;animation:cara-ai-hint-in .25s ease both}
+#cara-ai .cara-ai__hint{position:absolute;left:0;right:auto;bottom:calc(100% + 10px);width:min(286px,calc(100vw - 32px));padding:13px 38px 13px 14px;border:1px solid #d9c8a8;border-radius:18px 18px 18px 6px;background:var(--ai-paper);color:#33283f;box-shadow:0 14px 34px #241d3126;font-size:13.5px;line-height:1.9;animation:cara-ai-hint-in .25s ease both}
 #cara-ai .cara-ai__hint[hidden]{display:none}
 #cara-ai .cara-ai__hint b{display:block;color:var(--ai-gold-ink);font-size:12px;margin-bottom:3px}
 #cara-ai .cara-ai__hint button{position:absolute;top:7px;left:7px;width:28px;height:28px;border:0;border-radius:50%;background:#b8975a1f;color:#5b4a68;cursor:pointer;line-height:1}
 #cara-ai .cara-ai__hint button:hover{background:#b8975a38}
 #cara-ai .cara-ai__hint button:focus-visible{outline:2px solid var(--ai-gold);outline-offset:1px}
-#cara-ai .cara-ai__panel{position:absolute;right:0;bottom:calc(100% + 12px);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;width:min(382px,calc(100vw - 32px));height:min(590px,76svh);border:1px solid #d9c8a8;border-radius:24px;background:var(--ai-paper);box-shadow:0 24px 70px #241d3147;overflow:hidden;animation:cara-ai-panel-in .22s ease both}
+#cara-ai .cara-ai__panel{position:absolute;left:0;right:auto;bottom:calc(100% + 12px);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;width:min(382px,calc(100vw - 32px));height:min(590px,76svh);border:1px solid #d9c8a8;border-radius:24px;background:var(--ai-paper);box-shadow:0 24px 70px #241d3147;overflow:hidden;animation:cara-ai-panel-in .22s ease both}
 #cara-ai .cara-ai__panel[hidden]{display:none}
 #cara-ai .cara-ai__head{display:flex;align-items:center;gap:10px;padding:13px 14px;background:linear-gradient(135deg,var(--ai-plum),#33234a);color:#fff;border-bottom:1px solid #b8975a47}
 #cara-ai .cara-ai__head .cara-ai__mark{width:36px;height:36px;font-size:16px}
@@ -83,7 +83,7 @@
   #cara-ai .cara-ai__label{display:none}
   #cara-ai .cara-ai__mark{width:36px;height:36px;font-size:16px}
   #cara-ai .cara-ai__panel{position:fixed;inset:auto 0 0;width:100%;height:min(78svh,620px);max-height:calc(100svh - 10px);border-radius:22px 22px 0 0;border-bottom:0;animation-name:cara-ai-sheet-in}
-  #cara-ai .cara-ai__hint{position:fixed;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));width:min(300px,calc(100vw - 24px))}
+  #cara-ai .cara-ai__hint{position:fixed;left:12px;right:auto;bottom:calc(88px + env(safe-area-inset-bottom,0px));width:min(300px,calc(100vw - 24px))}
 }
 @keyframes cara-ai-peek{
   0%,70%,100%{transform:translateX(-10px) rotate(0)}
