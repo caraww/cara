@@ -20,14 +20,13 @@ test("public HTML pages contain no unsupported messaging links", () => {
   assert.deepEqual(offenders, [], "remove unsupported messaging links from every public page");
 });
 
-test("shared page generators and floating contact offer Instagram and phone only", () => {
+test("shared page generators keep Instagram and phone in the footer", () => {
   for (const file of [
     "lib/site-footer.js",
     "lib/generated-page-layout.js",
     "tools/build-pages.js",
     "tools/build-categories.js",
     "tools/build-blog-extra.js",
-    "js/contact.js",
   ]) {
     assert.doesNotMatch(read(file), /wa\.me|whats.?app|واتساپ/i, file);
   }

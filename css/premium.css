@@ -754,21 +754,6 @@ main.blog-article .blog-faq {
 .foot-nav a,
 .foot-contact a { color: #ddd4e8; }
 
-#cara-contact a {
-  width: 48px;
-  height: 48px;
-  border: 1px solid rgba(255, 255, 255, .18);
-  box-shadow: 0 10px 24px rgba(24, 17, 34, .28);
-}
-#cara-contact .cara-contact-instagram {
-  background: linear-gradient(135deg, #3b3156, #241c35);
-  color: #e7d3a5;
-}
-#cara-contact .cara-contact-phone {
-  background: linear-gradient(135deg, #e7d3a5, #c6a15f);
-  color: #241d12;
-}
-
 /* ---------- Generated bracelet pages ---------- */
 .pg { max-width: 1120px; padding-top: clamp(108px, 8vw, 132px); }
 .pg h1 { color: var(--cp-ink); font-size: clamp(30px, 4vw, 46px); }

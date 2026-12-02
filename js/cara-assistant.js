@@ -21,7 +21,7 @@
     if (p.startsWith("/blog/")) return "blog";
     return p;
   })();
-  const state = { open: false, busy: false, greeted: false, products: [], productsPromise: null, history: [], skipClick: false };
+  const state = { open: false, busy: false, greeted: false, products: [], productsPromise: null, history: [] };
 
   const faNum = (n) => {
     const num = Number(n);
@@ -580,17 +580,7 @@
     input.focus({ preventScroll: true });
   }
 
-  launcher.addEventListener("pointerdown", (event) => {
-    if (!document.querySelector("#cara-contact.is-open")) return;
-    event.preventDefault();
-    state.skipClick = true;
-    openChat("launcher");
-    setTimeout(() => { state.skipClick = false; }, 500);
-  });
-  launcher.addEventListener("click", (event) => {
-    if (state.skipClick) { event.preventDefault(); return; }
-    if (state.open) closeChat(); else openChat("launcher");
-  });
+  launcher.addEventListener("click", () => (state.open ? closeChat() : openChat("launcher")));
   closeBtn.addEventListener("click", closeChat);
   input.addEventListener("input", () => {
     sendBtn.disabled = !input.value.trim() || state.busy;

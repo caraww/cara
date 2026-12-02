@@ -327,9 +327,7 @@
 
   /* حالت تمام‌صفحه: هدر سایت کنار می‌رود و استودیو کل صفحه را می‌گیرد */
   body.bs-fs header.sh,
-  body.bs-fs header.top,
-  body.bs-fs .cara-contact,
-  body.bs-fs #cara-contact { display: none !important; }
+  body.bs-fs header.top { display: none !important; }
 
   body.bs-fs .wrap {
     padding: 8px !important;

@@ -497,7 +497,7 @@ function inject(file, block) {
   if (!/js\/contact\.js/.test(h))
     h = h.replace(
       "</body>",
-      '<script src="/js/contact.js" defer></script>\n</body>',
+      '</body>',
     );
   h = h.replace(
     /<script src="\/lib\/works-pricing\.js\?v=4"><\/script><script src="\/js\/sale\.js\?v=4" defer><\/script>\s*/g,
@@ -527,7 +527,7 @@ for (const f of [
   "name-bracelet.html",
 ])
   inject(f, null);
-console.log("✓ لینک‌های داخلی و contact.js گذاشته شد");
+console.log("✓ لینک‌های داخلی گذاشته شد");
 
 /* ---------- صفحات ثابت وبلاگ ---------- */
 urls.push("/blog/", "/blog/wrist-size.html", "/blog/color-meanings.html", "/blog/miyuki-delica.html", "/blog/bracelet-care.html", "/blog/miyuki-vs-chinese.html", "/blog/gift-ideas.html", "/blog/free-patterns.html", "/blog/bead-size-guide.html", "/blog/order-guide.html", "/blog/bracelet-styles.html");

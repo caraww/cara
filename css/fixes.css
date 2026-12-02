@@ -57,14 +57,6 @@ h3,
   height: 40px;
 }
 
-/* ۸) دکمه‌های شناور تماس/اینستاگرام روی موبایل، گوشه‌ی بوم طراحی و عکس‌به‌الگو رو می‌پوشونن */
-@media (max-width: 820px) {
-  body:has(.builder) #cara-contact,
-  body:has(.ws-page) #cara-contact {
-    display: none;
-  }
-}
-
 /* ۹) سبد خرید روی موبایل: اول لیست کالاها، بعدش خلاصه و دکمه‌ی پرداخت */
 @media (max-width: 760px) {
   .cart-summary {
