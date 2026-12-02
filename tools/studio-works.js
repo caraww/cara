@@ -14,9 +14,12 @@ const sharp = require("sharp");
 const DIR = path.join(__dirname, "..", "img", "works-cutouts-transparent");
 const SKIP = new Set(["info.json"]);
 const SILVER_ENDS = new Set(["دو گربه.png"]);
+// Bead centres in the source photo; the shadow cleanup must not erase them.
+const PROTECT = { "دو گربه.png": [[872, 442, 62], [912, 905, 62]] };
 const CANVAS = 1024;
 const MAX_BOX = 820;
 const ALPHA_CUT = 32;
+const ALPHA_TRIM = 8;
 const ALPHA_OPAQUE = 200;
 const SHADOW_RADIUS = Number(process.env.STUDIO_SHADOW_RADIUS || 2);
 const SHADOW_LUMA = Number(process.env.STUDIO_SHADOW_LUMA || 0.9);
@@ -67,6 +70,7 @@ async function normalise(file) {
   // is dropped so the string keeps its soft edge.
   const cleanShadow = silver;
   const bodyBox = { left: 140, right: 745, top: 210, bottom: 1595 };
+  const protect = PROTECT[file] || [];
 
   for (let y = 0; y < height; y += 1) {
     for (let x = 0; x < width; x += 1) {
@@ -84,6 +88,9 @@ async function normalise(file) {
       if (alpha > ALPHA_CUT && sat > 0.15) colourful[p] = 1;
       if (cleanShadow && x >= bodyBox.left && x <= bodyBox.right && y >= bodyBox.top && y <= bodyBox.bottom) {
         body[p] = 1;
+      }
+      for (const [cx, cy, radius] of protect) {
+        if ((x - cx) ** 2 + (y - cy) ** 2 <= radius ** 2) body[p] = 1;
       }
       if (alpha > ALPHA_OPAQUE) samples.push([luma, r, g, b]);
     }
@@ -152,6 +159,14 @@ async function normalise(file) {
         if (!near[p] && sat < 0.13 && luma < SHADOW_LUMA) alpha = 0;
       }
 
+      // Keep the pale cord and pearl ends opaque; otherwise they vanish on the
+      // white card background.
+      const cordMax = Math.max(r, g, b);
+      const cordMin = Math.min(r, g, b);
+      const cordSat = (cordMax - cordMin) / Math.max(cordMax, 1e-5);
+      const cordLuma = 0.299 * r + 0.587 * g + 0.114 * b;
+      if (alpha > 8 && cordSat < 0.14 && cordLuma > 0.7) alpha = Math.max(alpha, 235);
+
       r = clamp((r * wb[0] - 0.5) * 1.05 + 0.5, 0, 1);
       g = clamp((g * wb[1] - 0.5) * 1.05 + 0.5, 0, 1);
       b = clamp((b * wb[2] - 0.5) * 1.05 + 0.5, 0, 1);
@@ -165,7 +180,7 @@ async function normalise(file) {
       out[i + 2] = Math.round(b * 255);
       out[i + 3] = alpha <= 8 ? 0 : alpha;
 
-      if (alpha > ALPHA_CUT) {
+      if (alpha > ALPHA_TRIM) {
         if (x < minX) minX = x;
         if (y < minY) minY = y;
         if (x > maxX) maxX = x;
