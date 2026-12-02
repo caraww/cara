@@ -1236,3 +1236,15 @@ html[data-theme="dark"] body .cp__faq details[open] { border-color: rgba(217, 18
   html body:not(.builder-page) .btn, html body .cp__faq details, html body .cp__faq summary::after { transition: none; }
   html body:not(.builder-page) .btn:hover, html body:not(.builder-page) .btn:active { transform: none !important; }
 }
+
+/* CTAهای طلایی در شب: متن تیره بماند، حتی با هاور عمومی لینک‌های ناوبری */
+html[data-theme="dark"] .sh__nav a.sh__cta:hover,
+html[data-theme="dark"] .sh.is-solid .sh__nav a.sh__cta:hover {
+  background: #dfc18a;
+  color: #202033;
+}
+html[data-theme="dark"] .bf__cta,
+html[data-theme="dark"] .pg a.bf__cta,
+html[data-theme="dark"] .pg a.bf__cta:hover {
+  color: #241a35;
+}
