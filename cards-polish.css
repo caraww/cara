@@ -1,0 +1,114 @@
+/* ==========================================================================
+   cards-polish.css — لایه‌ی زیباسازی کارت‌ها (cara)
+   فقط سطح کارت‌ها را لمس می‌کند: گوشه، حاشیه، سایه، هاور، فوکوس.
+   - رنگ پس‌زمینه‌ی کارت‌ها (پاستلی/تیره) و CSS استودیو دست‌نخورده می‌مانند.
+   - روشن/تیره با متغیرهای زیر خودکار عوض می‌شود.
+   - باید آخرین لایه‌ی CSS باشد (انتهای theme.css).
+   ========================================================================== */
+:root {
+  --cc-radius: 22px;
+  --cc-radius-sm: 18px;
+  --cc-border: rgba(52, 59, 100, .11);
+  --cc-border-hover: rgba(184, 151, 90, .55);
+  --cc-shadow: 0 1px 2px rgba(36, 36, 49, .04), 0 8px 24px rgba(36, 36, 49, .06);
+  --cc-shadow-hover: 0 2px 4px rgba(36, 36, 49, .05), 0 20px 44px rgba(36, 36, 49, .13);
+  --cc-ring: 0 0 0 3px rgba(155, 143, 193, .45);
+  --cc-ease: cubic-bezier(.2, .7, .2, 1);
+}
+html[data-theme="dark"] {
+  --cc-border: rgba(236, 233, 246, .14);
+  --cc-border-hover: rgba(217, 187, 133, .5);
+  --cc-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .35);
+  --cc-shadow-hover: 0 2px 4px rgba(0, 0, 0, .35), 0 22px 48px rgba(0, 0, 0, .5);
+  --cc-ring: 0 0 0 3px rgba(217, 187, 133, .4);
+}
+
+/* ---- سطح مشترک همه‌ی کارت‌ها ---- */
+html body :is(.path, .wk-card, .wk-grid > *, .mini-gal > a, .featured-card, .post-card,
+  .cara-journal__card, .cart-item, .chl-card, .starter-card, .account-design, .account-order) {
+  border-radius: var(--cc-radius) !important;
+  border: 1px solid var(--cc-border) !important;
+  box-shadow: var(--cc-shadow) !important;
+  transition: transform .3s var(--cc-ease), box-shadow .3s var(--cc-ease), border-color .3s !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* هاور فقط روی ماوس واقعی؛ روی موبایل بدون پرش */
+@media (hover: hover) and (pointer: fine) {
+  html body :is(.path, .wk-card, .wk-grid > *, .mini-gal > a, .featured-card, .post-card,
+    .cara-journal__card, .chl-card, .starter-card, .account-design):hover {
+    transform: translateY(-5px) !important;
+    box-shadow: var(--cc-shadow-hover) !important;
+    border-color: var(--cc-border-hover) !important;
+  }
+}
+
+/* فشردن کارت روی لمس */
+html body :is(.wk-card, .mini-gal > a, .post-card, .cara-journal__card, .starter-card, .chl-card):active {
+  transform: scale(.985) !important;
+}
+
+/* فوکوس کیبورد: حلقه‌ی نرم به‌جای فقط outline */
+html body :is(.wk-card, .mini-gal > a, .post-card, .cara-journal__card, .starter-card, .chl-card, .path):focus-within,
+html body :is(.wk-card, .mini-gal > a, .post-card, .cara-journal__card, .starter-card):focus-visible {
+  box-shadow: var(--cc-shadow-hover), var(--cc-ring) !important;
+  border-color: var(--cc-border-hover) !important;
+}
+
+/* ---- کارت‌های گالری ---- */
+html body .wk-card { overflow: hidden; }
+html body .wk-card img {
+  transition: transform .6s var(--cc-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  html body .wk-card:hover img,
+  html body .mini-gal > a:hover img { transform: scale(1.045); }
+}
+html body .wk-card figcaption { padding: 14px 16px 18px; line-height: 1.7; }
+html body .wk-card figcaption b { font-size: 15.5px; letter-spacing: 0; }
+
+/* ---- کارت‌های «مسیر» صفحه‌ی اصلی: خط طلایی پایین هنگام هاور ---- */
+html body .path { position: relative; overflow: hidden; }
+html body .path::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 3px;
+  background: linear-gradient(90deg, transparent, #b8975a, transparent);
+  opacity: 0; transition: opacity .3s;
+}
+@media (hover: hover) and (pointer: fine) {
+  html body .path:hover::after { opacity: 1; }
+}
+
+/* ---- نمونه‌کارهای کوچک صفحه‌ی اصلی ---- */
+html body .mini-gal > a { overflow: hidden; }
+html body .mini-gal > a b { font-weight: 700; }
+
+/* ---- کارت اصلی/ویژه ---- */
+html body .featured-card { --cc-radius: 28px; overflow: hidden; }
+
+/* ---- کارت بلاگ و مجله ---- */
+html body :is(.post-card, .cara-journal__card) { overflow: hidden; }
+
+/* ---- سبد و پیگیری ---- */
+html body :is(.cart-item, .account-design, .account-order) { padding: clamp(14px, 2vw, 20px); }
+
+/* ---- موبایل: گوشه‌ی کوچک‌تر، سایه‌ی سبک‌تر ---- */
+@media (max-width: 640px) {
+  html body :is(.path, .wk-card, .wk-grid > *, .mini-gal > a, .featured-card, .post-card,
+    .cara-journal__card, .cart-item, .chl-card, .starter-card, .account-design, .account-order) {
+    border-radius: var(--cc-radius-sm) !important;
+    box-shadow: 0 1px 2px rgba(36, 36, 49, .04), 0 5px 16px rgba(36, 36, 49, .06) !important;
+  }
+  html[data-theme="dark"] body :is(.wk-card, .mini-gal > a, .post-card, .path) {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .35) !important;
+  }
+}
+
+/* ---- کاهش حرکت ---- */
+@media (prefers-reduced-motion: reduce) {
+  html body :is(.path, .wk-card, .wk-grid > *, .mini-gal > a, .featured-card, .post-card,
+    .cara-journal__card, .chl-card, .starter-card, .account-design):hover,
+  html body :is(.wk-card, .mini-gal > a, .post-card, .cara-journal__card, .starter-card, .chl-card):active {
+    transform: none !important;
+  }
+  html body .wk-card img, html body .mini-gal > a img { transition: none; transform: none !important; }
+}

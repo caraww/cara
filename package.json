@@ -18,7 +18,8 @@
     "build:home-js": "node tools/build-home-js.js",
     "package:static": "node tools/package-static.js",
     "visual:check": "node tools/visual-audit.js",
-    "check:cache": "node tools/asset-versions.js check"
+    "check:cache": "node tools/asset-versions.js check",
+    "studio:works": "node tools/studio-works.js"
   },
   "engines": {
     "node": ">=18"

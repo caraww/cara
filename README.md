@@ -73,6 +73,7 @@
 | دستور | کار |
 |---|---|
 | `node tools/build-works.js` | ساخت `js/works.js`، `data/works.json` و تصاویر سبک |
+| `node tools/studio-works.js` | یکسان‌سازی کادر، نور و رنگ کات‌اوت کارها (بدون تغییر الگو) |
 | `node tools/build-beads.js` | ساخت `js/beads.js` از `img/beads` |
 | `node tools/build-pages.js` | صفحه‌های دستبند/رنگ/دسته، JSON-LD، `sitemap.xml` |
 | `node tools/build-home-css.js` | ساخت باندل CSS صفحه‌ی اصلی |
