@@ -131,3 +131,165 @@ body:has(.cookie-bar) #cara-ai .cara-ai__hint{bottom:calc(108px + env(safe-area-
 @media(max-width:760px){
   body:has(.cookie-bar) #cara-ai .cara-ai__hint{bottom:calc(300px + env(safe-area-inset-bottom,0px))}
 }
+
+/* ==========================================================================
+   دستیار کارا — بازطراحی ظاهری (فقط CSS؛ HTML/JS و منطق چت دست‌نخورده)
+   روشن: کرم و طلایی، آرام و هماهنگ با سایت  |  شب: بنفش تیره با لبه‌ی طلایی
+   نماد «ک» با یک دستبند منجوقی کوچک عوض شده (با CSS کشیده می‌شود).
+   ========================================================================== */
+#cara-ai {
+  --ai-ease: cubic-bezier(.2, .7, .2, 1);
+  --bead-1: #343b64; --bead-2: #9b8fc1; --bead-3: #b8975a; --bead-4: #b9647a;
+}
+
+/* ---- نماد: حلقه‌ی منجوق به‌جای حرف ---- */
+#cara-ai .cara-ai__mark {
+  font-size: 0;
+  background: radial-gradient(circle at 50% 38%, #fffdf8 0%, #f3e8d3 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(184, 151, 90, .75), 0 2px 6px rgba(36, 29, 49, .18);
+}
+#cara-ai .cara-ai__mark::before {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 6px; height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow:
+    0 -11px 0 var(--bead-1), 7.8px -7.8px 0 var(--bead-2),
+    11px 0 0 var(--bead-3),  7.8px 7.8px 0 var(--bead-4),
+    0 11px 0 var(--bead-1),  -7.8px 7.8px 0 var(--bead-2),
+    -11px 0 0 var(--bead-3), -7.8px -7.8px 0 var(--bead-4);
+  transition: transform .6s var(--ai-ease);
+}
+#cara-ai .cara-ai__launcher:hover .cara-ai__mark::before { transform: rotate(45deg); }
+#cara-ai .cara-ai__head .cara-ai__mark::before { transform: scale(.94); }
+
+/* ---- دکمه‌ی شناور: قرص کرمی با لبه‌ی طلایی ---- */
+#cara-ai .cara-ai__launcher {
+  background: linear-gradient(135deg, #fffdf9, #f6ecd9);
+  color: #2a2038;
+  border-color: rgba(184, 151, 90, .55);
+}
+#cara-ai .cara-ai__label small { color: #7d5f26; }
+@media (min-width: 641px) {
+  #cara-ai .cara-ai__launcher {
+    box-shadow: 0 1px 2px rgba(36, 29, 49, .08), 0 14px 32px rgba(36, 29, 49, .18);
+    animation: cara-ai-glow 7s ease-in-out infinite;
+  }
+  #cara-ai .cara-ai__launcher:hover { animation: none; box-shadow: 0 2px 4px rgba(36, 29, 49, .1), 0 20px 40px rgba(36, 29, 49, .24); }
+}
+@keyframes cara-ai-glow {
+  0%, 82%, 100% { box-shadow: 0 1px 2px rgba(36, 29, 49, .08), 0 14px 32px rgba(36, 29, 49, .18); }
+  90% { box-shadow: 0 1px 2px rgba(36, 29, 49, .08), 0 14px 32px rgba(36, 29, 49, .18), 0 0 0 7px rgba(184, 151, 90, .22); }
+}
+#cara-ai .cara-ai__mark::after { border-color: #fffdf9; }
+
+/* ---- پنل ---- */
+#cara-ai .cara-ai__panel {
+  border-radius: 26px;
+  border-color: rgba(184, 151, 90, .45);
+  box-shadow: 0 2px 6px rgba(36, 29, 49, .08), 0 30px 80px rgba(36, 29, 49, .28);
+}
+#cara-ai .cara-ai__head {
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #fffaf0 0%, #f3e8d3 100%);
+  color: #2a2038;
+  border-bottom: 1px solid rgba(184, 151, 90, .45);
+}
+#cara-ai .cara-ai__title { font-size: 17px; }
+#cara-ai .cara-ai__title small { color: #7d5f26; }
+#cara-ai .cara-ai__status { color: #5b4a68; }
+#cara-ai .cara-ai__close { background: rgba(36, 29, 49, .07); color: #2a2038; }
+#cara-ai .cara-ai__close:hover { background: rgba(36, 29, 49, .13); }
+/* زمینه‌ی گفت‌وگو: نقطه‌های ریز منجوقی */
+#cara-ai .cara-ai__log {
+  background-image: radial-gradient(rgba(184, 151, 90, .16) 1px, transparent 1.3px);
+  background-size: 18px 18px;
+}
+#cara-ai .cara-ai__bubble {
+  border-radius: 18px 18px 18px 6px;
+  border-color: rgba(184, 151, 90, .25);
+  box-shadow: 0 1px 2px rgba(36, 29, 49, .05), 0 6px 14px rgba(36, 29, 49, .05);
+}
+#cara-ai .cara-ai__msg--me .cara-ai__bubble { border-radius: 18px 18px 6px 18px; }
+
+/* محصول‌ها داخل چت */
+#cara-ai .cara-ai__product { border-radius: 14px; transition: transform .25s var(--ai-ease), border-color .2s, background .2s; }
+@media (hover: hover) and (pointer: fine) {
+  #cara-ai .cara-ai__product:hover { transform: translateY(-2px); }
+}
+
+/* چیپ‌های پیشنهاد: ردیف قابل‌اسکرول به‌جای چند خط شلوغ */
+#cara-ai .cara-ai__chips {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 12px;
+}
+#cara-ai .cara-ai__chips::-webkit-scrollbar { display: none; }
+#cara-ai .cara-ai__chip {
+  flex: none;
+  white-space: nowrap;
+  border-color: rgba(184, 151, 90, .5);
+  transition: transform .2s var(--ai-ease), background .2s, border-color .2s;
+}
+@media (hover: hover) and (pointer: fine) {
+  #cara-ai .cara-ai__chip:hover { transform: translateY(-1px); }
+}
+
+/* ورودی و دکمه‌ی ارسال */
+#cara-ai .cara-ai__compose { border-top-color: rgba(184, 151, 90, .35); }
+#cara-ai .cara-ai__input { border-radius: 22px; padding: 11px 16px; border-color: rgba(184, 151, 90, .5); }
+#cara-ai .cara-ai__send {
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ecd8ab, #b8975a);
+  color: #2a2038;
+  box-shadow: 0 4px 10px rgba(184, 151, 90, .4);
+  transition: transform .2s var(--ai-ease), box-shadow .2s;
+}
+#cara-ai .cara-ai__send:hover:not(:disabled) { background: linear-gradient(145deg, #f2e0b8, #c4a266); transform: scale(1.06); }
+#cara-ai .cara-ai__send svg { transform: scaleX(-1); } /* جهت فلش برای RTL */
+
+/* موبایل: برگه‌ی پایین با دسته‌ی کوچک */
+@media (max-width: 640px) {
+  #cara-ai .cara-ai__panel { border-radius: 26px 26px 0 0; }
+  #cara-ai .cara-ai__head::before {
+    content: ""; position: absolute; top: 6px; left: 50%; width: 38px; height: 4px; margin-left: -19px;
+    border-radius: 999px; background: rgba(36, 29, 49, .18);
+  }
+  #cara-ai .cara-ai__head { position: relative; padding-top: 18px; }
+}
+
+/* ---- شب: برگرداندن هدر و دکمه به بنفش تیره ---- */
+html[data-theme="dark"] #cara-ai { --bead-1: #d8d4ee; }
+html[data-theme="dark"] #cara-ai .cara-ai__launcher {
+  background: linear-gradient(135deg, #2d2342, #241d31);
+  color: #fff;
+  border-color: rgba(217, 187, 133, .4);
+}
+html[data-theme="dark"] #cara-ai .cara-ai__label small { color: #d9c9a9; }
+html[data-theme="dark"] #cara-ai .cara-ai__mark::after { border-color: #241d31; }
+html[data-theme="dark"] #cara-ai .cara-ai__panel { border-color: rgba(217, 187, 133, .35); }
+html[data-theme="dark"] #cara-ai .cara-ai__head {
+  background: linear-gradient(135deg, #2d2342, #241d31);
+  color: #fff;
+  border-bottom-color: rgba(217, 187, 133, .3);
+}
+html[data-theme="dark"] #cara-ai .cara-ai__title small,
+html[data-theme="dark"] #cara-ai .cara-ai__status { color: #d8c9b0; }
+html[data-theme="dark"] #cara-ai .cara-ai__close { color: #fff; background: rgba(255, 255, 255, .09); }
+html[data-theme="dark"] #cara-ai .cara-ai__log {
+  background-image: radial-gradient(rgba(217, 187, 133, .1) 1px, transparent 1.3px);
+}
+html[data-theme="dark"] #cara-ai .cara-ai__bubble { border-color: rgba(217, 187, 133, .16); box-shadow: none; }
+html[data-theme="dark"] #cara-ai .cara-ai__input { border-color: rgba(217, 187, 133, .35); }
+html[data-theme="dark"] #cara-ai .cara-ai__send { color: #241d31; }
+@media (max-width: 640px) {
+  html[data-theme="dark"] #cara-ai .cara-ai__head::before { background: rgba(255, 255, 255, .22); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cara-ai .cara-ai__mark::before { transition: none; }
+}
