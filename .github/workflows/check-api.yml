@@ -76,6 +76,22 @@ jobs:
           wc -c /tmp/apex.html /tmp/www.html
           diff <(sed 's/></>\n</g' /tmp/apex.html) <(sed 's/></>\n</g' /tmp/www.html) | head -40 || true
 
+  assistant:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Cara a live question
+        run: |
+          set -euo pipefail
+          status=$(curl -sS --max-time 90 -o /tmp/assistant.json -w '%{http_code}' \
+            -X POST 'https://caraw.ir/api/assistant' \
+            -H 'Origin: https://caraw.ir' \
+            -H 'Content-Type: application/json' \
+            --data '{"message":"برای پوست حساس چه دستبندی مناسبه؟","page":"/gallery.html"}')
+          echo "status=$status"
+          cat /tmp/assistant.json
+          test "$status" = "200"
+          grep -q '"reply"' /tmp/assistant.json
+
   analytics:
     runs-on: ubuntu-latest
     steps:
