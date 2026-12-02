@@ -128,7 +128,7 @@ try {
     $("lbTitle").textContent = w.title; $("lbNote").textContent = w.note; $("lbNote").hidden = !w.note;
     $("lbTags").innerHTML = (w.tags || []).map((t) => `<span>${esc(t)}</span>`).join("");
     const imgs = w.images && w.images.length > 1 ? w.images : [];
-    $("lbThumbs").innerHTML = imgs.map((s, k) => `<button type="button" class="${k ? "" : "on"}" data-src="${esc(s)}" aria-label="عکس ${fa(k + 1)}" aria-pressed="${k === 0}"><img src="${esc(s)}" alt=""></button>`).join("");
+    $("lbThumbs").innerHTML = imgs.map((s, k) => `<button type="button" class="${k ? "" : "on"}" data-src="${esc(s)}" aria-label="عکس ${fa(k + 1)}" aria-pressed="${k === 0}"><img src="${esc(s)}" alt="" loading="lazy" decoding="async"></button>`).join("");
     $("lbThumbs").hidden = !imgs.length;
     $("lbNum").textContent = `${fa(cur + 1)} از ${fa(list.length)}`;
     $("lbFav").setAttribute("aria-pressed", favs.has(w.id));

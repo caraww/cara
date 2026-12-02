@@ -1496,3 +1496,27 @@ html[data-theme="dark"] .wk-count {
   border-color: #3a3550;
   color: #ece9f6;
 }
+
+/* Pinch-zoom stability on phones: blurred card chrome and a filtered
+   full-screen image force expensive re-rasterization while zooming and can
+   exhaust GPU memory on low-end Android devices. Keep the lightbox solid. */
+@media (max-width: 760px) {
+  .wk-lb::backdrop {
+    background: rgba(29, 21, 39, 0.84);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .wk-lb .wk-stage #lbImg {
+    filter: none;
+  }
+  .wk-grid .wk-card button.wk-fav,
+  .wk-grid > .wk-card .wk-share {
+    background: rgba(255, 255, 255, 0.96) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .wk-grid > .wk-card,
+  .wk-grid > .wk-card > img {
+    clip-path: none !important;
+  }
+}
