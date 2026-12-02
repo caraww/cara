@@ -237,4 +237,5 @@
 
   render();
   restart();
+  stage.classList.add("is-ready");
 })();

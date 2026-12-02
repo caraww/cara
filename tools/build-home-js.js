@@ -15,7 +15,6 @@ const SYNC = [
 const DEFER = [
   "js/featured-work.js",
   "js/home-blog-feed.js",
-  "js/hero-stage.js",
   "js/weave.js",
   "js/decor.js",
   "js/contact.js",
