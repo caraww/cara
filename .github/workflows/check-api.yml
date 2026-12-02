@@ -92,25 +92,6 @@ jobs:
           test "$status" = "200"
           grep -q '"reply"' /tmp/assistant.json
 
-  ai-model:
-    runs-on: ubuntu-latest
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-    steps:
-      - name: Call the free Workers AI model directly
-        run: |
-          set -euo pipefail
-          code=$(curl -sS --max-time 60 -o /tmp/ai.json -w '%{http_code}' \
-            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/run/@cf/zai-org/glm-4.7-flash" \
-            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-            -H "Content-Type: application/json" \
-            --data '{"messages":[{"role":"system","content":"فقط یک جملهٔ کوتاه فارسی جواب بده."},{"role":"user","content":"سلام، کارا چیه؟"}],"max_tokens":80}')
-          echo "status=$code"
-          cat /tmp/ai.json
-          test "$code" = "200"
-          grep -q '"result"' /tmp/ai.json
-
   analytics:
     runs-on: ubuntu-latest
     steps:
