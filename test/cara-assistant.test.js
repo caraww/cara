@@ -66,7 +66,7 @@ test("assistant backend keeps a daily free-quota cap", () => {
   const backend = read("lib/assistant.mjs");
   assert.match(backend, /DAILY_CAP = 60/);
   assert.match(backend, /HOURLY_IP_CAP = 12/);
-  assert.match(backend, /assistant:day/);
+  assert.match(backend, /assistant:[\w]+:day/);
   assert.doesNotMatch(backend, /llama-3\.1-8b|mistral-7b/i);
 });
 
