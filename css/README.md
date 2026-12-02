@@ -14,6 +14,7 @@
 | `game.css` `challenge.css` `daily.css` `quiz.css` | بازی و چالش | — |
 | `name-bracelet.css` `bracelet-pages.css` `content-pages.css` `blog.css` | صفحه‌های محتوایی | — |
 | `account.css` `trust.css` `reviews.css` `order-message.css` `pattern-extras.css` `fixes.css` `recovery.css` `mobile-nav.css` | موردی | لایه‌های تکمیلی |
+| `cara-assistant.css` | همه | ویجت گوشهٔ سایت؛ مستقل و سازگار با تم تیره |
 
 - استایل‌های تکراری قدیمی (hero/nav/polish/fixes/recovery) در باندل صفحه‌ی اصلی
   ادغام شده‌اند. فایل‌های منبع برای صفحه‌های دیگر باقی مانده‌اند.

@@ -9,7 +9,7 @@
     "build:beads": "node tools/build-beads.js",
     "build:works": "node -e \"process.env.CARA_REQUIRE_SHARP='1'; require('./tools/build-works.js')\"",
     "build:pages": "node tools/build-pages.js",
-    "build": "npm run build:beads && npm run build:works && npm run build:categories && npm run build:blog && npm run build:pages && npm run build:home-css && npm run build:home-js && npm run check:seo",
+    "build": "npm run build:beads && npm run build:works && npm run build:categories && npm run build:blog && npm run build:pages && npm run build:home-css && npm run build:home-js && npm run build:assistant && npm run check:seo",
     "check:palette": "node tools/sync-valid.js index.js --check",
     "build:categories": "node tools/build-categories.js",
     "build:blog": "node tools/build-blog-extra.js",
@@ -19,7 +19,8 @@
     "package:static": "node tools/package-static.js",
     "visual:check": "node tools/visual-audit.js",
     "check:cache": "node tools/asset-versions.js check",
-    "studio:works": "node tools/studio-works.js"
+    "studio:works": "node tools/studio-works.js",
+    "build:assistant": "node tools/sync-assistant.js"
   },
   "engines": {
     "node": ">=18"
