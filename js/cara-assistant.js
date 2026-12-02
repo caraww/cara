@@ -21,7 +21,7 @@
     if (p.startsWith("/blog/")) return "blog";
     return p;
   })();
-  const state = { open: false, busy: false, greeted: false, products: [], productsPromise: null };
+  const state = { open: false, busy: false, greeted: false, products: [], productsPromise: null, history: [], skipClick: false };
 
   const faNum = (n) => {
     const num = Number(n);
@@ -110,9 +110,12 @@
   function findProducts(text) {
     const q = norm(text);
     if (!q) return [];
+    const qWords = new Set(q.split(" "));
     const exact = state.products.filter((w) => {
       const title = norm(w.title || w.id);
-      return title.length > 2 && (q.includes(title) || title.includes(q));
+      if (title.length < 3) return false;
+      if (q === title || qWords.has(title)) return true;
+      return title.split(" ").some((part) => part.length > 3 && qWords.has(part));
     });
     if (exact.length) return exact.slice(0, 3);
     const stop = new Set(["دستبند", "دستبندها", "برام", "برای", "یه", "یک", "می", "میخوام", "میخواستم", "چی", "چیه", "چطور", "چه", "کدام", "کدوم", "هست", "است", "با", "از", "تو", "توی", "رو", "را", "که", "و", "یا", "هم", "به", "این", "اون", "خیلی", "قشنگ", "خوب", "دارید", "دارین", "داری", "شما", "من", "می‌خوام"]);
@@ -180,6 +183,31 @@
     return { text: intro, products: list.slice(0, 3), chips: ["ارزان‌ترین طرح‌ها", "برای هدیه چی پیشنهاد می‌دی؟", "همهٔ گالری"], intent: "products" };
   }
 
+  function looksSensitive(text) {
+    const plain = String(text || "").replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+    return /(?:\d[\s-]?){10,}|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(plain);
+  }
+
+  async function askAI(text) {
+    if (!navigator.onLine || looksSensitive(text)) return null;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const r = await fetch("/api/assistant", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ message: text, history: state.history.slice(-6), page }),
+        signal: ctrl.signal,
+      });
+      if (!r.ok) return null;
+      const data = await r.json();
+      if (!data || !data.reply) return null;
+      track("cara_ai_reply", { page });
+      return { text: data.reply, chips: pageChips(), intent: "ai", ai: true };
+    } catch { return null; }
+    finally { clearTimeout(timer); }
+  }
+
   async function respond(raw) {
     const text = String(raw || "").trim();
     const q = norm(text);
@@ -193,7 +221,11 @@
 
     const products = await loadProducts();
     const exact = findProducts(text);
-    const named = exact.find((w) => q.includes(norm(w.title || w.id)));
+    const qWords = new Set(q.split(" "));
+    const named = exact.find((w) => {
+      const title = norm(w.title || w.id);
+      return q === title || qWords.has(title) || title.split(" ").some((part) => part.length > 3 && qWords.has(part));
+    });
     if (named) return productAnswer(named);
 
     if (has(q, ["کد تخفیف", "کد دارم", "کد بازی", "کد حراج", "کوپن"]))
@@ -317,11 +349,13 @@
       };
     if (has(q, ["راهنما", "کمک", "چیکار", "بلد نیستم", "سردرگم"]))
       return { text: "می‌تونم توی انتخاب طرح، قیمت، سایز، ارسال، سفارش و پیگیری کمکت کنم. فقط بگو دنبال چی هستی؛ مثلاً «برای هدیه زیر یک میلیون» یا «سایز مچم رو نمی‌دونم».", chips: pageChips(), intent: "help" };
-    if (exact.length) return productAnswer(exact[0]);
     if (has(q, ["رنگی", "مینیمال", "ایرانی", "سنتی", "حیوان", "گربه", "کارتونی", "مشکی", "عاشقانه", "معنوی"])) {
       const rec = recommend(text);
       if (rec) return rec;
     }
+    const ai = await askAI(text);
+    if (ai) return ai;
+
     return {
       text: "این رو با اطلاعات سایت پیدا نکردم. می‌تونی واضح‌تر بپرسی یا مستقیم از پشتیبانی کمک بگیری. برای شروع، این گزینه‌ها رو دارم:",
       links: [{ label: "اینستاگرام", href: PATHS.instagram }, { label: "تماس", href: PATHS.phone }, { label: "سؤال‌های پرتکرار", href: PATHS.faq }],
@@ -357,7 +391,7 @@
         <button class="cara-ai__send" type="button" aria-label="ارسال پیام" disabled>
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.6 18-3.9-7.5L3 9.6 21 3Z"/></svg>
         </button>
-        <span class="cara-ai__note">پاسخ‌ها از اطلاعات همین سایته؛ برای هماهنگی نهایی با پشتیبانی در تماس باش.</span>
+        <span class="cara-ai__note">پاسخ‌های آزاد با هوش مصنوعی Cloudflare؛ اطلاعات حساس (شماره، آدرس، کارت) نفرست.</span>
       </div>
     </section>`;
   document.body.appendChild(root);
@@ -374,16 +408,32 @@
 
   const scrollLog = () => { log.scrollTop = log.scrollHeight; };
 
+  function safeHref(value) {
+    const href = String(value || "").trim();
+    if (/^\/(?!\/)/.test(href)) return href;
+    if (/^tel:\+?[0-9]{7,15}$/i.test(href)) return href;
+    try {
+      const u = new URL(href, location.origin);
+      if (u.protocol === "https:" && ["caraw.ir", "www.caraw.ir", "instagram.com", "www.instagram.com"].includes(u.hostname)) return u.href;
+    } catch {}
+    return "";
+  }
+
   function appendRich(parent, text) {
     const re = /\[([^\]]+)\]\(([^)]+)\)/g;
     let last = 0, m;
     while ((m = re.exec(text))) {
       if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
-      const a = document.createElement("a");
-      a.href = m[2];
-      a.textContent = m[1];
-      if (/^https?:/i.test(m[2])) { a.target = "_blank"; a.rel = "noopener"; }
-      parent.appendChild(a);
+      const href = safeHref(m[2]);
+      if (href) {
+        const a = document.createElement("a");
+        a.href = href;
+        a.textContent = m[1];
+        if (/^https?:/i.test(href) && new URL(href, location.origin).origin !== location.origin) { a.target = "_blank"; a.rel = "noopener"; }
+        parent.appendChild(a);
+      } else {
+        parent.appendChild(document.createTextNode(m[1]));
+      }
       last = re.lastIndex;
     }
     if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
@@ -522,12 +572,25 @@
     await new Promise((r) => setTimeout(r, 220));
     dots.remove();
     addAssistant(payload);
+    state.history.push({ role: "user", content: text });
+    if (payload && payload.text) state.history.push({ role: "assistant", content: String(payload.text) });
+    state.history = state.history.slice(-8);
     state.busy = false;
     sendBtn.disabled = !input.value.trim();
     input.focus({ preventScroll: true });
   }
 
-  launcher.addEventListener("click", () => (state.open ? closeChat() : openChat("launcher")));
+  launcher.addEventListener("pointerdown", (event) => {
+    if (!document.querySelector("#cara-contact.is-open")) return;
+    event.preventDefault();
+    state.skipClick = true;
+    openChat("launcher");
+    setTimeout(() => { state.skipClick = false; }, 500);
+  });
+  launcher.addEventListener("click", (event) => {
+    if (state.skipClick) { event.preventDefault(); return; }
+    if (state.open) closeChat(); else openChat("launcher");
+  });
   closeBtn.addEventListener("click", closeChat);
   input.addEventListener("input", () => {
     sendBtn.disabled = !input.value.trim() || state.busy;

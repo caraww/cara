@@ -9,10 +9,11 @@ import { digipayConfigured, digipayCreateTicket, digipayVerify } from "./lib/dig
 import "./lib/works-pricing.js";
 import { clientIp } from "./lib/client-ip.mjs";
 import { verifiedAmountMatches } from "./lib/payment-policy.mjs";
+import { handleAssistantRequest } from "./lib/assistant.mjs";
 export { GameDO } from "./game-worker.js"; /* Durable Object بازی */
 
 /* API سایت cara روی Cloudflare Worker: پرداخت با زیبال (zibal.ir) + ثبت و مدیریت سفارش‌ها.
-   مسیرها: /api/config  /api/works  /api/work  /api/create-payment  /api/payment-callback  /api/digipay-callback  /api/admin/orders  /api/admin/debug
+   مسیرها: /api/config  /api/works  /api/work  /api/create-payment  /api/payment-callback  /api/digipay-callback  /api/admin/orders  /api/admin/debug  /api/assistant
    تنظیمات (داشبورد Cloudflare → Worker → Settings، یا  npx wrangler secret put <اسم>):
      Variables (توی wrangler.jsonc):  PRICE_PER_BEAD   BASE_FEE   BASE_URL
      Secrets:    ZIBAL_MERCHANT  (کد merchant درگاه زیبال؛ برای تست بنویس zibal)
@@ -903,6 +904,7 @@ export default {
       }
       if (p === "/api/works" && request.method === "GET") return await worksInfo(env);
       if (p === "/api/work" && request.method === "GET") return await workInfo(env, url);
+      if (p === "/api/assistant" && request.method === "POST") return await handleAssistantRequest(request, env, url, { rateLimit, clientIp, pricedWorks });
       if (p === "/api/order-status" && request.method === "GET") {
         const id = String(url.searchParams.get("id") || "");
         if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ error: "not found" }, 404);

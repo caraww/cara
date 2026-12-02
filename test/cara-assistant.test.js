@@ -45,3 +45,76 @@ test("assistant answers stay on-site and do not ship user text to a third party"
   assert.doesNotMatch(js, /fetch\("https?:/);
   assert.doesNotMatch(js, /api\.openai\.com|generativelanguage|anthropic/i);
 });
+
+test("assistant uses a free Workers AI model and the AI binding", async () => {
+  const { ASSISTANT_MODEL, buildSystemPrompt } = await import("../lib/assistant.mjs");
+  assert.equal(ASSISTANT_MODEL, "@cf/zai-org/glm-4.7-flash");
+  const prompt = buildSystemPrompt(
+    [{ id: "تست", title: "دستبند تست", tags: ["هدیه"] }],
+    { "تست": 123000 },
+    "/gallery.html",
+  );
+  assert.match(prompt, /۱۲۳٬۰۰۰ تومان/);
+  assert.match(prompt, /گالری دستبندها/);
+  assert.doesNotMatch(prompt, /llama|mistral/i);
+  assert.match(read("wrangler.jsonc"), /"ai"\s*:\s*\{\s*"binding"\s*:\s*"AI"/);
+  assert.match(read("index.js"), /\/api\/assistant/);
+  assert.match(read("js/cara-assistant.js"), /fetch\("\/api\/assistant"/);
+});
+
+test("assistant backend keeps a daily free-quota cap", () => {
+  const backend = read("lib/assistant.mjs");
+  assert.match(backend, /DAILY_CAP = 60/);
+  assert.match(backend, /HOURLY_IP_CAP = 12/);
+  assert.match(backend, /assistant:day/);
+  assert.doesNotMatch(backend, /llama-3\.1-8b|mistral-7b/i);
+});
+
+test("assistant route calls Workers AI with generated prices and returns a reply", async () => {
+  const { handleAssistantRequest, ASSISTANT_MODEL } = await import("../lib/assistant.mjs");
+  let seen;
+  const request = new Request("https://caraw.ir/api/assistant", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Origin: "https://caraw.ir" },
+    body: JSON.stringify({ message: "یه دستبند برای هدیه معرفی کن", page: "/gallery.html" }),
+  });
+  const env = {
+    BASE_URL: "https://caraw.ir",
+    GAME: {},
+    AI: { run: async (model, options) => { seen = { model, options }; return { response: "این دستبند تست رو ببین." }; } },
+  };
+  const deps = {
+    rateLimit: async () => true,
+    clientIp: () => "127.0.0.1",
+    pricedWorks: async () => ({ list: [{ id: "x", title: "دستبند تست", tags: ["هدیه"] }], prices: { x: 123000 } }),
+  };
+  const response = await handleAssistantRequest(request, env, new URL(request.url), deps);
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.reply, "این دستبند تست رو ببین.");
+  assert.equal(seen.model, ASSISTANT_MODEL);
+  assert.match(seen.options.messages[0].content, /۱۲۳٬۰۰۰ تومان/);
+  assert.match(seen.options.messages[0].content, /گالری دستبندها/);
+});
+
+test("assistant route rejects phone/email before calling the model", async () => {
+  const { handleAssistantRequest } = await import("../lib/assistant.mjs");
+  const request = new Request("https://caraw.ir/api/assistant", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Origin: "https://caraw.ir" },
+    body: JSON.stringify({ message: "شماره من ۰۹۱۲۳۴۵۶۷۸۹ است" }),
+  });
+  const response = await handleAssistantRequest(request, {
+    BASE_URL: "https://caraw.ir",
+    AI: { run: async () => { throw new Error("must not be called"); } },
+  }, new URL(request.url), { rateLimit: async () => true, clientIp: () => "127.0.0.1", pricedWorks: async () => ({ list: [], prices: {} }) });
+  assert.equal(response.status, 400);
+  assert.equal((await response.json()).error, "sensitive_message");
+});
+
+test("mobile assistant tab peeks above the contact button", () => {
+  const css = read("css/cara-assistant.css");
+  assert.match(css, /cara-ai-peek/);
+  assert.match(css, /body:has\(#cara-contact\.is-open\) #cara-ai/);
+  assert.match(css, /#cara-ai\{left:0;right:auto;bottom:calc\(70px/);
+});
