@@ -21,6 +21,12 @@ const MAX_BOX = 820;
 const ALPHA_CUT = 32;
 const ALPHA_TRIM = 8;
 const ALPHA_OPAQUE = 200;
+/* The two-cats render changed the hand-woven body. Keep the approved render's
+   strap and pearls, but put the original first-upload body back in place. */
+const ORIGINAL_BODY = {
+  "دو گربه.png": path.join(__dirname, "assets", "دو گربه-body.png"),
+};
+const BODY_BOX = { left: 248, top: 150, width: 334, height: 730 };
 const SHADOW_RADIUS = Number(process.env.STUDIO_SHADOW_RADIUS || 2);
 const SHADOW_LUMA = Number(process.env.STUDIO_SHADOW_LUMA || 0.9);
 
@@ -215,11 +221,49 @@ async function normalise(file) {
     .toFile(tmp);
 
   fs.renameSync(tmp, input);
+  await composeOriginalBody(input, file);
   console.log(`ok ${file}`);
 }
 
+async function composeOriginalBody(input, file) {
+  const bodyPath = ORIGINAL_BODY[file];
+  if (!bodyPath || !fs.existsSync(bodyPath)) return;
+  const clear = await sharp({
+    create: {
+      width: BODY_BOX.width,
+      height: BODY_BOX.height,
+      channels: 4,
+      background: { r: 0, g: 0, b: 0, alpha: 1 },
+    },
+  })
+    .png()
+    .toBuffer();
+  const body = await sharp(bodyPath)
+    .resize(BODY_BOX.width, BODY_BOX.height, { fit: "fill", kernel: "lanczos3" })
+    .png()
+    .toBuffer();
+  const tmp = `${input}.compose.png`;
+  await sharp(input)
+    .ensureAlpha()
+    .composite([
+      { input: clear, left: BODY_BOX.left, top: BODY_BOX.top, blend: "dest-out" },
+      { input: body, left: BODY_BOX.left, top: BODY_BOX.top },
+    ])
+    .png({ compressionLevel: 9, adaptiveFiltering: true })
+    .toFile(tmp);
+  fs.renameSync(tmp, input);
+  console.log(`original body restored in ${file}`);
+}
+
 (async () => {
-  const only = new Set(process.argv.slice(2));
+  const args = process.argv.slice(2);
+  if (args[0] === "--compose-only") {
+    for (const [file, bodyPath] of Object.entries(ORIGINAL_BODY)) {
+      if (fs.existsSync(bodyPath)) await composeOriginalBody(path.join(DIR, file), file);
+    }
+    return;
+  }
+  const only = new Set(args);
   const files = fs
     .readdirSync(DIR)
     .filter((file) => file.toLowerCase().endsWith(".png") && !SKIP.has(file))
