@@ -65,6 +65,7 @@
 | `nav-hero.js` `mobile-nav.js` | هدر، منوی موبایل، ESC و کلیک بیرون |
 | `theme.js` | حالت روشن/تیره/خودکار با ذخیره در مرورگر |
 | `analytics.js` `consent.js` | رویدادهای بی‌نام و نوار رضایت کوکی |
+| `cara-assistant-loader.js` `cara-assistant.js` | دستیار «کارا»: چت گوشهٔ سایت، پاسخ از دانش سایت و پیشنهاد طرح؛ CSS جداگانه |
 | `home.js` `decor.js` `hero-stage.js` | صفحه‌ی اصلی و جزئیات تصویری |
 | `pwa.js` `offline.js` `sw.js` | نصب و کش آفلاین |
 
@@ -82,6 +83,7 @@
 | `node tools/sync-footer.js` | همسان‌کردن فوتر همه‌ی صفحه‌ها |
 | `node tools/sync-theme.js` | همسان‌کردن اسکریپت تم |
 | `node tools/sync-analytics.js` | همسان‌کردن GTM تأخیری |
+| `node tools/sync-assistant.js` | افزودن لودر دستیار کارا به همهٔ صفحه‌های عمومی |
 | `node tools/asset-versions.js bump <token> <files>` | به‌روزرسانی `?v=` |
 | `node tools/sync-valid.js index.js --check` | بررسی هم‌خوانی رنگ‌ها با Worker |
 

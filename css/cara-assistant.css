@@ -1,0 +1,120 @@
+/* دستیار کارا — ویجت گوشهٔ سایت. استایل مستقل؛ با تم روشن/تیره هماهنگ می‌شود. */
+#cara-ai{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;font-family:var(--cara-font,"Vazir",Tahoma,system-ui,sans-serif);direction:rtl;color:var(--cara-text,#242431);--ai-gold:#b8975a;--ai-gold-ink:#7d5f26;--ai-plum:#241d31;--ai-plum-2:#3b2650;--ai-paper:#fffdf9;--ai-muted:#6b6274;--ai-line:#e4dccf}
+#cara-ai *{box-sizing:border-box}
+#cara-ai button,#cara-ai input,#cara-ai textarea{font:inherit}
+#cara-ai .cara-ai__launcher{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 8px 6px 16px;border:1px solid #ffffff2e;border-radius:999px;background:linear-gradient(135deg,var(--ai-plum),var(--ai-plum-2));color:#fff;box-shadow:0 12px 30px #241d313d,0 0 0 1px #b8975a3d inset;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+#cara-ai .cara-ai__launcher:hover{transform:translateY(-2px);box-shadow:0 16px 36px #241d3147,0 0 0 1px #b8975a70 inset}
+#cara-ai .cara-ai__launcher:active{transform:translateY(0) scale(.98)}
+#cara-ai .cara-ai__launcher:focus-visible{outline:3px solid var(--ai-gold);outline-offset:3px}
+#cara-ai .cara-ai__mark{position:relative;display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;background:linear-gradient(145deg,#e9d4a8,#b8975a);color:#2a2038;font-weight:900;font-size:18px;box-shadow:inset 0 1px 0 #fff8}
+#cara-ai .cara-ai__mark:after{content:"";position:absolute;inset:auto 1px 1px auto;width:9px;height:9px;border:2px solid var(--ai-plum);border-radius:50%;background:#5bd39a}
+#cara-ai .cara-ai__label{font-size:15px;font-weight:700;white-space:nowrap;line-height:1.2}
+#cara-ai .cara-ai__label small{display:block;color:#d9c9a9;font-size:11px;font-weight:400;margin-top:2px}
+#cara-ai .cara-ai__hint{position:absolute;right:0;bottom:calc(100% + 10px);width:min(286px,calc(100vw - 32px));padding:13px 38px 13px 14px;border:1px solid #d9c8a8;border-radius:18px 18px 6px 18px;background:var(--ai-paper);color:#33283f;box-shadow:0 14px 34px #241d3126;font-size:13.5px;line-height:1.9;animation:cara-ai-hint-in .25s ease both}
+#cara-ai .cara-ai__hint[hidden]{display:none}
+#cara-ai .cara-ai__hint b{display:block;color:var(--ai-gold-ink);font-size:12px;margin-bottom:3px}
+#cara-ai .cara-ai__hint button{position:absolute;top:7px;left:7px;width:28px;height:28px;border:0;border-radius:50%;background:#b8975a1f;color:#5b4a68;cursor:pointer;line-height:1}
+#cara-ai .cara-ai__hint button:hover{background:#b8975a38}
+#cara-ai .cara-ai__hint button:focus-visible{outline:2px solid var(--ai-gold);outline-offset:1px}
+#cara-ai .cara-ai__panel{position:absolute;right:0;bottom:calc(100% + 12px);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;width:min(382px,calc(100vw - 32px));height:min(590px,76svh);border:1px solid #d9c8a8;border-radius:24px;background:var(--ai-paper);box-shadow:0 24px 70px #241d3147;overflow:hidden;animation:cara-ai-panel-in .22s ease both}
+#cara-ai .cara-ai__panel[hidden]{display:none}
+#cara-ai .cara-ai__head{display:flex;align-items:center;gap:10px;padding:13px 14px;background:linear-gradient(135deg,var(--ai-plum),#33234a);color:#fff;border-bottom:1px solid #b8975a47}
+#cara-ai .cara-ai__head .cara-ai__mark{width:36px;height:36px;font-size:16px}
+#cara-ai .cara-ai__head .cara-ai__mark:after{border-color:#33234a}
+#cara-ai .cara-ai__title{font-size:16px;font-weight:800;line-height:1.4}
+#cara-ai .cara-ai__title small{display:block;color:#d8c9b0;font-size:11.5px;font-weight:400;margin-top:1px}
+#cara-ai .cara-ai__status{display:inline-flex;align-items:center;gap:5px;margin-right:auto;color:#d8c9b0;font-size:11px;white-space:nowrap}
+#cara-ai .cara-ai__status:before{content:"";width:6px;height:6px;border-radius:50%;background:#5bd39a;box-shadow:0 0 0 3px #5bd39a2b}
+#cara-ai .cara-ai__close{display:grid;place-items:center;width:44px;height:44px;margin-right:2px;border:0;border-radius:50%;background:#ffffff12;color:#fff;cursor:pointer;flex:none}
+#cara-ai .cara-ai__close:hover{background:#ffffff22}
+#cara-ai .cara-ai__close:focus-visible{outline:2px solid var(--ai-gold);outline-offset:2px}
+#cara-ai .cara-ai__log{overflow:auto;padding:16px 14px 8px;scroll-behavior:smooth;overscroll-behavior:contain}
+#cara-ai .cara-ai__log::-webkit-scrollbar{width:8px}
+#cara-ai .cara-ai__log::-webkit-scrollbar-thumb{background:#b8975a4d;border-radius:999px}
+#cara-ai .cara-ai__msg{display:flex;margin:0 0 10px}
+#cara-ai .cara-ai__msg--me{justify-content:flex-start}
+#cara-ai .cara-ai__bubble{max-width:88%;padding:10px 13px;border:1px solid #e5dccd;border-radius:16px 16px 16px 5px;background:#fff;color:#352b41;font-size:14px;line-height:1.95;box-shadow:0 2px 8px #241d3108}
+#cara-ai .cara-ai__msg--me .cara-ai__bubble{background:linear-gradient(135deg,#3b2650,#2b203c);color:#fff;border-color:#3b2650;border-radius:16px 16px 5px 16px}
+#cara-ai .cara-ai__bubble p{margin:0 0 7px}
+#cara-ai .cara-ai__bubble p:last-child{margin-bottom:0}
+#cara-ai .cara-ai__bubble a{color:var(--ai-gold-ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#cara-ai .cara-ai__msg--me .cara-ai__bubble a{color:#f1d9a5}
+#cara-ai .cara-ai__bubble ul{margin:4px 0 0;padding:0 18px 0 0}
+#cara-ai .cara-ai__bubble li{margin:2px 0}
+#cara-ai .cara-ai__typing{display:inline-flex;gap:4px;align-items:center;padding:3px 0}
+#cara-ai .cara-ai__typing i{width:5px;height:5px;border-radius:50%;background:#b8975a;animation:cara-ai-dot 1s infinite}
+#cara-ai .cara-ai__typing i:nth-child(2){animation-delay:.14s}
+#cara-ai .cara-ai__typing i:nth-child(3){animation-delay:.28s}
+#cara-ai .cara-ai__products{display:grid;gap:7px;margin-top:8px}
+#cara-ai .cara-ai__product{display:flex;align-items:center;gap:9px;padding:7px;border:1px solid #e7ddcc;border-radius:12px;background:#fffdf8;color:#33283f;text-decoration:none;transition:border-color .2s,background .2s}
+#cara-ai .cara-ai__product:hover{border-color:#b8975a8c;background:#fff}
+#cara-ai .cara-ai__product:focus-visible{outline:2px solid var(--ai-gold);outline-offset:2px}
+#cara-ai .cara-ai__product img{width:52px;height:52px;object-fit:contain;border-radius:9px;background:#f7f1e7;flex:none}
+#cara-ai .cara-ai__product b{display:block;font-size:12.5px;line-height:1.5}
+#cara-ai .cara-ai__product small{display:block;color:var(--ai-gold-ink);font-size:11.5px;margin-top:2px}
+#cara-ai .cara-ai__chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+#cara-ai .cara-ai__chip{min-height:36px;padding:6px 11px;border:1px solid #d9c8a8;border-radius:999px;background:#fffaf1;color:#5b4320;font-size:12.5px;cursor:pointer;line-height:1.6}
+#cara-ai .cara-ai__chip:hover{background:#f3e7d2;border-color:#b8975a}
+#cara-ai .cara-ai__chip:focus-visible{outline:2px solid var(--ai-gold);outline-offset:2px}
+#cara-ai .cara-ai__compose{display:flex;align-items:flex-end;flex-wrap:wrap;gap:7px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #e7ddcc;background:#fffaf2}
+#cara-ai .cara-ai__input{min-width:0;flex:1;min-height:44px;max-height:110px;padding:10px 12px;border:1px solid #d9c8a8;border-radius:14px;background:#fff;color:#2f263a;font-size:14px;line-height:1.7;resize:none;outline:0}
+#cara-ai .cara-ai__input:focus{border-color:#b8975a;box-shadow:0 0 0 3px #b8975a2e}
+#cara-ai .cara-ai__send{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:14px;background:linear-gradient(135deg,#3b2650,#241d31);color:#fff;cursor:pointer;flex:none}
+#cara-ai .cara-ai__send:hover{background:#4a3063}
+#cara-ai .cara-ai__send:disabled{opacity:.45;cursor:not-allowed}
+#cara-ai .cara-ai__send:focus-visible{outline:2px solid var(--ai-gold);outline-offset:2px}
+#cara-ai .cara-ai__note{flex-basis:100%;padding:0 2px 2px;color:#7b7187;font-size:10.5px;line-height:1.7;text-align:center;background:#fffaf2}
+#cara-ai .cara-ai__sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@keyframes cara-ai-panel-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes cara-ai-hint-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes cara-ai-dot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-3px);opacity:1}}
+@media(max-width:640px){
+  #cara-ai{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  #cara-ai .cara-ai__launcher{width:54px;height:54px;min-height:54px;padding:0;justify-content:center;border-radius:50%}
+  #cara-ai .cara-ai__label{display:none}
+  #cara-ai .cara-ai__mark{width:42px;height:42px}
+  #cara-ai .cara-ai__panel{position:fixed;inset:auto 0 0;width:100%;height:min(78svh,620px);max-height:calc(100svh - 10px);border-radius:22px 22px 0 0;border-bottom:0;animation-name:cara-ai-sheet-in}
+  #cara-ai .cara-ai__hint{position:fixed;right:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:min(300px,calc(100vw - 24px))}
+}
+@keyframes cara-ai-sheet-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+/* نوارهای CTA پایین صفحه روی دکمه نیفتند. */
+body:has(.m-cta.on) #cara-ai,body:has(.pg-cta) #cara-ai,body:has(.recovery) #cara-ai{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+body:has(.m-cta.on):has(.pg-cta) #cara-ai,body:has(.recovery):has(.m-cta.on) #cara-ai,body:has(.recovery):has(.pg-cta) #cara-ai{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+body:has(.recovery):has(.m-cta.on):has(.pg-cta) #cara-ai{bottom:calc(232px + env(safe-area-inset-bottom,0px))}
+@media(max-width:640px){
+  body:has(.m-cta.on) #cara-ai,body:has(.pg-cta) #cara-ai,body:has(.recovery) #cara-ai{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  body:has(.m-cta.on):has(.pg-cta) #cara-ai,body:has(.recovery):has(.m-cta.on) #cara-ai,body:has(.recovery):has(.pg-cta) #cara-ai{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+  body:has(.recovery):has(.m-cta.on):has(.pg-cta) #cara-ai{bottom:calc(232px + env(safe-area-inset-bottom,0px))}
+  body.cara-ai-open{overflow:hidden}
+}
+html[data-theme=dark] #cara-ai{--ai-paper:#211c2d;--ai-muted:#b9b0c8;--ai-line:#403850;color:#f1ecf7}
+html[data-theme=dark] #cara-ai .cara-ai__panel{border-color:#4b405e;background:var(--ai-paper)}
+html[data-theme=dark] #cara-ai .cara-ai__hint{background:#2a2337;border-color:#5a4a70;color:#f1ecf7}
+html[data-theme=dark] #cara-ai .cara-ai__hint b{color:#d8ba85}
+html[data-theme=dark] #cara-ai .cara-ai__bubble{background:#2a2337;border-color:#403850;color:#f1ecf7}
+html[data-theme=dark] #cara-ai .cara-ai__msg--me .cara-ai__bubble{background:#b8975a;border-color:#b8975a;color:#241d31}
+html[data-theme=dark] #cara-ai .cara-ai__msg--me .cara-ai__bubble a{color:#3b2650}
+html[data-theme=dark] #cara-ai .cara-ai__product{background:#2a2337;border-color:#4b405e;color:#f1ecf7}
+html[data-theme=dark] #cara-ai .cara-ai__product:hover{background:#332a43;border-color:#b8975a99}
+html[data-theme=dark] #cara-ai .cara-ai__product img{background:#3a3149}
+html[data-theme=dark] #cara-ai .cara-ai__chip{background:#2a2337;border-color:#4b405e;color:#e7dcc6}
+html[data-theme=dark] #cara-ai .cara-ai__chip:hover{background:#3a304b;border-color:#b8975a}
+html[data-theme=dark] #cara-ai .cara-ai__compose,html[data-theme=dark] #cara-ai .cara-ai__note{background:#1c1727}
+html[data-theme=dark] #cara-ai .cara-ai__input{background:#2a2337;border-color:#4b405e;color:#f1ecf7}
+html[data-theme=dark] #cara-ai .cara-ai__input::placeholder{color:#a79cba}
+html[data-theme=dark] #cara-ai .cara-ai__close{background:#ffffff10}
+html[data-theme=dark] #cara-ai .cara-ai__bubble a{color:#e5c78e}
+@media(prefers-reduced-motion:reduce){
+  #cara-ai *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* نوار رضایت کوکی بالاتر از دکمه است؛ دستیار بالای آن می‌نشیند. */
+body:has(.cookie-bar) #cara-ai{bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+@media(max-width:760px){
+  body:has(.cookie-bar) #cara-ai{bottom:calc(232px + env(safe-area-inset-bottom,0px))}
+}
+
+body:has(.cookie-bar) #cara-ai .cara-ai__hint{bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+@media(max-width:760px){
+  body:has(.cookie-bar) #cara-ai .cara-ai__hint{bottom:calc(232px + env(safe-area-inset-bottom,0px))}
+}
