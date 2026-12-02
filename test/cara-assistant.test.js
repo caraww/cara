@@ -48,7 +48,7 @@ test("assistant answers stay on-site and do not ship user text to a third party"
 
 test("assistant uses a free Workers AI model and the AI binding", async () => {
   const { ASSISTANT_MODEL, buildSystemPrompt } = await import("../lib/assistant.mjs");
-  assert.equal(ASSISTANT_MODEL, "@cf/zai-org/glm-4.7-flash");
+  assert.equal(ASSISTANT_MODEL, "@cf/meta/llama-3.3-70b-instruct-fp8-fast");
   const prompt = buildSystemPrompt(
     [{ id: "تست", title: "دستبند تست", tags: ["هدیه"] }],
     { "تست": 123000 },
