@@ -9,8 +9,22 @@
   const works = (window.CARA && window.CARA.works) || [];
   const ring = stage.querySelector(".hx__ring");
   if (ring && works.length > 3) {
+    /* ترتیب هیرو در هر بارگذاری قاطی می‌شود تا دستبند اول تصادفی باشد. */
+    const shuffled = works.slice();
+    for (let i = shuffled.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    try {
+      const last = sessionStorage.getItem("cara-hero-first");
+      if (last && shuffled.length > 1 && shuffled[0].id === last) {
+        const j = 1 + Math.floor(Math.random() * (shuffled.length - 1));
+        [shuffled[0], shuffled[j]] = [shuffled[j], shuffled[0]];
+      }
+      sessionStorage.setItem("cara-hero-first", shuffled[0].id);
+    } catch {}
     const frag = document.createDocumentFragment();
-    works.forEach((work, i) => {
+    shuffled.forEach((work, i) => {
       const fig = document.createElement("figure");
       fig.className = "hx__card";
       const img = document.createElement("img");
