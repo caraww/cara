@@ -26,7 +26,8 @@ const ALPHA_OPAQUE = 200;
 const ORIGINAL_BODY = {
   "دو گربه.png": path.join(__dirname, "assets", "دو گربه-body.png"),
 };
-const BODY_BOX = { left: 248, top: 150, width: 334, height: 730 };
+const BODY_BOX = { left: 248, top: 184, width: 334, height: 666 };
+const BODY_SRC = { left: 30, top: 80, width: 583, height: 1242 };
 const SHADOW_RADIUS = Number(process.env.STUDIO_SHADOW_RADIUS || 2);
 const SHADOW_LUMA = Number(process.env.STUDIO_SHADOW_LUMA || 0.9);
 
@@ -239,6 +240,7 @@ async function composeOriginalBody(input, file) {
     .png()
     .toBuffer();
   const body = await sharp(bodyPath)
+    .extract(BODY_SRC)
     .resize(BODY_BOX.width, BODY_BOX.height, { fit: "fill", kernel: "lanczos3" })
     .png()
     .toBuffer();

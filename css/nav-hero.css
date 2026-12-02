@@ -296,6 +296,11 @@
   50% { opacity: 1; transform: scale(1.15); }
 }
 
+.hx__stage:not(.is-ready) .hx__ring,
+.hx__stage:not(.is-ready) .hx__dots {
+  visibility: hidden;
+}
+
 .hx__ring {
   position: relative;
   width: 100%;
