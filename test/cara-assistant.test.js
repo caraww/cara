@@ -93,6 +93,7 @@ test("assistant route calls Workers AI with generated prices and returns a reply
   const body = await response.json();
   assert.equal(body.reply, "این دستبند تست رو ببین.");
   assert.equal(seen.model, ASSISTANT_MODEL);
+  assert.equal(seen.options.prompt, undefined, "prompt and messages together fail the model oneOf schema");
   assert.match(seen.options.messages[0].content, /۱۲۳٬۰۰۰ تومان/);
   assert.match(seen.options.messages[0].content, /گالری دستبندها/);
 });
