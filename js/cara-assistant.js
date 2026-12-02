@@ -90,7 +90,8 @@
     })();
     return state.productsPromise;
   }
-  const productHref = (w) => `/bracelet/${encodeURIComponent(w.id)}.html`;
+  const productSlug = (id) => String(id).trim().replace(/[\s\u200c]+/g, "-").replace(/[\/\\?#%.]+/g, "");
+  const productHref = (w) => `/bracelet/${encodeURIComponent(productSlug(w.id))}.html`;
   const productImage = (w) => {
     const src = String(w.thumb || w.src || "").trim();
     return !src ? "" : src.startsWith("/") || /^https?:/i.test(src) ? src : `/${src}`;

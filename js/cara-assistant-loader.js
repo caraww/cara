@@ -12,7 +12,7 @@
     }
     if (!document.querySelector('script[data-cara-ai]')) {
       const js = document.createElement("script");
-      js.src = "/js/cara-assistant.js?v=20261202-6";
+      js.src = "/js/cara-assistant.js?v=20261202-links1";
       js.defer = true;
       js.dataset.caraAi = "1";
       document.body.appendChild(js);

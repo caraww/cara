@@ -113,6 +113,18 @@ test("assistant route rejects phone/email before calling the model", async () =>
   assert.equal((await response.json()).error, "sensitive_message");
 });
 
+
+test("assistant product links use the generated bracelet slugs", () => {
+  const js = read("js/cara-assistant.js");
+  assert.match(js, /const productSlug = \(id\) => String\(id\)\.trim\(\)\.replace\(\/\[\\s\\u200c\]\+\/g, "-"\)/);
+  assert.match(js, /const productHref = \(w\) => `\/bracelet\/\$\{encodeURIComponent\(productSlug\(w\.id\)\)\}\.html`/);
+  const slug = (id) => String(id).trim().replace(/[\s\u200c]+/g, "-").replace(/[\/\\?#%.]+/g, "");
+  for (const work of JSON.parse(read("data/works.json"))) {
+    const file = path.join("bracelet", `${slug(work.id)}.html`);
+    assert.ok(fs.existsSync(path.join(ROOT, file)), `assistant link for "${work.id}" has no page: ${file}`);
+  }
+});
+
 test("mobile assistant tab sits at the bottom-left and above CTA bars", () => {
   const css = read("css/cara-assistant.css");
   assert.match(css, /cara-ai-peek/);
