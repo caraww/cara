@@ -6,7 +6,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
-const TAG = '<script src="/js/cara-assistant-loader.js?v=20261202-aipolish" defer></script>';
+const TAG = '<script src="/js/cara-assistant-loader.js?v=20261202-aipolish2" defer></script>';
 const SKIP = new Set(["admin.html", "admin-reviews.html", "challenge-admin.html", "customers.html", "offline.html", "share-target.html"]);
 let changed = 0;
 
