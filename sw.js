@@ -1,4 +1,4 @@
-const CACHE_NAME = "cara-pwa-v28";
+const CACHE_NAME = "cara-pwa-v27";
 const CORE_ASSETS = [
   "/",
   "/offline.html",
@@ -72,11 +72,10 @@ self.addEventListener("fetch", (event) => {
           return (await cache.match("/")) || (await cache.match("/offline.html"));
         }
       }
-      /* Prefer the live page even on a slow Iranian connection. The old
-         4-second fallback kept serving stale gallery/checkout pages after a
-         deploy, so only fall back when the network actually fails. */
+      /* Return a cached page instead of a white screen when the Iranian
+         network stalls for more than four seconds. */
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 15000);
+      const timer = setTimeout(() => controller.abort(), 4000);
       try {
         const response = await fetch(request, { signal: controller.signal });
         if (response && response.ok) {
