@@ -1248,3 +1248,54 @@ html[data-theme="dark"] .pg a.bf__cta,
 html[data-theme="dark"] .pg a.bf__cta:hover {
   color: #241a35;
 }
+
+/* ==========================================================================
+   final-polish.css — اصلاح چند نقطه‌ی دیده‌شده در رندر واقعی سایت
+   ========================================================================== */
+
+/* ---- «پهنای دستبند: ۱۱ خونه» یک‌خطه (قبلاً سه خط جدا بود) ---- */
+html body .wv-field:has(> input[type="range"]) { display: block; line-height: 1.9; }
+html body .wv-field:has(> input[type="range"]) > input[type="range"] { display: block; margin-top: 10px; }
+html body .wv-field > b {
+  display: inline-block;
+  min-width: 1.9em;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: rgba(184, 151, 90, .16);
+  color: #7d5f26;
+  text-align: center;
+}
+html[data-theme="dark"] body .wv-field > b { background: rgba(217, 187, 133, .16); color: #d9bb85; }
+
+/* ---- سبد خالی: حلقه‌ی منجوقی به‌جای نوشته‌ی «c.» ---- */
+html body .cart-empty > div[aria-hidden="true"] {
+  position: relative;
+  font-size: 0;
+  background: radial-gradient(circle at 50% 38%, #fffdf8 0%, #f3e8d3 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(184, 151, 90, .6);
+}
+html body .cart-empty > div[aria-hidden="true"]::before {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 8px; height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow:
+    0 -17px 0 #343b64, 12px -12px 0 #9b8fc1,
+    17px 0 0 #b8975a,  12px 12px 0 #b9647a,
+    0 17px 0 #343b64,  -12px 12px 0 #9b8fc1,
+    -17px 0 0 #b8975a, -12px -12px 0 #b9647a;
+}
+html[data-theme="dark"] body .cart-empty > div[aria-hidden="true"] {
+  background: radial-gradient(circle at 50% 38%, #2d2342, #241d31);
+  box-shadow: inset 0 0 0 1.5px rgba(217, 187, 133, .5);
+}
+
+/* ---- ویدیوها: کنترل‌های سیستمی فقط روی هاور (دسکتاپ) ---- */
+@media (hover: hover) and (pointer: fine) {
+  html body .cara-weaving__video::-webkit-media-controls-panel { opacity: 0; transition: opacity .25s; }
+  html body .cara-weaving__video:hover::-webkit-media-controls-panel,
+  html body .cara-weaving__video:focus-visible::-webkit-media-controls-panel { opacity: 1; }
+}
