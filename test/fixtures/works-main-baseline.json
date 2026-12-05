@@ -92,6 +92,11 @@
       "id": "دو گربه",
       "price": null,
       "orderable": true
+    },
+    {
+      "id": "کاسیو",
+      "price": 1736000,
+      "orderable": true
     }
   ]
 }
