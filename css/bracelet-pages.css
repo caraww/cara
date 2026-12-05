@@ -228,3 +228,6 @@ html body .pg .pg-help a:hover { color: #3f2c52; }
   html[data-theme="dark"] body .pg-cta .btn:hover { background: #d8ba85; border-color: #d8ba85; }
 }
 @media (prefers-reduced-motion: reduce) { html body .pg-cta { backdrop-filter: none; } }
+
+/* بیرون از حراج، قیمت خط‌خورده همان قیمت روز است؛ واحدش هم باید دیده شود. */
+html:not(.is-sale) .price .price-list::after { content: " تومان"; }

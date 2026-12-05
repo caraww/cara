@@ -86,7 +86,7 @@ test("build-pages generates gallery JSON-LD and bracelet pages from the same cat
       assert.match(page, /href="\/account\.html">حساب کاربری<\/a>/);
       assert.doesNotMatch(page, /\/js\/contact\.js/);
       assert.match(page, /\/css\/site-nav\.css\?v=[\w.-]+/);
-      assert.match(page, /\/css\/bracelet-pages\.css\?v=12/);
+      assert.match(page, /\/css\/bracelet-pages\.css\?v=13/);
       assert.match(page, /\/css\/polish\.css\?v=[\w.-]+/);
       assert.match(page, /\/js\/nav-hero\.js\?v=[\w.-]+/);
       assert.match(page, /<main class="pg" id="main-content" tabindex="-1">/);
@@ -123,10 +123,16 @@ test("build-pages generates gallery JSON-LD and bracelet pages from the same cat
     assert.ok(albumPage.includes("<title>نمونه دستبند منجوقی آلبوم | کارا</title>"));
     const duckPage = fs.readFileSync(path.join(temp, "bracelet", "اردک-تک-تک.html"), "utf8");
     assert.ok(duckPage.includes("سفارش این دستبند"));
-    /* در حراج مبلغ قبلی خط می‌خورد و مبلغ کم‌شده قرمز و بزرگ‌تر جایش می‌نشیند. */
-    assert.ok(duckPage.includes('data-price="1489000" data-price-list="2127000"'));
-    assert.ok(duckPage.includes('<s class="price-list">۲٬۱۲۷٬۰۰۰</s>'));
-    assert.ok(duckPage.includes('<b class="price-now">۱٬۴۸۹٬۰۰۰ تومان</b>'));
+    if (sale.active()) {
+      /* در حراج مبلغ قبلی خط می‌خورد و مبلغ کم‌شده قرمز و بزرگ‌تر جایش می‌نشیند. */
+      assert.ok(duckPage.includes('data-price="1489000" data-price-list="2127000"'));
+      assert.ok(duckPage.includes('<s class="price-list">۲٬۱۲۷٬۰۰۰</s>'));
+      assert.ok(duckPage.includes('<b class="price-now">۱٬۴۸۹٬۰۰۰ تومان</b>'));
+    } else {
+      /* بیرون از بازه‌ی حراج، قیمت پایه با واحد تومان نمایش داده می‌شود. */
+      assert.ok(duckPage.includes(`<span class="price" data-price="${prices["اردک تک تک"]}">`));
+      assert.match(duckPage, /<div class="pg-price">[\s\S]*?تومان/);
+    }
   } finally {
     fs.rmSync(temp, { recursive: true, force: true });
   }

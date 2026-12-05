@@ -62,7 +62,7 @@ test("all primary and generated pages receive the shared mobile menu", () => {
   assert.ok(template.includes("/css/nav-hero.css?v="));
   assert.ok(template.includes("/js/nav-hero.js?v="));
   assert.doesNotMatch(template, /\/js\/contact\.js/);
-  const templateBraceletCss = template.indexOf("/css/bracelet-pages.css?v=12");
+  const templateBraceletCss = template.indexOf("/css/bracelet-pages.css?v=13");
   const templateSiteNavCss = template.indexOf(siteNavRef);
   assert.ok(templateSiteNavCss > templateBraceletCss, "generated pages load the shared navigation as the final visual layer");
 });
@@ -75,7 +75,7 @@ test("all generated bracelet and color pages load current shared navigation asse
     for (const name of names) {
       const page = path.join(folder, name);
       const html = fs.readFileSync(path.join(root, page), "utf8");
-      const braceletCss = html.indexOf("/css/bracelet-pages.css?v=12");
+      const braceletCss = html.indexOf("/css/bracelet-pages.css?v=13");
       const navCss = html.indexOf("/css/site-nav.css?v=");
       assert.ok(braceletCss >= 0 && navCss > braceletCss, page + " loads shared navigation after the bracelet page styles");
       assert.doesNotMatch(html, /\/js\/contact\.js/, page + " no longer loads the removed contact widget");
