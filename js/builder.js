@@ -89,12 +89,18 @@ try {
     const pts = [...activePointers.values()];
     if (!pinchPan || pts.length < 2) return;
     const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    const midX = (pts[0].x + pts[1].x) / 2, midY = (pts[0].y + pts[1].y) / 2;
     if (pinchPan.d > 24 && d > 24) {
       const next = clamp(Math.round(zoom * (d / pinchPan.d) * 100) / 100, 0.2, 2.5);
-      if (Math.abs(next - zoom) >= 0.02) { setZoom(next); pinchPan.d = d; }
+      if (Math.abs(next - zoom) >= 0.02) {
+        setZoom(next, { x: midX, y: midY });
+        pinchPan.d = d; pinchPan.x = midX; pinchPan.y = midY;
+        pinchPan.l = wrap.scrollLeft; pinchPan.t = wrap.scrollTop;
+        return;
+      }
     }
-    wrap.scrollLeft = pinchPan.l - ((pts[0].x + pts[1].x) / 2 - pinchPan.x);
-    wrap.scrollTop = pinchPan.t - ((pts[0].y + pts[1].y) / 2 - pinchPan.y);
+    wrap.scrollLeft = pinchPan.l - (midX - pinchPan.x);
+    wrap.scrollTop = pinchPan.t - (midY - pinchPan.y);
   }
   const M = 30, T = 22;
   const SHAPES = new Set(["line", "rect", "ellipse"]);
@@ -293,14 +299,30 @@ try {
     canvas.width = W * d; canvas.height = H * d; canvas.style.width = W + "px"; canvas.style.height = H + "px";
     ctx.setTransform(d, 0, 0, d, 0, 0); paintGrid(ctx, cw, ch, M, T); updateSelBox();
   }
-  function setZoom(z) {
+  function setZoom(z, anchor) {
+    const r = wrap.getBoundingClientRect();
+    const ax = anchor && Number.isFinite(anchor.x) ? anchor.x - r.left : r.width / 2;
+    const ay = anchor && Number.isFinite(anchor.y) ? anchor.y - r.top : r.height / 2;
+    const relX = (wrap.scrollLeft + ax) / (canvas.clientWidth || 1);
+    const relY = (wrap.scrollTop + ay) / (canvas.clientHeight || 1);
     zoom = clamp(Math.round(z * 100) / 100, 0.2, 2.5);
     if ($("zoom")) $("zoom").value = Math.round(zoom * 100);
-    if ($("zoomOut")) $("zoomOut").textContent = C.faNum(Math.round(zoom * 100)) + "٪";
+    const pct = C.faNum(Math.round(zoom * 100)) + "٪";
+    if ($("zoomOut")) $("zoomOut").textContent = pct;
+    if ($("zoomPct")) {
+      $("zoomPct").textContent = pct;
+      $("zoomPct").setAttribute("aria-label", "بزرگ‌نمایی " + C.faNum(Math.round(zoom * 100)) + " درصد؛ برای بازنشانی بزن");
+    }
     layout();
+    wrap.scrollLeft = relX * (canvas.clientWidth || 1) - ax;
+    wrap.scrollTop = relY * (canvas.clientHeight || 1) - ay;
   }
   if ($("zoom")) $("zoom").oninput = (e) => setZoom(e.target.value / 100);
-  wrap.addEventListener("wheel", (e) => { if (!e.ctrlKey) return; e.preventDefault(); setZoom(zoom + (e.deltaY < 0 ? 0.1 : -0.1)); }, { passive: false });
+  if ($("zoomInBtn")) $("zoomInBtn").onclick = () => setZoom(zoom + 0.1);
+  if ($("zoomOutBtn")) $("zoomOutBtn").onclick = () => setZoom(zoom - 0.1);
+  if ($("zoomPct")) $("zoomPct").onclick = () => setZoom(1);
+  wrap.addEventListener("wheel", (e) => { if (!e.ctrlKey) return; e.preventDefault(); setZoom(zoom + (e.deltaY < 0 ? 0.1 : -0.1), { x: e.clientX, y: e.clientY }); }, { passive: false });
+  ["gesturestart", "gesturechange", "gestureend"].forEach((name) => wrap.addEventListener(name, (e) => e.preventDefault(), { passive: false }));
 
   /* ویرایش */
   const cellFrom = (e, clampIt) => {

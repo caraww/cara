@@ -97,7 +97,7 @@
   }
 
   /* خوشه‌ی زوم شناور لازم نیست: «نمای کامل» از اول اعمال شده */
-  .builder .bs-zoom { display: none !important; }
+  body.builder-page .bs-zoom { display: none !important; }
 
   /* ---- پالت رنگ: شیت پایین‌آمدنی، همان رفتار گوشی ---- */
   .builder > aside:first-child {
@@ -469,5 +469,58 @@ html[data-theme="dark"] body.builder-page { background-color: #17121f; }
   body.builder-page .sh {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+}
+
+/* پینچ مرورگر روی بوم نباید صفحه را زوم کند؛ همان ژست برای زوم خود بوم است. */
+.builder > section.panel .grid-wrap {
+  position: relative;
+}
+
+body.builder-page .builder > section.panel .grid-wrap,
+body.builder-page #grid {
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+
+/* خوشه‌ی زوم شناور در موبایل هم دیده شود؛ دکمه‌ها ۴۴px و لمس‌پذیر. */
+@media (max-width: 760px) {
+  /* زوم بالای بوم، در جریان صفحه؛ نه روی ابعاد و نه روی منجوق‌ها. */
+  body.builder-page .bs-zoom {
+    display: flex !important;
+    position: static;
+    order: 1;
+    align-self: center;
+    width: max-content;
+    max-width: 100%;
+    margin: 4px auto 0;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--line, #ddd6e6);
+    border-radius: 999px;
+    background: #fffffff2;
+    box-shadow: 0 8px 20px #221a2c1f;
+  }
+
+  body.builder-page .bs-zoom button {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+
+  body.builder-page .bs-zoom .bs-zoom__fit {
+    width: auto !important;
+    padding-inline: 10px !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+  }
+
+  body.builder-page .builder > section.panel .grid-wrap { order: 2; }
+  body.builder-page .builder > section.panel .tools { order: 3; }
+  body.builder-page .builder > section.panel .statusbar { order: 4; }
+
+  html[data-theme="dark"] body.builder-page .bs-zoom {
+    background: #241d33f2;
+    border-color: #ffffff24;
   }
 }
