@@ -258,3 +258,147 @@ html[data-theme="dark"] .builder > section.panel .tools,
 html[data-theme="dark"] .builder > section.panel .statusbar { background: #241d33; }
 
 html[data-theme="dark"] body.builder-page { background-color: #17121f; }
+
+/* ===== موبایل: اکشن‌های خروجی/سفارش یک ردیف ثابت، ابزارهای طراحی یک نوار اسکرول‌شو ===== */
+.tools-rail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+#shapeFill::after { content: "توپر"; }
+#clear::after { content: "پاک‌کردن"; }
+#export::after { content: "دانلود"; }
+#shareLink::after { content: "اشتراک"; }
+#shareCard::after { content: "کارت طرح"; }
+#printPattern::after { content: "چاپ"; }
+
+@media (max-width: 760px) {
+  body.builder-page .wrap {
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+  }
+
+  .builder > section.panel .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 8px 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .builder > section.panel .tools .grp {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+  }
+
+  .builder > section.panel .tools .grp.bare {
+    order: 1;
+    width: 100%;
+    margin: 0;
+    gap: 4px;
+    padding: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: var(--cara-surface, #fff);
+    border: 1px solid var(--line, #ddd6e6);
+    border-radius: 14px;
+  }
+
+  .builder > section.panel .tools-rail {
+    order: 2;
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+  }
+
+  .builder > section.panel .tools-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .builder > section.panel .tools-rail .grp {
+    flex: 0 0 auto;
+  }
+
+  .builder > section.panel .tools .tool.ib {
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    height: 56px;
+    min-height: 56px;
+    padding: 5px 2px 4px;
+    gap: 3px;
+    scroll-snap-align: center;
+    border-radius: 11px;
+  }
+
+  .builder > section.panel .tools .tool.ib .ic {
+    width: 18px;
+    height: 18px;
+  }
+
+  .builder > section.panel .tools .tool.ib::after {
+    content: attr(aria-label);
+    display: block;
+    position: static;
+    inset: auto;
+    width: auto;
+    max-width: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    font-size: 9.5px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 1;
+    transform: none;
+    transition: none;
+    pointer-events: none;
+  }
+
+  .builder > section.panel .tools .grp.bare .tool.ib::after {
+    max-width: 48px;
+  }
+
+  .builder > section.panel .tools .grp.bare #addDesignToCart {
+    display: none;
+  }
+
+  .builder > section.panel .mb-hint {
+    top: 34%;
+    bottom: auto;
+  }
+
+  .builder > section.panel:not(.sp-card) {
+    margin-bottom: 24px;
+  }
+}
+
+
+
+@media (max-width: 760px) {
+  body.fs-mode .builder > section.panel:not(.sp-card) .tools {
+    margin-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+}

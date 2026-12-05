@@ -397,6 +397,22 @@
     </section>`;
   document.body.appendChild(root);
 
+  const builderBar = document.querySelector(".builder-page #mbBar");
+  if (builderBar) {
+    const desktop = window.matchMedia("(min-width: 761px)");
+    const dockAssistant = () => {
+      if (desktop.matches) {
+        builderBar.prepend(root);
+        root.classList.add("cara-ai--docked");
+      } else {
+        document.body.appendChild(root);
+        root.classList.remove("cara-ai--docked");
+      }
+    };
+    dockAssistant();
+    desktop.addEventListener?.("change", dockAssistant);
+  }
+
   const launcher = root.querySelector(".cara-ai__launcher");
   const panel = root.querySelector(".cara-ai__panel");
   const log = root.querySelector(".cara-ai__log");

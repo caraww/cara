@@ -293,3 +293,32 @@ html[data-theme="dark"] #cara-ai .cara-ai__send { color: #241d31; }
 @media (prefers-reduced-motion: reduce) {
   #cara-ai .cara-ai__mark::before { transition: none; }
 }
+
+/* ===== استودیو: دستیار بخشی از نوار پایین است، نه یک شناور متحرک ===== */
+body.builder-page #cara-ai.cara-ai--docked {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  flex: 0 0 auto;
+}
+body.builder-page #cara-ai.cara-ai--docked .cara-ai__panel {
+  left: 0;
+  right: auto;
+  bottom: calc(100% + 12px);
+}
+body.builder-page #cara-ai.cara-ai--docked .cara-ai__hint {
+  left: 0;
+  right: auto;
+  bottom: calc(100% + 10px);
+}
+body.builder-page #cara-ai.cara-ai--docked .cara-ai__launcher:hover {
+  transform: none;
+}
+@media (max-width: 760px) {
+  body.builder-page #cara-ai {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.builder-page #cara-ai .cara-ai__hint {
+    bottom: calc(150px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
