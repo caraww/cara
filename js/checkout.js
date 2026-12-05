@@ -43,9 +43,9 @@ try {
   const intro = document.createElement("div");
   intro.className = "checkout-payment-picker__intro";
   const heading = document.createElement("h3");
-  heading.textContent = "روش پرداختت رو انتخاب کن";
+  heading.textContent = "روش پرداخت رو انتخاب کن";
   const hint = document.createElement("p");
-  hint.textContent = "هر کدوم برات راحت‌تره، همون رو انتخاب کن.";
+  hint.textContent = "یکی از دو درگاه رو بزن؛ بعد به صفحه‌ی پرداخت امن می‌ری.";
   intro.append(heading, hint);
   const actions = document.createElement("div");
   actions.className = "checkout-payment-actions";
@@ -53,13 +53,31 @@ try {
   pay.parentNode.insertBefore(picker, pay);
   actions.appendChild(pay);
   pay.classList.add("checkout-payment-choice", "checkout-payment-choice--zibal");
+  const logo = (brand, src, width, height) => {
+    const box = document.createElement("span");
+    box.className = "checkout-payment-choice__logo";
+    box.dataset.brand = brand;
+    box.setAttribute("aria-hidden", "true");
+    const img = new Image(width, height);
+    img.src = src;
+    img.alt = "";
+    img.decoding = "async";
+    box.append(img);
+    return box;
+  };
+  const copy = (...parts) => {
+    const box = document.createElement("span");
+    box.className = "checkout-payment-choice__copy";
+    box.append(...parts);
+    return box;
+  };
   const zibalTitle = document.createElement("span");
   zibalTitle.className = "checkout-payment-choice__title";
   zibalTitle.textContent = "پرداخت با زیبال";
   const zibalHint = document.createElement("span");
   zibalHint.className = "checkout-payment-choice__hint";
   zibalHint.textContent = "پرداخت آنلاین با کارت بانکی";
-  pay.replaceChildren(zibalTitle, zibalHint);
+  pay.replaceChildren(logo("zibal", "/img/zibal-logo.svg", 94, 45), copy(zibalTitle, zibalHint));
   const dp = document.createElement("button");
   dp.type = "submit";
   dp.id = "payDigipay";
@@ -71,7 +89,7 @@ try {
   const dpHint = document.createElement("span");
   dpHint.className = "checkout-payment-choice__hint";
   dpHint.textContent = "با کیف پول یا اعتبار دیجی‌پی";
-  dp.append(dpTitle, dpHint);
+  dp.append(logo("digipay", "/img/digipay-logo.svg", 70, 15), copy(dpTitle, dpHint));
   actions.appendChild(dp);
   /* Hide the wallet option when the Worker has no DigiPay credentials. */
   fetch("/api/config", { cache: "no-store" })
@@ -96,6 +114,18 @@ try {
   setTimeout(() => { settled = true; if (!pay.disabled) ready = true; sync(); }, 0);
 })();
 } catch (e) { console.error("checkout:gateway", e); }
+
+/* Keep a broken external trust seal from leaving an empty white box. */
+try {
+  document.querySelectorAll(".pay-trust__seal img, .sf__seal img").forEach((img) => {
+    const drop = () => { const link = img.closest("a"); if (link) link.remove(); };
+    if (img.complete && !img.naturalWidth) drop();
+    else {
+      img.addEventListener("error", drop, { once: true });
+      setTimeout(() => { if (!img.naturalWidth) drop(); }, 2500);
+    }
+  });
+} catch (e) { console.error("checkout:seal", e); }
 
 /* ==================================================================
    ۱) کد تخفیف (قبلاً checkout-discount.js)
@@ -267,7 +297,11 @@ try {
     (function f() { g.clearRect(0, 0, W, H); ps.forEach((p) => { p.vy += 0.35; p.x += p.vx; p.y += p.vy; C.drawBead(g, p.x, p.y, 14, 11, p.c); }); if (++t < 170) requestAnimationFrame(f); else cv.remove(); })();
   }
   const res = q.get("result");
+  const setCheckoutTitle = (text) => { const el = document.getElementById("checkoutTitle"); if (el) el.textContent = text; };
   if (res) {
+    const main = document.querySelector("main");
+    if (main) main.classList.add("is-checkout-result");
+    if (res === "success") setCheckoutTitle("داریم پرداختت رو بررسی می‌کنیم…");
     /* شناسه‌ی سفارش را از نوار آدرس برمی‌داریم تا در گزارش‌های تحلیلی ثبت نشود؛
        برای رفرش همان شناسه در sessionStorage می‌ماند. */
     if (q.get("order")) {
@@ -285,12 +319,16 @@ try {
           const response = await fetch("/api/order-status?id=" + encodeURIComponent(id), { cache: "no-store" });
           const data = await response.json();
           if (!response.ok || data.status !== "paid") {
-            box.textContent = data.status === "review"
+            const review = data.status === "review";
+            setCheckoutTitle(review ? "پرداختت در حال بررسیه" : "پرداختت هنوز تأیید نشده");
+            box.textContent = review
               ? "پرداختت دریافت شده، اما نیاز به بررسی دستی داره. نتیجه رو بعد از بررسی بهت اطلاع می‌دیم."
               : "هنوز تأیید نهایی پرداخت از سرور نرسیده. چند لحظه دیگه دوباره صفحه رو بررسی کن؛ الگوت محفوظ می‌مونه.";
             return;
           }
           const code = id.replace(/[^0-9a-f-]/gi, "").slice(0, 8);
+          setCheckoutTitle("سفارش ثبت شد ✓");
+          if (main) main.classList.add("is-checkout-success");
           box.replaceChildren();
           const paragraph = document.createElement("p");
           paragraph.className = "ok";
@@ -310,6 +348,7 @@ try {
             paragraph.append(" ", link);
           }
           box.append(paragraph);
+          requestAnimationFrame(() => box.scrollIntoView({ behavior: "smooth", block: "center" }));
           window.CARA && CARA.track && CARA.track("purchase", { code });
           let snapshot = null;
           try { snapshot = JSON.parse(sessionStorage.getItem("cara-order-" + id) || "null"); } catch {}

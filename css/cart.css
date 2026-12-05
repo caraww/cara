@@ -31,8 +31,13 @@
 .checkout-payment-picker__intro h3{margin:0;color:var(--ink,#241b2d);font-size:17px;font-weight:850}
 .checkout-payment-picker__intro p{margin:5px 0 0;color:var(--muted,#766d7e);font-size:13px}
 .checkout-payment-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
-.checkout-payment-choice{width:100%!important;min-width:0;min-height:86px;margin:0!important;padding:16px 18px!important;border-radius:16px!important;display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:center!important;gap:6px!important;text-align:right;white-space:normal!important;line-height:1.5!important;box-shadow:none!important;transition:transform .18s ease,border-color .18s ease,background .18s ease!important}
+.checkout-payment-choice{width:100%!important;min-width:0;min-height:86px;margin:0!important;padding:14px 16px!important;border-radius:16px!important;display:flex!important;flex-direction:row;align-items:center!important;justify-content:flex-start!important;gap:12px!important;text-align:right;white-space:normal!important;line-height:1.5!important;box-shadow:none!important;transition:transform .18s ease,border-color .18s ease,background .18s ease!important}
 .checkout-payment-choice:hover{transform:translateY(-2px)!important}
+.checkout-payment-choice__logo{display:grid;place-items:center;flex:none;width:70px;height:48px;padding:6px;border-radius:12px;background:#fff;border:1px solid rgba(20,18,38,.1);box-shadow:0 1px 2px rgba(20,18,38,.08)}
+.checkout-payment-choice__logo img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.checkout-payment-choice__logo[data-brand="zibal"] img{width:58px}
+.checkout-payment-choice__logo[data-brand="digipay"] img{width:60px}
+.checkout-payment-choice__copy{display:grid;gap:3px;min-width:0}
 .checkout-payment-choice__title{font-size:15px;font-weight:900;line-height:1.5}
 .checkout-payment-choice__hint{font-size:12px;font-weight:500;opacity:1;color:inherit;line-height:1.6}
 .checkout-payment-choice--zibal{background:#382847!important;border:1px solid #382847!important;color:#fff!important}
@@ -43,3 +48,9 @@
 .checkout-payment-choice:disabled{opacity:.5!important;cursor:wait}
 @media(max-width:560px){.checkout-payment-picker{margin-top:20px;padding-top:18px}.checkout-payment-actions{grid-template-columns:1fr;gap:10px}.checkout-payment-choice{min-height:76px;padding:13px 16px!important}}
 @media(prefers-reduced-motion:reduce){.checkout-payment-choice{transition:none!important}}
+
+/* Payment result: put the status first, not the "few steps left" heading. */
+main.is-checkout-result .trust-strip{display:none}
+main.is-checkout-result #result{margin:0 0 18px}
+main.is-checkout-success .page-title{font-size:clamp(26px,5vw,40px)}
+main.is-checkout-success #result .ok{font-size:clamp(17px,2.5vw,20px);line-height:2}
