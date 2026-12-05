@@ -4,13 +4,16 @@
   const stage = document.getElementById("heroStage");
   if (!stage) return;
 
+  const workHref = (id) =>
+    "/bracelet/" + encodeURIComponent(String(id).trim().replace(/\s+/g, "-")) + ".html";
+
   /* نوار بندانگشتی باید بتواند مستقل از سوایپ کارت‌ها افقی اسکرول شود. */
   stage.style.touchAction = "manipulation";
   stage.style.overscrollBehaviorX = "contain";
 
   /* همه‌ی دستبندهای کاتالوگ (js/works.js) به هیرو اضافه می‌شوند؛ سه کارت اول
      به‌صورت استاتیک در HTML هستند تا بدون جاوااسکریپت هم هیرو پر باشد. */
-  const works = (window.CARA && window.CARA.works) || [];
+  const works = ((window.CARA && window.CARA.works) || []).filter((work) => !work.noOrder);
   const ring = stage.querySelector(".hx__ring");
   if (ring && works.length > 3) {
     /* ترتیب هیرو در هر بارگذاری قاطی می‌شود تا دستبند اول تصادفی باشد. */
@@ -56,6 +59,15 @@
       sub.textContent = "بافته‌شده با دست";
       cap.appendChild(sub);
       fig.append(picture, cap);
+      const link = document.createElement("a");
+      link.className = "hx-cardlink";
+      link.href = workHref(work.id);
+      link.setAttribute("aria-label", "دیدن و سفارش دستبند " + work.id);
+      const cta = document.createElement("span");
+      cta.className = "hx-cardcta";
+      cta.textContent = "سفارش این دستبند";
+      link.appendChild(cta);
+      fig.appendChild(link);
       frag.appendChild(fig);
     });
     ring.replaceChildren(frag);
@@ -186,9 +198,15 @@
   });
 
   let startX = null;
+  let swiped = false;
   stage.addEventListener("touchstart", (event) => {
+    swiped = false;
     if (event.target.closest(".hx__thumbs")) return;
     startX = event.touches[0].clientX;
+  }, { passive: true });
+  stage.addEventListener("touchmove", (event) => {
+    if (startX === null) return;
+    if (Math.abs(event.touches[0].clientX - startX) > 10) swiped = true;
   }, { passive: true });
   stage.addEventListener("touchend", (event) => {
     if (event.target.closest(".hx__thumbs")) {
@@ -198,9 +216,19 @@
     if (startX === null) return;
     const dx = event.changedTouches[0].clientX - startX;
     startX = null;
-    if (Math.abs(dx) < 40) return;
+    if (Math.abs(dx) < 40) {
+      setTimeout(() => { swiped = false; }, 350);
+      return;
+    }
     go(dx < 0 ? active + 1 : active - 1);
+    setTimeout(() => { swiped = false; }, 350);
   });
+  stage.addEventListener("click", (event) => {
+    if (!swiped || !event.target.closest(".hx-cardlink")) return;
+    event.preventDefault();
+    event.stopPropagation();
+    swiped = false;
+  }, true);
 
   /* کج شدن ملایم دسته‌ی کارت‌ها با حرکت موس (روی لمس و حالت کم‌تحرک غیرفعال) */
   const fine = window.matchMedia("(pointer: fine)");
