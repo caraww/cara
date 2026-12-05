@@ -409,13 +409,15 @@ html[data-theme="dark"] body.builder-page { background-color: #17121f; }
 
   body.builder-page #cara-ai.cara-ai--header {
     position: absolute;
-    top: 50%;
+    top: 10px;
     left: 50%;
     right: auto;
     bottom: auto;
     z-index: 2;
+    width: 115px;
     height: 44px;
-    transform: translate(-50%, -50%);
+    margin-left: -57.5px;
+    transform: none;
   }
 
   body.builder-page #cara-ai.cara-ai--header .cara-ai__launcher {
@@ -453,5 +455,19 @@ html[data-theme="dark"] body.builder-page { background-color: #17121f; }
     height: calc(100svh - 64px - 76px - 10px);
     min-height: 430px;
     overflow: hidden;
+  }
+}
+
+/* بنر کوکی روی نوار ابزار استودیو نیفتد. */
+@media (max-width: 760px) {
+  body.builder-page .cookie-bar {
+    bottom: calc(220px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 760px) {
+  body.builder-page .sh {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
