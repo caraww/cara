@@ -402,3 +402,56 @@ html[data-theme="dark"] body.builder-page { background-color: #17121f; }
     margin-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* دستیار در موبایل داخل سربرگ می‌نشیند تا روی نوار سفارش یا ابزارها نیفتد. */
+@media (max-width: 760px) {
+  body.builder-page .sh__in { position: relative; }
+
+  body.builder-page #cara-ai.cara-ai--header {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    z-index: 2;
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+
+  body.builder-page #cara-ai.cara-ai--header .cara-ai__launcher {
+    width: auto;
+    height: 44px;
+    min-height: 44px;
+    padding: 4px 10px;
+    gap: 7px;
+    border: 1px solid #ffffff2e;
+    border-radius: 999px;
+    transform: none;
+    animation: none;
+    box-shadow: 0 4px 14px #241d3126;
+  }
+
+  body.builder-page #cara-ai.cara-ai--header .cara-ai__mark {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+
+  body.builder-page #cara-ai.cara-ai--header .cara-ai__label {
+    display: block;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  body.builder-page #cara-ai.cara-ai--header .cara-ai__label small {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  body.builder-page .builder > section.panel:not(.sp-card) {
+    height: calc(100svh - 64px - 76px - 10px);
+    min-height: 430px;
+    overflow: hidden;
+  }
+}

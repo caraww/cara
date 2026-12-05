@@ -398,15 +398,17 @@
   document.body.appendChild(root);
 
   const builderBar = document.querySelector(".builder-page #mbBar");
-  if (builderBar) {
+  const builderHeader = document.querySelector(".builder-page .sh__in");
+  if (builderBar && builderHeader) {
     const desktop = window.matchMedia("(min-width: 761px)");
     const dockAssistant = () => {
+      root.classList.remove("cara-ai--docked", "cara-ai--header");
       if (desktop.matches) {
         builderBar.prepend(root);
         root.classList.add("cara-ai--docked");
       } else {
-        document.body.appendChild(root);
-        root.classList.remove("cara-ai--docked");
+        builderHeader.appendChild(root);
+        root.classList.add("cara-ai--header");
       }
     };
     dockAssistant();
