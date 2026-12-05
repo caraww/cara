@@ -483,44 +483,167 @@ body.builder-page #grid {
   overscroll-behavior: contain;
 }
 
-/* خوشه‌ی زوم شناور در موبایل هم دیده شود؛ دکمه‌ها ۴۴px و لمس‌پذیر. */
+/* ===== موبایل: بوم بزرگ، ابزارها همیشه بالای نوار سفارش، زوم جمع‌وجور ===== */
 @media (max-width: 760px) {
-  /* زوم بالای بوم، در جریان صفحه؛ نه روی ابعاد و نه روی منجوق‌ها. */
+  body.builder-page .wrap {
+    height: calc(100dvh - var(--bs-hdr, 64px));
+    min-height: 0;
+    max-height: none;
+    padding-bottom: calc(var(--bs-mb, 63px) + 8px);
+    overflow: hidden;
+  }
+
+  body.builder-page .builder {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  body.builder-page .builder > section.panel:not(.sp-card) {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    overflow: hidden;
+  }
+
+  body.builder-page .builder > section.panel > .head,
+  body.builder-page .builder > section.panel > .text-quick {
+    flex: none;
+  }
+
+  /* زوم: یک قرص کرم/طلایی جمع‌وجور، نه ردیف دکمه‌های خاکستری. */
   body.builder-page .bs-zoom {
     display: flex !important;
     position: static;
-    order: 1;
+    order: 2;
+    flex: none;
     align-self: center;
     width: max-content;
-    max-width: 100%;
-    margin: 4px auto 0;
-    gap: 2px;
-    padding: 3px;
-    border: 1px solid var(--line, #ddd6e6);
+    max-width: calc(100% - 4px);
+    height: 44px;
+    margin: 2px auto 0;
+    padding: 3px 5px;
+    gap: 1px;
+    border: 1px solid #e6d8bf;
     border-radius: 999px;
-    background: #fffffff2;
-    box-shadow: 0 8px 20px #221a2c1f;
+    background: linear-gradient(180deg, #fffdf8, #f8f0e2);
+    box-shadow: 0 4px 14px #221a2c14;
   }
 
   body.builder-page .bs-zoom button {
-    width: 44px;
-    height: 44px;
-    font-size: 20px;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #3b2d47;
+    font: inherit;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  body.builder-page .bs-zoom button:hover,
+  body.builder-page .bs-zoom button:focus-visible {
+    background: #f1e5cf;
+  }
+
+  body.builder-page .bs-zoom [data-zoom="reset"] {
+    width: auto;
+    min-width: 50px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: #f7ecd8;
+    color: #8a6a33;
+    font-size: 12px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
   }
 
   body.builder-page .bs-zoom .bs-zoom__fit {
     width: auto !important;
-    padding-inline: 10px !important;
-    font-size: 12px !important;
+    padding-inline: 9px !important;
+    border-radius: 999px;
+    color: #6b5a43;
+    font-size: 11.5px !important;
+    font-weight: 700;
     white-space: nowrap;
   }
 
-  body.builder-page .builder > section.panel .grid-wrap { order: 2; }
-  body.builder-page .builder > section.panel .tools { order: 3; }
-  body.builder-page .builder > section.panel .statusbar { order: 4; }
+  body.builder-page .bs-zoom [data-zoom="flip"] {
+    width: 38px;
+    font-size: 0 !important;
+    color: transparent;
+  }
+
+  body.builder-page .bs-zoom [data-zoom="flip"]::after {
+    content: "↻";
+    color: #6b5a43;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  body.builder-page .builder > section.panel .grid-wrap {
+    order: 3;
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 120px;
+    max-height: none;
+  }
+
+  /* یک نوار افقی واحد: ابزارهای طراحی اول، اکشن‌های خروجی/سفارش در ادامه‌ی همان نوار. */
+  body.builder-page .builder > section.panel .tools {
+    order: 4;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to left, #000 calc(100% - 16px), transparent);
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 16px), transparent);
+  }
+
+  body.builder-page .builder > section.panel .tools::-webkit-scrollbar { display: none; }
+
+  body.builder-page .builder > section.panel .tools-rail {
+    order: 0;
+    width: auto;
+    flex: 0 0 auto;
+    overflow: visible;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  body.builder-page .builder > section.panel .tools .grp.bare {
+    order: 0;
+    width: auto;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 4px;
+    flex-wrap: nowrap;
+    background: transparent;
+    border: 0;
+  }
+
+  body.builder-page .builder > section.panel .tools > .grow,
+  body.builder-page .builder > section.panel .tools > #saved { display: none; }
+
+  body.builder-page .builder > section.panel .statusbar { order: 5; }
 
   html[data-theme="dark"] body.builder-page .bs-zoom {
-    background: #241d33f2;
+    background: linear-gradient(180deg, #2c2440, #241d33);
     border-color: #ffffff24;
+  }
+
+  html[data-theme="dark"] body.builder-page .bs-zoom [data-zoom="reset"] {
+    background: #3a2f52;
+    color: #e8cf9d;
   }
 }

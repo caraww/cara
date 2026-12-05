@@ -313,6 +313,11 @@ try {
       $("zoomPct").textContent = pct;
       $("zoomPct").setAttribute("aria-label", "بزرگ‌نمایی " + C.faNum(Math.round(zoom * 100)) + " درصد؛ برای بازنشانی بزن");
     }
+    const resetZoom = document.querySelector('.bs-zoom [data-zoom="reset"]');
+    if (resetZoom) {
+      resetZoom.textContent = pct;
+      resetZoom.setAttribute("aria-label", "بزرگ‌نمایی " + C.faNum(Math.round(zoom * 100)) + " درصد؛ برای بازنشانی به ۱۰۰٪ بزن");
+    }
     layout();
     wrap.scrollLeft = relX * (canvas.clientWidth || 1) - ax;
     wrap.scrollTop = relY * (canvas.clientHeight || 1) - ay;
