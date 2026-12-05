@@ -365,6 +365,24 @@
   }
 
   /* ---------- رابط ---------- */
+  const icon = `
+    <svg class="cara-ai__icon" viewBox="0 0 72 72" fill="none" aria-hidden="true" focusable="false">
+      <circle cx="36" cy="36" r="31" fill="#fffdf9" stroke="#b8975a" stroke-opacity=".55" stroke-width="1.2"/>
+      <g class="cara-ai__beads">
+        <circle cx="36" cy="6" r="4" fill="#343b64"/>
+        <circle cx="57.2" cy="14.8" r="4" fill="#9b8fc1"/>
+        <circle cx="66" cy="36" r="4" fill="#b8975a"/>
+        <circle cx="57.2" cy="57.2" r="4" fill="#b9647a"/>
+        <circle cx="36" cy="66" r="4" fill="#343b64"/>
+        <circle cx="14.8" cy="57.2" r="4" fill="#9b8fc1"/>
+        <circle cx="6" cy="36" r="4" fill="#b8975a"/>
+        <circle cx="14.8" cy="14.8" r="4" fill="#b9647a"/>
+      </g>
+      <path d="M18 27c0-4.4 3.6-8 8-8h20c4.4 0 8 3.6 8 8v10c0 4.4-3.6 8-8 8h-9l-7 7v-7h-4c-4.4 0-8-3.6-8-8V27Z" fill="#3b2650"/>
+      <circle cx="28" cy="32" r="2.6" fill="#e9d4a8"/>
+      <circle cx="36" cy="32" r="2.6" fill="#e9d4a8"/>
+      <circle cx="44" cy="32" r="2.6" fill="#e9d4a8"/>
+    </svg>`;
   const root = document.createElement("div");
   root.id = "cara-ai";
   root.innerHTML = `
@@ -374,12 +392,12 @@
       <button type="button" aria-label="بستن نکته">×</button>
     </div>
     <button class="cara-ai__launcher" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="cara-ai-panel" aria-label="گفتگو با کارا، راهنمای خرید">
-      <span class="cara-ai__mark" aria-hidden="true">ک</span>
+      <span class="cara-ai__mark" aria-hidden="true">${icon}</span>
       <span class="cara-ai__label">از کارا بپرس<small>راهنمای خرید</small></span>
     </button>
     <section class="cara-ai__panel" id="cara-ai-panel" role="dialog" aria-label="گفتگو با کارا" hidden>
       <header class="cara-ai__head">
-        <span class="cara-ai__mark" aria-hidden="true">ک</span>
+        <span class="cara-ai__mark" aria-hidden="true">${icon}</span>
         <div class="cara-ai__title">کارا<small>راهنمای خرید دستبند</small></div>
         <span class="cara-ai__status">آنلاین</span>
         <button class="cara-ai__close" type="button" aria-label="بستن گفتگو">×</button>
