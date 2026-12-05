@@ -117,7 +117,7 @@ try {
 
 /* Keep a broken external trust seal from leaving an empty white box. */
 try {
-  document.querySelectorAll(".pay-trust__seal img, .sf__seal img").forEach((img) => {
+  document.querySelectorAll(".sf__seal img").forEach((img) => {
     const drop = () => { const link = img.closest("a"); if (link) link.remove(); };
     if (img.complete && !img.naturalWidth) drop();
     else {

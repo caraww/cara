@@ -129,25 +129,6 @@
   line-height: 1.7;
 }
 [data-theme="dark"] .field-error { color: #ffb4a8; }
-.pay-trust {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 14px 0 6px;
-  padding: 10px 12px;
-  border: 1px solid rgba(184, 151, 90, .35);
-  border-radius: 14px;
-  background: rgba(184, 151, 90, .08);
-}
-.pay-trust__seal {
-  flex: none;
-  padding: 4px;
-  border-radius: 10px;
-  background: #fff;
-}
-.pay-trust__seal img { display: block; width: 56px; height: 56px; object-fit: contain; }
-.pay-trust b { display: block; font-size: 14px; }
-.pay-trust span { display: block; color: var(--muted, #6b6377); font-size: 13px; }
 .pay-legal {
   margin: 0 0 12px;
   color: var(--muted, #6b6377);
