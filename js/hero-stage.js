@@ -4,6 +4,10 @@
   const stage = document.getElementById("heroStage");
   if (!stage) return;
 
+  /* نوار بندانگشتی باید بتواند مستقل از سوایپ کارت‌ها افقی اسکرول شود. */
+  stage.style.touchAction = "manipulation";
+  stage.style.overscrollBehaviorX = "contain";
+
   /* همه‌ی دستبندهای کاتالوگ (js/works.js) به هیرو اضافه می‌شوند؛ سه کارت اول
      به‌صورت استاتیک در HTML هستند تا بدون جاوااسکریپت هم هیرو پر باشد. */
   const works = (window.CARA && window.CARA.works) || [];
@@ -62,11 +66,13 @@
   /* نقطه‌ها جای خود را به نوار بندانگشتی همه‌ی دستبندها می‌دهند */
   const dotsEl = stage.querySelector(".hx__dots");
   let thumbs = [];
+  let strip = null;
   if (cards.length > 3) {
-    const strip = document.createElement("div");
+    strip = document.createElement("div");
     strip.className = "hx__thumbs";
+    strip.style.touchAction = "pan-x pan-y";
     strip.setAttribute("role", "group");
-    strip.setAttribute("aria-label", "همه‌ی دستبندهای کارا");
+    strip.setAttribute("aria-label", "همه‌ی دستبندهای کارا؛ برای دیدن بقیه کنار بکش");
     cards.forEach((card, i) => {
       const name = (card.querySelector("figcaption") || {}).firstChild;
       const label = name && name.textContent ? name.textContent.trim() : "دستبند " + (i + 1);
@@ -180,8 +186,15 @@
   });
 
   let startX = null;
-  stage.addEventListener("touchstart", (event) => { startX = event.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchstart", (event) => {
+    if (event.target.closest(".hx__thumbs")) return;
+    startX = event.touches[0].clientX;
+  }, { passive: true });
   stage.addEventListener("touchend", (event) => {
+    if (event.target.closest(".hx__thumbs")) {
+      startX = null;
+      return;
+    }
     if (startX === null) return;
     const dx = event.changedTouches[0].clientX - startX;
     startX = null;
@@ -222,6 +235,14 @@
   stage.addEventListener("pointerleave", release);
   stage.addEventListener("focusin", hold);
   stage.addEventListener("focusout", release);
+  if (strip) {
+    ["pointerdown", "touchstart", "wheel"].forEach((name) => {
+      strip.addEventListener(name, hold, { passive: true });
+    });
+    ["pointerup", "pointercancel", "touchend", "touchcancel", "mouseleave"].forEach((name) => {
+      strip.addEventListener(name, release);
+    });
+  }
   calm.addEventListener("change", restart);
 
   if ("IntersectionObserver" in window) {
