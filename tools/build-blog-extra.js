@@ -81,8 +81,9 @@ function article({ slug, title, desc, h1, kicker, date, body, faqs }) {
   <meta property="og:image" content="${SITE}/img/og-image.png?v=2">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/img/cara-favicon.png?v=2">
-  <link rel="stylesheet" href="/css/fonts.css?v=20261128-cache1">
-  <link rel="stylesheet" href="/css/blog.css?v=20261128-cache1">
+  <link rel="stylesheet" href="/css/fonts.css?v=20261205-vazir">
+  <link rel="preload" href="/fonts/vazirmatn-var.woff2?v=subset1" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/blog.css?v=20261205-vazir">
   ${footerCSS}
   <link rel="stylesheet" href="/css/premium.css?v=20261202-cache3">
   <link rel="alternate" type="application/rss+xml" title="دفتر کارا | cara journal" href="/feed.xml">

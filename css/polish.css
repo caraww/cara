@@ -48,7 +48,7 @@
    the shared footer/nav layers build from these tokens. */
 :root {
   --cara-font: "Vazir", Tahoma, system-ui, sans-serif;
-  --cara-font-display: "Baloo", "Vazir", Tahoma, system-ui, sans-serif;
+  --cara-font-display: "Vazir", Tahoma, system-ui, sans-serif;
 
   --cara-text-xs: 12px;
   --cara-text-sm: 14px;
@@ -929,7 +929,7 @@ header.top.solid nav a[href*="account.html"] {
 }
 
 
-/* ---- فونت نمایشی (Baloo Bhaijaan 2، وزن ۸۰۰) برای تیترها ----
+/* ---- فونت نمایشی (Vazirmatn 800/900) برای تیترها ----
    وزن ۸۰۰ تنها وزنی است که از این فونت خودمیزبان می‌شود؛ با قفل کردنش روی همه‌ی
    تیترها دیگر هیچ مرورگری بولد مصنوعی نمی‌سازد (بدون !important قواعد صفحه‌ای
    ۸۵۰/۹۰۰/۴۰۰ دوباره پراکنده می‌شدند).
@@ -943,7 +943,7 @@ h6,
 .page-title,
 .hx__copy h1,
 .section-head h2 {
-  font-family: var(--cara-font-display, "Baloo", "Vazir", Tahoma, sans-serif);
+  font-family: var(--cara-font-display, "Vazir", Tahoma, system-ui, sans-serif);
   font-weight: 800 !important;
   letter-spacing: 0;
   text-transform: none;

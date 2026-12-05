@@ -131,5 +131,5 @@ a{color:inherit}
   }
 }
 
-/* تیترهای وبلاگ با فونت نمایشی */
-h1, h2, h3 { font-family: var(--cara-font-display, "Baloo", "Vazir", Tahoma, sans-serif); font-weight: 800; letter-spacing: 0; text-transform: none; }
+/* تیترهای وبلاگ با فونت نمایشی وزین */
+h1, h2, h3 { font-family: var(--cara-font-display, "Vazir", Tahoma, system-ui, sans-serif); font-weight: 800; letter-spacing: 0; text-transform: none; }

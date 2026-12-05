@@ -48,7 +48,7 @@
    the shared footer/nav layers build from these tokens. */
 :root {
   --cara-font: "Vazir", Tahoma, system-ui, sans-serif;
-  --cara-font-display: "Baloo", "Vazir", Tahoma, system-ui, sans-serif;
+  --cara-font-display: "Vazir", Tahoma, system-ui, sans-serif;
 
   --cara-text-xs: 12px;
   --cara-text-sm: 14px;

@@ -425,7 +425,7 @@
   inset: auto 0 14px;
   z-index: 3;
   color: #352a4a;
-  font-family: var(--cara-font-display, "Baloo", "Vazir", Tahoma, sans-serif);
+  font-family: var(--cara-font-display, "Vazir", Tahoma, system-ui, sans-serif);
   font-size: 17px;
   line-height: 1.2;
   text-align: center;

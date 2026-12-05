@@ -854,7 +854,7 @@ html[data-theme="dark"] .wk-grid > .wk-card .wk-share {
 /* 8) متن جانشین ویدئو (اگر مرورگر پخش نکند) */
 .cara-weaving__video { color: #fff; }
 
-/* 9) تیترهای نمایشی: وزن واقعی ۸۰۰ فونت Baloo، بدون بولد مصنوعی */
+/* 9) تیترهای نمایشی: وزن واقعی ۸۰۰ فونت Vazirmatn، بدون بولد مصنوعی */
 :is(h1, h2, h3, h4, h5, h6, .page-title, .hx__copy h1, .section-head h2) {
   font-weight: 800;
   font-synthesis-weight: none;
