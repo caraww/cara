@@ -454,7 +454,7 @@ body:has(#palettePanel.mb-open) #cara-ai { opacity: 0; visibility: hidden; point
   display: block;
   width: 40px;
   height: 40px;
-  color: #ffffff;
+  color: #343b64;
   filter: none;
 }
 html[data-theme="dark"] #cara-ai .cara-ai__icon { color: #f2eef7; }
