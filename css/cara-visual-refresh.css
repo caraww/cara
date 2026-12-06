@@ -485,3 +485,43 @@ html[data-theme="dark"] body :is(.cart-item img, .cart-art, .wk-card img,
     animation: none !important;
   }
 }
+
+
+/* Shared page-title hook used outside the .pg/.cp content templates. */
+html body:not(.builder-page) .page-title {
+  font-size: var(--cara-type-h1);
+  font-weight: 850;
+  line-height: 1.4;
+  letter-spacing: -.025em;
+}
+html body:not(.builder-page) .page-title + p {
+  font-size: var(--cara-type-lead);
+  line-height: 1.9;
+}
+
+/* Blog feed is editorial, but its masthead should still fit a phone viewport. */
+html body .feed-heading h1 {
+  font-size: clamp(30px, 4.1vw, 44px);
+  line-height: 1.42;
+  font-weight: 800;
+  text-wrap: balance;
+}
+html body .feed-heading h1 em { font-size: inherit; }
+html body .feed-intro {
+  font-size: 16px;
+  line-height: 1.9;
+}
+html body .section-top h2 {
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.5;
+}
+@media (max-width: 760px) {
+  html body:not(.builder-page) .page-title {
+    font-size: clamp(27px, 7vw, 34px);
+  }
+  html body .feed-heading h1 {
+    font-size: clamp(28px, 7vw, 34px);
+    line-height: 1.48;
+  }
+  html body .feed-intro { font-size: 15px; }
+}
