@@ -640,3 +640,10 @@
   visibility: hidden;
   pointer-events: none;
 }
+
+/* تیتر هیرو کمی سنگین‌تر از وزن فایل اردیبهشت */
+.hx__copy h1 {
+  font-weight: 900;
+  -webkit-text-stroke: .22px currentColor;
+}
+.hx__copy h1 .gilt { -webkit-text-stroke-color: #efd7a2; }

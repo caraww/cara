@@ -3,8 +3,8 @@
   if (window.__caraAssistantLoading) return;
   window.__caraAssistantLoading = true;
 
-  const CSS = "/css/cara-assistant.css?v=20261206-chatfix3";
-  const JS = "/js/cara-assistant.js?v=20261206-chatboot";
+  const CSS = "/css/cara-assistant.css?v=20261206-minimal4";
+  const JS = "/js/cara-assistant.js?v=20261206-minimal3";
   const builder = document.body.classList.contains("builder-page");
   let boot = null;
 

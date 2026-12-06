@@ -83,7 +83,7 @@
       }
     </script>
     <link rel="stylesheet" href="css/decor.css" />
-    <link rel="stylesheet" href="css/builder.css?v=20261129-builderbar1" />
+    <link rel="stylesheet" href="css/builder.css?v=20261206-minimal2" />
     <link rel="stylesheet" href="css/builder-studio.css?v=29" />
     <link rel="stylesheet" href="css/pattern-extras.css?v=2" />
     <link rel="stylesheet" href="/css/content-blocks.css?v=20261205-paytrust" />
@@ -92,8 +92,8 @@
     <link rel="stylesheet" href="/css/site-footer.css?v=20261129-audit2">
   <link rel="stylesheet" href="/css/recovery.css?v=2">
     <link rel="stylesheet" href="/css/polish.css?v=20261205-vazir" />
-    <link rel="stylesheet" href="/css/nav-hero.css?v=20261206-chatfix3" />
-    <link rel="stylesheet" href="/css/premium.css?v=20261206-chatfix3">
+    <link rel="stylesheet" href="/css/nav-hero.css?v=20261206-minimal2" />
+    <link rel="stylesheet" href="/css/premium.css?v=20261206-minimal2">
 <link rel="stylesheet" href="/css/theme.css?v=20261205-layoutfix"><link rel="stylesheet" href="css/builder-app.css?v=20261206-chatfix3"><script src="/js/theme.js?v=20261128-cache1" defer></script>
 <script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({"gtm.start":new Date().getTime(),event:"gtm.js"});setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=GTM-P54M67FG";document.head.appendChild(s);},8000);</script>
 <link rel="preload" href="/fonts/vazirmatn-var.woff2?v=subset1" as="font" type="font/woff2" crossorigin>
@@ -265,7 +265,7 @@
 </header>
     <main class="wrap" id="main-content" tabindex="-1">
       <div class="builder">
-        <aside class="panel">
+        <aside class="panel palette-panel" id="palettePanel">
           <h2>رنگ‌ها</h2>
           <div
             id="palette"
@@ -320,6 +320,22 @@
             <div class="tools-rail">
             <div class="grp">
               <button
+                type="button"
+                class="tool ib palette-btn"
+                id="paletteTool"
+                aria-pressed="false"
+                aria-expanded="false"
+                aria-controls="palettePanel"
+                aria-label="پالت رنگ منجوق"
+                data-tip="پالت رنگ"
+              >
+                <svg class="ic" aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="8" cy="8" r="3" fill="currentColor" stroke="none" />
+                  <circle cx="16" cy="8" r="3" fill="currentColor" stroke="none" opacity=".7" />
+                  <circle cx="8" cy="16" r="3" fill="currentColor" stroke="none" opacity=".7" />
+                  <circle cx="16" cy="16" r="3" fill="currentColor" stroke="none" />
+                </svg></button
+              ><button
                 type="button"
                 class="tool ib"
                 data-tool="brush"
@@ -1065,7 +1081,7 @@
         setTimeout(show, 2500);
       })();
     </script>
-    <script src="js/builder.js?v=20261206-chatfix3"></script>
+    <script src="js/builder.js?v=20261206-minimal2"></script>
     <script src="js/builder-extras.js?v=1"></script>
     <script src="js/builder-studio.js?v=20261206-mobilefix"></script>
     <script src="js/decor.js?v=20261128-cache1" defer></script>
@@ -1126,6 +1142,6 @@
   <script src="/js/recovery.js?v=1" defer></script>
 
 <script src="/js/consent.js?v=1" defer></script>
-  <script src="/js/cara-assistant-loader.js?v=20261206-chatfix3" defer></script>
+  <script src="/js/cara-assistant-loader.js?v=20261206-minimal4" defer></script>
 </body>
 </html>

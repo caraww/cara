@@ -1821,3 +1821,6 @@ html[data-theme="dark"] .mini-gal__quote small { color: #e0c48f; }
     -webkit-line-clamp: 2;
   }
 }
+
+/* نوار منجوقی پیشرفت اسکرول بالای صفحه، روی هدر */
+.thread { z-index: 60; height: 9px; }

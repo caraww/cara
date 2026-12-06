@@ -1287,3 +1287,36 @@
     pointer-events: none;
   }
 }
+
+/* ===== پالت رنگ به‌عنوان اولین ابزار کنار قلم ===== */
+.palette-btn { position: relative; }
+.palette-btn::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 4px;
+  bottom: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c, #b8975a);
+  box-shadow: 0 0 0 1.5px var(--cara-surface, #fff);
+}
+.palette-btn[aria-expanded="true"] { background: var(--ink, #221a2c); color: #fff; border-color: var(--ink, #221a2c); }
+
+/* ===== نوار سفارش موبایل: فقط با اسکرول بالا می‌آید ===== */
+@media (max-width: 760px) {
+  .mb-bar {
+    transform: translateY(110%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform .28s cubic-bezier(.2,.8,.3,1), visibility 0s .28s;
+  }
+  .mb-bar.is-up {
+    transform: none;
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform .28s cubic-bezier(.2,.8,.3,1);
+  }
+  body:has(.builder) .wrap { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+  body.mb-bar-up:has(.builder) .wrap { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
+}

@@ -382,3 +382,49 @@ body.builder-page #cara-ai.cara-ai--docked .cara-ai__launcher:hover {
   #cara-ai .cara-ai__launcher:active { transform: translateY(-2px); }
   #cara-ai .cara-ai__launcher:active { transform: translateY(0) scale(.96); }
 }
+
+/* ---- لانچر مینیمال و چسبیده به لبهٔ چپ صفحه ---- */
+#cara-ai { left: 0; right: auto; }
+#cara-ai .cara-ai__launcher {
+  width: 54px;
+  height: 54px;
+  min-height: 54px;
+  padding: 0;
+  justify-content: center;
+  border-left: 0;
+  border-radius: 0 18px 18px 0;
+  transform: none;
+  animation: none;
+  background: linear-gradient(145deg, #fffdf9, #f4e8d2);
+  box-shadow: 6px 0 20px rgba(36, 29, 49, .16), inset 0 0 0 1px rgba(184, 151, 90, .55);
+}
+#cara-ai .cara-ai__launcher:hover,
+#cara-ai .cara-ai__launcher:active { transform: none; }
+#cara-ai .cara-ai__launcher:active { transform: scale(.96); }
+#cara-ai .cara-ai__label { display: none; }
+#cara-ai .cara-ai__mark {
+  width: 42px;
+  height: 42px;
+  background: transparent;
+  box-shadow: none;
+}
+#cara-ai .cara-ai__mark::before,
+#cara-ai .cara-ai__mark::after { display: none; }
+#cara-ai .cara-ai__beads { display: none; }
+#cara-ai .cara-ai__icon {
+  width: 42px;
+  height: 42px;
+  filter: none;
+}
+#cara-ai .cara-ai__icon > circle:first-of-type { display: none; }
+html body:not(:has(.m-cta.on)):not(:has(.pg-cta)):not(:has(.recovery)):not(:has(.cookie-bar)) #cara-ai { bottom: 0; }
+
+/* دستیار در استودیو هم شناور و چسبیده به لبه می‌ماند */
+body.builder-page #cara-ai { bottom: 0 !important; }
+body.builder-page.mb-bar-up #cara-ai { bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important; }
+@media (min-width: 761px) {
+  body.builder-page #cara-ai { bottom: 76px !important; }
+}
+
+/* وقتی شیت پالت باز است، دستیار روی آن نیفتد */
+body:has(#palettePanel.mb-open) #cara-ai { opacity: 0; visibility: hidden; pointer-events: none; }

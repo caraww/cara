@@ -1202,3 +1202,50 @@ try {
   (mq.addEventListener ? mq.addEventListener.bind(mq, "change") : mq.addListener.bind(mq))(function () { if (!mq.matches) setFs(false); });
 })();
 } catch (e) { console.error('builder:mobile', e); }
+
+/* ==================================================================
+   ۵) پالت رنگ به‌عنوان اولین ابزار + نوار سفارش اسکرول‌محور
+   ================================================================== */
+try {
+  (function () {
+    const panel = document.getElementById("palettePanel");
+    const btn = document.getElementById("paletteTool");
+    if (panel && btn) {
+      const setOpen = (open) => {
+        panel.classList.toggle("mb-open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.setAttribute("aria-pressed", open ? "true" : "false");
+      };
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const mb = document.querySelector(".mb-color");
+        if (mb) { mb.click(); } else { setOpen(!panel.classList.contains("mb-open")); }
+        setTimeout(() => {
+          const open = panel.classList.contains("mb-open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          btn.setAttribute("aria-pressed", open ? "true" : "false");
+        }, 0);
+      });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+      const dot = () => {
+        const sw = panel.querySelector('.swatch[aria-pressed="true"]');
+        if (sw) btn.style.setProperty("--c", getComputedStyle(sw).backgroundColor);
+      };
+      new MutationObserver(dot).observe(panel, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+      dot();
+    }
+
+    const bar = document.getElementById("mbBar");
+    if (!bar) return;
+    let up = false;
+    const sync = () => {
+      const show = (window.scrollY || document.documentElement.scrollTop || 0) > 36;
+      if (show === up) return;
+      up = show;
+      bar.classList.toggle("is-up", show);
+      document.body.classList.toggle("mb-bar-up", show);
+    };
+    window.addEventListener("scroll", sync, { passive: true });
+    sync();
+  })();
+} catch (e) { console.error("builder:ui", e); }
