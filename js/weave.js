@@ -127,7 +127,7 @@
   /* Save the same pattern format used by name-bracelet and the studio. */
   function save(to) {
     if (!total) return;
-    const grid = Array.from({ length: cols }, (_, r) => Array.from({ length: rows }, (_, c) => cells[r][rows - 1 - c]));
+    const grid = Array.from({ length: cols }, (_, r) => Array.from({ length: rows }, (_, c) => cells[r][c]));
     if (!C.savePattern(grid[0].length, grid.length, grid)) {
       warn("ذخیره‌ی الگو در مرورگر ممکن نشد؛ فضای ذخیره‌سازی را آزاد کن و دوباره امتحان کن.");
       return;
