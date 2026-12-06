@@ -42,7 +42,7 @@ function head({ title, desc, p, ld }) {
   <link rel="stylesheet" href="/css/polish.css?v=20261205-vazir">
   <link rel="stylesheet" href="/css/site-nav.css?v=20261128-cache1">
   <link rel="stylesheet" href="/css/nav-hero.css?v=20261206-minimal2">
-  <link rel="stylesheet" href="/css/premium.css?v=20261206-title900">
+  <link rel="stylesheet" href="/css/premium.css?v=20261207-banner2">
   <link rel="stylesheet" href="/css/theme.css?v=20261205-layoutfix">
   <script src="/js/theme.js?v=20261128-cache1" defer></script>
   ${gtmSnippet()}
@@ -89,7 +89,7 @@ function page({ p, title, desc, h1, lead, body, faqs, related }) {
 ${footerHTML()}
 <script src="/js/nav-hero.js?v=20261128-cache1" defer></script>
 <script src="/js/analytics.js?v=20261128-cache1" defer></script>
-<script src="/js/cara-assistant-loader.js?v=20261206-minimal4" defer></script>
+<script src="/js/cara-assistant-loader.js?v=20261207-icon1" defer></script>
 </body>
 </html>`;
 }

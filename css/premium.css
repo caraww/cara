@@ -920,13 +920,35 @@ html:not(.is-sale) .bf { display: none; }
   .hx__proof { margin-top: 0; }
 }
 
-/* تیتر هیرو با وزیرمتن ۹۰۰: اتصال حروف سالم و وزن واقعی */
+/* تیتر هیرو با اردیبهشت؛ سایه‌ی نازک، شکاف‌های ریز اتصال فونت را می‌پوشاند */
 .hx__copy h1 {
-  font-family: "Vazir", Tahoma, system-ui, sans-serif !important;
-  font-weight: 900 !important;
+  font-family: "Ordibehesht", Tahoma, system-ui, sans-serif !important;
+  font-weight: 700 !important;
   font-size: clamp(33px, 3.6vw, 46px);
   max-width: 13em;
   line-height: 1.42;
-  letter-spacing: -.15px;
+  letter-spacing: 0;
   -webkit-text-stroke: 0;
+  text-shadow:
+    .7px 0 currentColor,
+    -.7px 0 currentColor,
+    0 .7px currentColor,
+    0 -.7px currentColor;
+}
+.hx__copy h1 .gilt {
+  color: #c9a25f !important;
+  -webkit-text-fill-color: #c9a25f !important;
+  background: none !important;
+  animation: none !important;
+}
+
+/* بنر دیجی‌پی در دسکتاپ متعادل‌تر؛ در موبایل تمام‌عرض می‌ماند */
+@media (min-width: 721px) {
+  .cara-payment-promo--banner .cara-payment-promo__banner {
+    width: min(100%, 820px);
+    height: 380px;
+    max-height: 380px;
+    margin-inline: auto;
+    object-fit: cover;
+  }
 }

@@ -417,7 +417,7 @@ body.builder-page #cara-ai.cara-ai--docked .cara-ai__launcher:hover {
   filter: none;
 }
 #cara-ai .cara-ai__icon > circle:first-of-type { display: none; }
-html body:not(:has(.m-cta.on)):not(:has(.pg-cta)):not(:has(.recovery)):not(:has(.cookie-bar)) #cara-ai { bottom: 0; }
+html body:not(:has(.m-cta.on)):not(:has(.pg-cta)):not(:has(.recovery)):not(:has(.cookie-bar)) #cara-ai { bottom: 22px; }
 
 /* دستیار در استودیو هم شناور و چسبیده به لبه می‌ماند */
 body.builder-page #cara-ai { bottom: 0 !important; }

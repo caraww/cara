@@ -553,3 +553,74 @@ html[data-theme="dark"] .bs-zoom button:hover { background: rgba(255, 255, 255, 
   .mb-bar #mbNext { white-space: nowrap; }
 }
 @media (min-width: 1100px) { .text-quick { display: none; } }
+
+/* ابزار پالت به شکل منجوق فعلی؛ لمسش پالت کامل را باز می‌کند */
+.palette-btn .tool-bead {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--c, #f4f1ea);
+  box-shadow: inset 0 2px rgba(255,255,255,.65), inset 0 -3px 5px rgba(0,0,0,.22), 0 0 0 1px rgba(34,26,44,.16);
+}
+.text-tool { display: inline-flex !important; }
+.text-tool__lbl { font-size: 12px; font-weight: 800; white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .text-tool {
+    display: inline-flex !important;
+    width: auto !important;
+    min-width: 74px !important;
+    padding: 0 7px;
+    overflow: visible;
+    gap: 5px;
+    flex: 0 0 auto !important;
+  }
+  .text-tool__lbl { font-size: 12px; font-weight: 800; white-space: nowrap; }
+
+  /* فضای طراحی تا خود فوتر؛ نوار تزئینی «منجوق‌به‌منجوق» حذف می‌شود */
+  body.builder-page .wrap::after { display: none !important; }
+  body.builder-page .wrap {
+    height: auto;
+    min-height: calc(100dvh + 48px);
+    padding-bottom: 0;
+    overflow: visible;
+  }
+  body.builder-page .builder > section.panel .grid-wrap {
+    height: calc(100dvh - 120px);
+  }
+  body.builder-page .sf { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 760px) {
+  body.builder-page .builder { display: block !important; height: auto !important; }
+  body.builder-page .builder > section.panel:not(.sp-card) { height: auto !important; overflow: visible !important; }
+}
+@media (max-width: 760px) {
+  body.builder-page .wrap { height: auto !important; min-height: calc(100dvh + 48px) !important; }
+  body.builder-page .builder > section.panel .grid-wrap { height: calc(100dvh - 120px) !important; }
+}
+@media (max-width: 760px) {
+  body.builder-page .wrap { min-height: 0 !important; padding-bottom: 0 !important; }
+  body.builder-page .builder { margin-bottom: 0 !important; }
+  body.builder-page .sf { margin-top: 0 !important; }
+}
+
+
+/* متن به الگو از هر عرضی باز شود؛ روی دسکتاپ هم یک شیت خوانا */
+body.builder-page:has(#textCard:not([hidden])) .sp-wrap {
+  display: block !important;
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 80;
+  width: min(760px, 100%);
+  max-height: 82dvh;
+  margin-inline: auto;
+  overflow: auto;
+  padding: 12px 14px calc(18px + env(safe-area-inset-bottom, 0px));
+  background: #fff;
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -14px 44px rgba(27, 18, 38, .32);
+}
+body.builder-page:has(#textCard:not([hidden])) .sp-dock,
+body.builder-page:has(#textCard:not([hidden])) .sp-wrap > .sp-card:not(#textCard) { display: none !important; }
+body.builder-page:has(#textCard:not([hidden])) #textCard { display: block; border: 0; box-shadow: none; }
+html[data-theme="dark"] body.builder-page:has(#textCard:not([hidden])) .sp-wrap { background: #241d33; }
