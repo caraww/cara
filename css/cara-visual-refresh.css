@@ -525,3 +525,133 @@ html body :where(.pg, .cp) :where(.btn, .cb, .mb-pin, .mb-color) {
   html body :where(.pg, .cp) > h3 { font-size: 19px; }
   html body :where(.pg, .cp) > :where(.pg-grid, .cp__grid) { gap: 16px; }
 }
+
+
+/* Final specificity pass: these shared component rules intentionally outrank
+   legacy per-page defaults, while studio canvas geometry remains page-specific. */
+html body:not(.builder-page) .btn {
+  min-height: 48px;
+  padding-inline: 18px;
+  border-radius: var(--cara-radius-control);
+  font-family: var(--cara-font);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+html body:not(.builder-page) .btn.sm {
+  min-height: 40px;
+  padding-inline: 14px;
+  font-size: 13px;
+}
+html body:not(.builder-page) .tool,
+html body:not(.builder-page) .theme-toggle,
+html body:not(.builder-page) .sh__toggle,
+html body:not(.builder-page) .mb-close {
+  min-width: 44px;
+  min-height: 44px;
+}
+html body:not(.builder-page) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+html body:not(.builder-page) select,
+html body:not(.builder-page) textarea {
+  min-height: 48px;
+  border: 1px solid var(--cara-line);
+  border-radius: var(--cara-radius-control);
+  background-color: var(--cara-surface);
+  color: var(--cara-text);
+  font-family: var(--cara-font);
+  font-size: 15px;
+  line-height: 1.6;
+}
+html body:not(.builder-page) textarea { min-height: 112px; }
+html body:not(.builder-page) input:focus,
+html body:not(.builder-page) select:focus,
+html body:not(.builder-page) textarea:focus {
+  border-color: var(--cara-gold);
+  box-shadow: var(--cara-focus-ring);
+}
+html body:not(.builder-page) :is(.btn, button):disabled {
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Use the same type scale on real page headings; preserve the dedicated hero. */
+html body .pg h1,
+html body .cp h1 {
+  font-size: var(--cara-type-h1);
+  line-height: 1.4;
+  font-weight: 850;
+}
+html body .pg h2,
+html body .cp h2 {
+  font-size: var(--cara-type-h2);
+  line-height: 1.5;
+  font-weight: 800;
+}
+html body .pg h3,
+html body .cp h3 {
+  font-size: var(--cara-type-h3);
+  line-height: 1.55;
+}
+html body .pg > h2,
+html body .cp > h2 {
+  margin-block: clamp(36px, 4.5vw, 56px) var(--cara-space-3);
+}
+html body .pg > p,
+html body .cp > p {
+  margin-block: var(--cara-space-3);
+}
+html body .pg > .pg-grid,
+html body .cp > .cp__grid {
+  gap: var(--cara-space-5);
+}
+
+/* Restore a 12px minimum for labels that older mobile rules reduced to 10–11px. */
+html body :is(
+  .account-eyebrow, .account-help, .feed-note, .feed-note span,
+  .card-topline, .card-art small, .card-kicker, .card-open,
+  .scroll-hint, .wk-grid > .wk-card figcaption span:not(.wk-price):not(.price),
+  .wk-grid > .wk-card figcaption .wk-price, .wk-grid > .wk-card figcaption .price,
+  .cart-heading > span, .cart-summary > span, .cart-summary p,
+  .checkout-payment-choice__hint, .quiz__work small, .cp__process small,
+  .pg .tags span, .pg .crumb
+) {
+  font-size: max(12px, .875em) !important;
+  line-height: 1.7;
+}
+html body .scroll-hint { font-size: 12px !important; }
+
+/* Harmonise the main panel family without altering deliberately colorful editorial
+   cards or the photographic/product surface treatment. */
+html body :is(.panel, .account-card, .account-design, .account-order,
+  .cart-item, .cart-summary, .cart-empty, .quiz__card, .sp-card,
+  .controls, .preview, .flt-panel) {
+  border-radius: var(--cara-radius-card);
+  border-color: var(--cara-line);
+}
+html body :is(.panel, .account-card, .account-design, .account-order,
+  .cart-item, .cart-summary, .cart-empty, .quiz__card, .sp-card,
+  .controls, .preview) {
+  box-shadow: var(--cara-shadow-sm);
+}
+html[data-theme="dark"] body :is(.panel, .account-card, .account-design,
+  .account-order, .cart-item, .cart-summary, .cart-empty, .quiz__card,
+  .sp-card, .controls, .preview, .flt-panel) {
+  background-color: var(--cara-surface);
+  color: var(--cara-text);
+  border-color: var(--cara-line);
+}
+html[data-theme="dark"] body :is(.btn.light, .btn.line, .btn.secondary) {
+  background-color: var(--cara-surface-2);
+  border-color: var(--cara-line);
+  color: var(--cara-text);
+}
+html[data-theme="dark"] body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea) {
+  background-color: var(--cara-surface-2);
+  border-color: var(--cara-line);
+  color: var(--cara-text);
+}
+@media (max-width: 760px) {
+  html body .pg h1, html body .cp h1 { font-size: clamp(27px, 7vw, 34px); }
+  html body .pg h2, html body .cp h2 { font-size: clamp(22px, 5.5vw, 27px); }
+  html body .pg h3, html body .cp h3 { font-size: 19px; }
+}
