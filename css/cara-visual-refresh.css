@@ -1,12 +1,12 @@
 /* ==========================================================================
-   cara design system — typography, spacing, color and component rhythm
-   One shared layer, loaded last in <head> on public pages.
-   Product/bead colors and pattern rendering remain owned by js/palette.js.
+   cara visual system — shared type, color, spacing and component rules
+   Loaded last on public pages. Bead colors and pattern pixels stay in palette.js.
    ========================================================================== */
 
 :root {
-  /* Color roles — light */
   color-scheme: light;
+
+  /* Semantic colors — light */
   --cara-bg: #fbfafc;
   --cara-surface: #ffffff;
   --cara-surface-2: #f6f3f8;
@@ -19,14 +19,14 @@
   --cara-accent-soft: #eeeff6;
   --cara-plum: #3b2650;
   --cara-plum-deep: #261a35;
-  --cara-lilac: #f1ebf6;
   --cara-gold: #b8975a;
   --cara-gold-ink: #72501d;
+  --cara-on-gold: #241d31;
   --cara-danger: #a83f4b;
   --cara-success: #277253;
   --cara-img-plate: #ffffff;
 
-  /* Legacy aliases still used by page-specific styles */
+  /* Legacy color aliases */
   --bg: var(--cara-bg);
   --paper: var(--cara-bg);
   --paper-2: var(--cara-surface-2);
@@ -42,13 +42,11 @@
   --accent-2: var(--cara-accent);
   --hot: var(--cara-danger);
   --cara-ink: var(--cara-text);
-  --cara-plum-deep: var(--cara-plum-deep);
   --cara-paper: var(--cara-bg);
   --cara-heading: var(--cara-accent);
   --cara-heading-invert: #f6f4fb;
-  --cara-on-accent: #ffffff;
 
-  /* Typography — Vazirmatn is the one UI and content family */
+  /* Typography — Vazirmatn/Vazir is the one UI and content family */
   --cara-font: "Vazir", Tahoma, system-ui, sans-serif;
   --cara-font-display: "Vazir", Tahoma, system-ui, sans-serif;
   --cara-type-xs: 12px;
@@ -60,9 +58,9 @@
   --cara-type-h1: clamp(30px, 3.5vw, 42px);
   --cara-type-hero: clamp(38px, 5vw, 60px);
   --cara-leading: 1.9;
-  --cara-leading-tight: 1.4;
+  --cara-leading-tight: 1.42;
 
-  /* Spacing scale — 4px base */
+  /* Rhythm — four-pixel base */
   --cara-space-1: 4px;
   --cara-space-2: 8px;
   --cara-space-3: 12px;
@@ -99,6 +97,7 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
+
   --cara-bg: #15131d;
   --cara-surface: #211e2b;
   --cara-surface-2: #2b2737;
@@ -111,12 +110,13 @@ html[data-theme="dark"] {
   --cara-accent-soft: #302d40;
   --cara-plum: #6e71a8;
   --cara-plum-deep: #e0d8ef;
-  --cara-lilac: #302d40;
   --cara-gold: #d9bb85;
   --cara-gold-ink: #e4c98f;
+  --cara-on-gold: #241d31;
   --cara-danger: #e18a94;
   --cara-success: #8bc5a7;
   --cara-img-plate: #f7f5fa;
+
   --bg: var(--cara-bg);
   --paper: var(--cara-bg);
   --paper-2: var(--cara-surface-2);
@@ -135,14 +135,14 @@ html[data-theme="dark"] {
   --cara-paper: var(--cara-bg);
   --cara-heading: #f2eef7;
   --cara-heading-invert: #f2eef7;
+
   --cara-shadow-sm: 0 2px 10px rgba(0, 0, 0, .18);
   --cara-shadow-md: 0 14px 34px rgba(0, 0, 0, .26);
   --cara-shadow-lg: 0 24px 60px rgba(0, 0, 0, .34);
   --cara-focus-ring: 0 0 0 3px rgba(217, 187, 133, .32);
 }
 
-/* Global type baseline. Page display headings may be larger; body copy never
-   inherits tiny 11–13px defaults from a legacy page. */
+/* Global Persian type baseline */
 html { scroll-padding-top: 88px; }
 html body {
   color: var(--cara-text);
@@ -155,69 +155,100 @@ html body {
 html body :where(button, input, select, textarea) { font-family: inherit; }
 :where(a, button, input, select, textarea) { -webkit-tap-highlight-color: transparent; }
 :where(p, li, dd, dt, label) { text-wrap: pretty; }
-:where(.pg, .cp, .page-head, .page-title) h1,
-:where(main.pg, main.cp) > h1,
-:where(.page-head) > h1 {
+
+html body .pg h1,
+html body .cp h1,
+html body .page-head h1 {
+  color: var(--cara-heading);
   font-size: var(--cara-type-h1);
   font-weight: 850;
-  line-height: 1.38;
+  line-height: 1.4;
   letter-spacing: -.025em;
 }
-:where(.pg, .cp, .page-head) h2,
-:where(.sec) > h2,
-:where(.section-title) {
+html body .pg h2,
+html body .cp h2,
+html body .page-head h2,
+html body .sec > h2 {
+  color: var(--cara-heading);
   font-size: var(--cara-type-h2);
   font-weight: 800;
-  line-height: 1.48;
+  line-height: 1.5;
   letter-spacing: -.02em;
 }
-:where(.pg, .cp, .page-head) h3 {
+html body .pg h3,
+html body .cp h3,
+html body .page-head h3 {
   font-size: var(--cara-type-h3);
   font-weight: 750;
   line-height: 1.55;
 }
-:where(.pg, .cp) :where(p, li) { line-height: 1.9; }
-:where(.pg, .cp) :where(.lead, .cp__lead, .page-lead) {
+html body .pg p,
+html body .cp p,
+html body .pg li,
+html body .cp li {
+  font-size: var(--cara-type-body);
+  line-height: 1.9;
+}
+html body :where(.lead, .cp__lead, .page-lead, .pg-lead) {
   font-size: var(--cara-type-lead);
   line-height: 1.9;
 }
-:where(small, .caption, .meta, .hint, .helper-text) {
-  font-size: max(var(--cara-type-xs), .875em);
+
+/* Compact labels are never reduced below 12px */
+html body :is(
+  .account-eyebrow, .account-help, .feed-note, .feed-note span,
+  .card-topline, .card-art small, .card-kicker, .card-open,
+  .scroll-hint, .wk-grid > .wk-card figcaption span:not(.wk-price):not(.price),
+  .wk-grid > .wk-card figcaption .wk-price, .wk-grid > .wk-card figcaption .price,
+  .cart-heading > span, .cart-summary > span, .cart-summary p,
+  .checkout-payment-choice__hint, .quiz__work small, .cp__process small,
+  .pg .tags span, .pg .crumb
+) {
+  font-size: max(12px, .875em) !important;
   line-height: 1.7;
 }
+html body .scroll-hint { font-size: 12px !important; }
+html body :is(.feed-note, .feed-footer, .card-open) { line-height: 1.8; }
 
-/* Page gutters and content rhythm. The builder keeps its dedicated app layout. */
-html body:not(.builder-page) :where(.pg, .cp) {
+/* Page gutters and section rhythm; local page widths remain intact */
+html body:not(.builder-page) .pg,
+html body:not(.builder-page) .cp {
   padding-inline: var(--cara-gutter);
 }
-:where(.pg, .cp) > :where(h1, h2, h3) { text-wrap: balance; }
-:where(.pg, .cp) > h1 { margin-block: 0 var(--cara-space-4); }
-:where(.pg, .cp) > h2 { margin-block: var(--cara-space-7) var(--cara-space-3); }
-:where(.pg, .cp) > p { margin-block: var(--cara-space-3); }
-
-/* Shared surfaces — subtle borders, controlled radius, low-noise shadows. */
-:where(.panel, .card, .account-card, .account-design, .account-order,
-  .cart-item, .cart-summary, .cart-empty, .quiz__card, .wk-card,
-  .starter-card, .featured-card, .pg-img, .cara-journal__reader,
-  .sp-card, .controls, .preview, .flt-panel, .cropper, .order-message) {
-  border-radius: var(--cara-radius-card);
+html body .pg > h1,
+html body .cp > h1 { margin-block: 0 var(--cara-space-4); }
+html body .pg > h2,
+html body .cp > h2 {
+  margin-block: clamp(36px, 4.5vw, 56px) var(--cara-space-3);
 }
-:where(.panel, .account-card, .account-design, .account-order,
-  .cart-item, .cart-summary, .cart-empty, .quiz__card, .starter-card,
-  .sp-card, .controls, .preview) {
+html body .pg > p,
+html body .cp > p { margin-block: var(--cara-space-3); }
+html body .pg-grid,
+html body .cp__grid { gap: var(--cara-space-5); }
+html body .btns,
+html body .tags,
+html body .chipbar { gap: var(--cara-space-2); }
+
+/* Surfaces and cards */
+html body :is(
+  .panel, .account-card, .account-design, .account-order,
+  .cart-item, .cart-summary, .cart-empty, .quiz__card,
+  .sp-card, .controls, .preview, .flt-panel, .cropper,
+  .order-message
+) {
+  border-radius: var(--cara-radius-card);
   border-color: var(--cara-line);
+}
+html body :is(
+  .panel, .account-card, .account-design, .account-order,
+  .cart-item, .cart-summary, .cart-empty, .quiz__card,
+  .sp-card, .controls, .preview
+) {
   box-shadow: var(--cara-shadow-sm);
 }
-html[data-theme="dark"] :where(.panel, .card, .account-card, .account-design,
-  .account-order, .cart-item, .cart-summary, .cart-empty, .quiz__card,
-  .wk-card, .starter-card, .featured-card, .sp-card, .controls, .preview,
-  .flt-panel, .cropper, .order-message) {
-  color: var(--cara-text);
-  border-color: var(--cara-line);
-}
 
-/* Controls share a predictable 44px touch target and readable type scale. */
-:where(.btn, .cb, .text-quick__btn, .mb-pin, .mb-color) {
+/* Buttons: one main CTA scale and one compact modifier */
+html body:not(.builder-page) .btn {
   min-height: var(--cara-button-height);
   padding-inline: 18px;
   border-radius: var(--cara-radius-control);
@@ -226,24 +257,28 @@ html[data-theme="dark"] :where(.panel, .card, .account-card, .account-design,
   font-weight: 700;
   line-height: 1.45;
   letter-spacing: -.01em;
-  transition: background-color var(--cara-dur) var(--cara-ease),
+  transition:
+    background-color var(--cara-dur) var(--cara-ease),
     color var(--cara-dur) var(--cara-ease),
     border-color var(--cara-dur) var(--cara-ease),
     box-shadow var(--cara-dur) var(--cara-ease),
     transform var(--cara-dur) var(--cara-ease);
 }
-:where(.btn.sm, .cb.sm) {
+html body:not(.builder-page) .btn.sm {
   min-height: 40px;
   padding-inline: 14px;
   font-size: 13px;
 }
-:where(.tool, .theme-toggle, .sh__toggle, .mb-close) {
+html body :is(.tool, .theme-toggle, .sh__toggle, .mb-close) {
   min-width: var(--cara-tap);
   min-height: var(--cara-tap);
   border-radius: var(--cara-radius-control);
 }
-:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
-  select, textarea) {
+
+/* Form controls. Studio dimensions and range sliders keep their own geometry. */
+html body:not(.builder-page) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+html body:not(.builder-page) select,
+html body:not(.builder-page) textarea {
   min-height: var(--cara-control-height);
   padding: 10px 14px;
   border: 1px solid var(--cara-line);
@@ -253,28 +288,33 @@ html[data-theme="dark"] :where(.panel, .card, .account-card, .account-design,
   font-family: var(--cara-font);
   font-size: 15px;
   line-height: 1.6;
-  transition: border-color var(--cara-dur) ease, box-shadow var(--cara-dur) ease,
+  transition:
+    border-color var(--cara-dur) ease,
+    box-shadow var(--cara-dur) ease,
     background-color var(--cara-dur) ease;
 }
-:where(textarea) { min-height: 112px; }
-:where(input, select, textarea):focus-visible {
+html body:not(.builder-page) textarea { min-height: 112px; }
+html body:not(.builder-page) :is(input, select, textarea):focus-visible {
   outline: 0;
   border-color: var(--cara-gold);
   box-shadow: var(--cara-focus-ring);
 }
-:where(input, textarea)::placeholder { color: var(--cara-muted); opacity: .82; }
-:where(button, input, select, textarea, a):focus-visible {
+html body :where(input, textarea)::placeholder {
+  color: var(--cara-muted);
+  opacity: .82;
+}
+html body :where(button, input, select, textarea, a):focus-visible {
   outline: 2px solid var(--cara-gold);
   outline-offset: 3px;
 }
-:where(button, .btn):disabled,
-:where(button, .btn)[aria-disabled="true"] {
+html body :where(button, .btn):disabled,
+html body :where(button, .btn)[aria-disabled="true"] {
   cursor: not-allowed;
   transform: none;
   filter: saturate(.72);
 }
 
-/* Primary and secondary actions use one semantic palette on every page. */
+/* CTA semantics */
 html:not([data-theme="dark"]) body :is(.btn.dark, .btn.plum, .btn.accent, .cart-checkout) {
   background: var(--cara-accent);
   border-color: var(--cara-accent);
@@ -305,33 +345,27 @@ html body :is(.btn.light, .btn.line, .btn.secondary, .cb:not(.on), .mb-pin, .mb-
   background: var(--cara-surface-2);
   color: var(--cara-text);
 }
-/* Gold is a detail/confirm color, never pale text on a pale gold button. */
 html body :is(.btn.gold, .btn--gold, .text-quick__btn) {
   background: var(--cara-gold);
   border-color: var(--cara-gold);
-  color: #241d31;
-}
-html[data-theme="dark"] body :is(.btn.gold, .btn--gold, .text-quick__btn) {
-  background: var(--cara-gold);
-  border-color: var(--cara-gold);
-  color: #241d31;
+  color: var(--cara-on-gold);
 }
 html body :is(.sub, .muted, .crumb, .hint, .helper-text, .review-hint,
   .review-empty, .page-head p, .statusbar, .account-mark) {
   color: var(--cara-muted);
 }
-html[data-theme="dark"] body :is(.sub, .muted, .crumb, .hint, .helper-text,
-  .review-hint, .review-empty, .page-head p, .statusbar, .account-mark) {
-  color: var(--cara-muted);
-}
 
-/* Studio: keep the bead canvas clear while harmonising its surrounding UI. */
-body.builder-page .wrap { isolation: isolate; }
-body.builder-page .builder > .panel,
-body.builder-page .builder > section.panel {
+/* Studio: a calm frame around the bead canvas; grid cells and palette colors
+   are still rendered by the original builder and palette code. */
+body.builder-page .builder > .panel {
   border: 1px solid var(--cara-line);
   border-radius: var(--cara-radius-md);
   box-shadow: var(--cara-shadow-sm);
+}
+body.builder-page .builder > section.panel:not(.sp-card) {
+  border: 0;
+  border-radius: var(--cara-radius-md);
+  box-shadow: none;
 }
 body.builder-page .builder > section.panel .grid-wrap {
   border: 1px solid var(--cara-line);
@@ -343,13 +377,13 @@ body.builder-page .tools .tool { border-radius: 10px; }
 body.builder-page .palette-panel .current { border-radius: var(--cara-radius-sm); }
 body.builder-page .statusbar { font-size: 13px; line-height: 1.7; }
 body.builder-page .page-title { font-size: 21px; line-height: 1.45; font-weight: 800; }
-html[data-theme="dark"] body.builder-page .builder > .panel,
-html[data-theme="dark"] body.builder-page .builder > section.panel {
+html[data-theme="dark"] body.builder-page .builder > .panel {
   background: var(--cara-surface);
   border-color: var(--cara-line);
   color: var(--cara-text);
 }
 html[data-theme="dark"] body.builder-page .builder > section.panel .grid-wrap {
+  background: var(--cara-surface);
   border-color: var(--cara-line);
 }
 html[data-theme="dark"] body.builder-page .tools .grp { background: var(--cara-surface-2); }
@@ -359,68 +393,86 @@ html[data-theme="dark"] body.builder-page .tools .tool[aria-pressed="true"] {
   color: #f4e2bd;
 }
 
-/* Gallery cards: visual polish without touching the bead artwork itself. */
-:where(.wk-card, .starter-card, .mini-gal a, .rel a, .cara-journal__card) {
-  transition: transform var(--cara-dur) var(--cara-ease),
+/* Gallery card rhythm; the product image/color itself is not tinted. */
+html body :is(.wk-grid, .starter-grid, .mini-gal, .rel) {
+  column-gap: var(--cara-card-gap);
+  row-gap: var(--cara-card-gap);
+}
+html body :is(.wk-card, .starter-card, .mini-gal a, .rel a, .cara-journal__card) {
+  border-radius: var(--cara-radius-card);
+  transition:
+    transform var(--cara-dur) var(--cara-ease),
     box-shadow var(--cara-dur) var(--cara-ease),
     border-color var(--cara-dur) var(--cara-ease);
 }
 @media (hover: hover) and (pointer: fine) {
-  :where(.wk-card, .starter-card, .mini-gal a, .rel a, .cara-journal__card):hover {
+  html body :is(.wk-card, .starter-card, .mini-gal a, .rel a, .cara-journal__card):hover {
     transform: translateY(-3px);
     box-shadow: var(--cara-shadow-md);
     border-color: rgba(184,151,90,.55);
   }
 }
-:where(.pg, .cp) :where(img, video) { border-radius: var(--cara-radius-md); }
 
-/* Dark surfaces and controls. Product photo plates intentionally stay light so
-   the true bead colors are not tinted by the interface theme. */
+/* Dark UI surfaces. Editorial hero/card colors remain deliberate, and product
+   images retain a light plate so actual Delica colors are shown faithfully. */
 html[data-theme="dark"] body {
   color: var(--cara-text);
 }
-html[data-theme="dark"] body :where(.panel, .card, .cart-item, .cart-summary,
-  .cart-empty, .account-card, .account-design, .account-order, .quiz__card,
-  .sp-card, .controls, .preview, .flt-panel, .cropper, .order-message) {
+html[data-theme="dark"] body :is(
+  .panel, .account-card, .account-design, .account-order,
+  .cart-item, .cart-summary, .cart-empty, .quiz__card,
+  .sp-card, .controls, .preview, .flt-panel, .cropper,
+  .order-message, .gal-tools
+) {
   background-color: var(--cara-surface);
   color: var(--cara-text);
   border-color: var(--cara-line);
 }
-html[data-theme="dark"] body :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
-  select, textarea) {
+html[data-theme="dark"] body:not(.builder-page) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+html[data-theme="dark"] body:not(.builder-page) select,
+html[data-theme="dark"] body:not(.builder-page) textarea {
   background: var(--cara-surface-2);
   color: var(--cara-text);
   border-color: var(--cara-line);
 }
-html[data-theme="dark"] body :where(.btn.light, .btn.line, .btn.secondary,
+html[data-theme="dark"] body :is(.btn.light, .btn.line, .btn.secondary,
   .cb:not(.on), .mb-pin, .mb-color) {
   background: var(--cara-surface-2);
   color: var(--cara-text);
   border-color: var(--cara-line);
 }
-html[data-theme="dark"] body :where(.btn.light, .btn.line, .btn.secondary,
+html[data-theme="dark"] body :is(.btn.light, .btn.line, .btn.secondary,
   .cb:not(.on), .mb-pin, .mb-color):hover {
   background: var(--cara-surface-3);
   border-color: var(--cara-gold);
   color: var(--cara-text);
 }
-html[data-theme="dark"] body :where(.tags span, .chip, .tag, .pill) {
+html[data-theme="dark"] body :is(.tags span, .chip, .tag, .pill) {
   background: var(--cara-surface-3);
   color: var(--cara-text);
   border-color: var(--cara-line);
 }
-html[data-theme="dark"] body :where(.form-hint, .field-hint, .muted, .sub, .crumb) {
+html[data-theme="dark"] body :is(.form-hint, .field-hint, .muted, .sub, .crumb) {
   color: var(--cara-muted);
 }
+html[data-theme="dark"] body :is(.cart-item img, .cart-art, .wk-card img,
+  .starter-card img, .gal-card img, .pg-img img) {
+  background-color: var(--cara-img-plate);
+}
 
-/* Responsive rhythm: compact gutters on phones, comfortable spacing on desktop. */
+/* Responsive spacing and hierarchy */
 @media (max-width: 760px) {
-  :root { --cara-gutter: 16px; --cara-section-gap: 36px; --cara-card-gap: 12px; }
+  :root {
+    --cara-gutter: 16px;
+    --cara-section-gap: 36px;
+    --cara-card-gap: 12px;
+  }
   html { scroll-padding-top: 76px; }
   html body { font-size: 16px; }
-  :where(.pg, .cp) { padding-inline: var(--cara-gutter); }
-  :where(.btn, .cb, .text-quick__btn, .mb-pin, .mb-color) { min-height: 46px; }
-  :where(.pg, .cp) > h2 { margin-top: 40px; }
+  html body .pg h1, html body .cp h1 { font-size: clamp(27px, 7vw, 34px); }
+  html body .pg h2, html body .cp h2 { font-size: clamp(22px, 5.5vw, 27px); }
+  html body .pg h3, html body .cp h3 { font-size: 19px; }
+  html body .pg-grid, html body .cp__grid { gap: 16px; }
 }
 @media (min-width: 761px) and (max-width: 1100px) {
   :root { --cara-gutter: 22px; }
@@ -432,226 +484,4 @@ html[data-theme="dark"] body :where(.form-hint, .field-hint, .muted, .sub, .crum
     transition: none !important;
     animation: none !important;
   }
-}
-
-
-/* Page-specific type refinements — information remains readable on compact cards. */
-html body :where(
-  .account-eyebrow, .account-help, .feed-note, .feed-note span,
-  .card-topline, .card-art small, .card-kicker, .card-open,
-  .scroll-hint, .wk-grid figcaption span:not(.wk-price):not(.price),
-  .wk-grid figcaption .wk-price, .wk-grid figcaption .price,
-  .cart-heading > span, .cart-summary > span, .cart-summary p,
-  .checkout-payment-choice__hint, .quiz__work small,
-  .cp__process small, .pg .tags span, .pg .crumb
-) {
-  font-size: max(12px, 0.875em);
-  line-height: 1.7;
-}
-html body .scroll-hint { font-size: 12px; }
-html body .account-eyebrow,
-html body .card-kicker,
-html body .card-topline { font-weight: 700; }
-html body :where(.feed-note, .feed-footer, .card-open) { line-height: 1.8; }
-
-/* Headings are consistent without flattening the large homepage hero. */
-html body :where(.pg, .cp) > h1,
-html body :where(.pg, .cp) .page-title {
-  font-size: var(--cara-type-h1);
-  line-height: 1.4;
-  font-weight: 850;
-}
-html body :where(.pg, .cp) > h2,
-html body :where(.pg, .cp) .section-title {
-  font-size: var(--cara-type-h2);
-  line-height: 1.5;
-  font-weight: 800;
-}
-html body :where(.pg, .cp) > h3 {
-  font-size: var(--cara-type-h3);
-  line-height: 1.55;
-}
-
-/* Shared spacing for content blocks and section starts. */
-html body :where(.pg, .cp) > :where(.btns, .actions, .pg-grid, .cp__grid) {
-  margin-block-start: var(--cara-space-4);
-}
-html body :where(.pg, .cp) > :where(.pg-grid, .cp__grid) { gap: var(--cara-space-5); }
-html body :where(.pg, .cp) :where(.tags, .chipbar, .btns) { gap: var(--cara-space-2); }
-
-/* Card text and metadata keep a stable floor; dense product cards remain compact. */
-html body :where(.wk-card, .starter-card, .mini-gal, .rel) :where(small, .meta, .caption) {
-  font-size: 12px;
-  line-height: 1.7;
-}
-html[data-theme="dark"] body :where(.wk-card, .starter-card, .mini-gal, .rel) :where(small, .meta, .caption) {
-  color: var(--cara-muted);
-}
-html body :where(.account-eyebrow, .card-kicker, .feed-note) {
-  letter-spacing: 0;
-}
-
-/* Page backgrounds and image plates stay intentional; only UI surfaces use
-   semantic colors. This deliberately does not recolor .hx, .feed-header,
-   product cutouts, swatches, canvas pixels or generated bead previews. */
-html[data-theme="dark"] body :where(.cart-summary, .cart-empty, .account-empty,
-  .account-card, .account-design, .account-order, .checkout-payment-choice,
-  .controls, .cropper, .preview, .quiz__card, .quiz__work, .sp-card,
-  .flt-panel, .gal-tools, .faq details, .cp__faq details) {
-  background-color: var(--cara-surface);
-  color: var(--cara-text);
-  border-color: var(--cara-line);
-}
-html[data-theme="dark"] body :where(.cart-summary p, .account-help,
-  .account-mark, .checkout-payment-choice__hint, .quiz__work small) {
-  color: var(--cara-muted);
-}
-html[data-theme="dark"] body :where(.cart-item img, .cart-art, .wk-card img,
-  .starter-card img, .gal-card img, .pg-img img) {
-  background-color: var(--cara-img-plate);
-}
-
-/* Consistent vertical section rhythm while preserving each page's structure. */
-html body :where(.pg, .cp) > h2:not(:first-child) {
-  margin-block-start: clamp(36px, 4.5vw, 56px);
-}
-html body :where(.pg, .cp) > p + p { margin-block-start: var(--cara-space-3); }
-html body :where(.pg, .cp) :where(.btn, .cb, .mb-pin, .mb-color) {
-  min-height: 44px;
-}
-@media (max-width: 760px) {
-  html body :where(.pg, .cp) > h1 { font-size: clamp(27px, 7vw, 34px); }
-  html body :where(.pg, .cp) > h2 { font-size: clamp(22px, 5.5vw, 27px); }
-  html body :where(.pg, .cp) > h3 { font-size: 19px; }
-  html body :where(.pg, .cp) > :where(.pg-grid, .cp__grid) { gap: 16px; }
-}
-
-
-/* Final specificity pass: these shared component rules intentionally outrank
-   legacy per-page defaults, while studio canvas geometry remains page-specific. */
-html body:not(.builder-page) .btn {
-  min-height: 48px;
-  padding-inline: 18px;
-  border-radius: var(--cara-radius-control);
-  font-family: var(--cara-font);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.45;
-}
-html body:not(.builder-page) .btn.sm {
-  min-height: 40px;
-  padding-inline: 14px;
-  font-size: 13px;
-}
-html body:not(.builder-page) .tool,
-html body:not(.builder-page) .theme-toggle,
-html body:not(.builder-page) .sh__toggle,
-html body:not(.builder-page) .mb-close {
-  min-width: 44px;
-  min-height: 44px;
-}
-html body:not(.builder-page) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
-html body:not(.builder-page) select,
-html body:not(.builder-page) textarea {
-  min-height: 48px;
-  border: 1px solid var(--cara-line);
-  border-radius: var(--cara-radius-control);
-  background-color: var(--cara-surface);
-  color: var(--cara-text);
-  font-family: var(--cara-font);
-  font-size: 15px;
-  line-height: 1.6;
-}
-html body:not(.builder-page) textarea { min-height: 112px; }
-html body:not(.builder-page) input:focus,
-html body:not(.builder-page) select:focus,
-html body:not(.builder-page) textarea:focus {
-  border-color: var(--cara-gold);
-  box-shadow: var(--cara-focus-ring);
-}
-html body:not(.builder-page) :is(.btn, button):disabled {
-  cursor: not-allowed;
-  transform: none;
-}
-
-/* Use the same type scale on real page headings; preserve the dedicated hero. */
-html body .pg h1,
-html body .cp h1 {
-  font-size: var(--cara-type-h1);
-  line-height: 1.4;
-  font-weight: 850;
-}
-html body .pg h2,
-html body .cp h2 {
-  font-size: var(--cara-type-h2);
-  line-height: 1.5;
-  font-weight: 800;
-}
-html body .pg h3,
-html body .cp h3 {
-  font-size: var(--cara-type-h3);
-  line-height: 1.55;
-}
-html body .pg > h2,
-html body .cp > h2 {
-  margin-block: clamp(36px, 4.5vw, 56px) var(--cara-space-3);
-}
-html body .pg > p,
-html body .cp > p {
-  margin-block: var(--cara-space-3);
-}
-html body .pg > .pg-grid,
-html body .cp > .cp__grid {
-  gap: var(--cara-space-5);
-}
-
-/* Restore a 12px minimum for labels that older mobile rules reduced to 10–11px. */
-html body :is(
-  .account-eyebrow, .account-help, .feed-note, .feed-note span,
-  .card-topline, .card-art small, .card-kicker, .card-open,
-  .scroll-hint, .wk-grid > .wk-card figcaption span:not(.wk-price):not(.price),
-  .wk-grid > .wk-card figcaption .wk-price, .wk-grid > .wk-card figcaption .price,
-  .cart-heading > span, .cart-summary > span, .cart-summary p,
-  .checkout-payment-choice__hint, .quiz__work small, .cp__process small,
-  .pg .tags span, .pg .crumb
-) {
-  font-size: max(12px, .875em) !important;
-  line-height: 1.7;
-}
-html body .scroll-hint { font-size: 12px !important; }
-
-/* Harmonise the main panel family without altering deliberately colorful editorial
-   cards or the photographic/product surface treatment. */
-html body :is(.panel, .account-card, .account-design, .account-order,
-  .cart-item, .cart-summary, .cart-empty, .quiz__card, .sp-card,
-  .controls, .preview, .flt-panel) {
-  border-radius: var(--cara-radius-card);
-  border-color: var(--cara-line);
-}
-html body :is(.panel, .account-card, .account-design, .account-order,
-  .cart-item, .cart-summary, .cart-empty, .quiz__card, .sp-card,
-  .controls, .preview) {
-  box-shadow: var(--cara-shadow-sm);
-}
-html[data-theme="dark"] body :is(.panel, .account-card, .account-design,
-  .account-order, .cart-item, .cart-summary, .cart-empty, .quiz__card,
-  .sp-card, .controls, .preview, .flt-panel) {
-  background-color: var(--cara-surface);
-  color: var(--cara-text);
-  border-color: var(--cara-line);
-}
-html[data-theme="dark"] body :is(.btn.light, .btn.line, .btn.secondary) {
-  background-color: var(--cara-surface-2);
-  border-color: var(--cara-line);
-  color: var(--cara-text);
-}
-html[data-theme="dark"] body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea) {
-  background-color: var(--cara-surface-2);
-  border-color: var(--cara-line);
-  color: var(--cara-text);
-}
-@media (max-width: 760px) {
-  html body .pg h1, html body .cp h1 { font-size: clamp(27px, 7vw, 34px); }
-  html body .pg h2, html body .cp h2 { font-size: clamp(22px, 5.5vw, 27px); }
-  html body .pg h3, html body .cp h3 { font-size: 19px; }
 }
