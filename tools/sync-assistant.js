@@ -16,49 +16,62 @@ const SKIP = new Set([
   "admin.html", "admin-reviews.html", "challenge-admin.html",
   "customers.html", "offline.html", "share-target.html",
 ]);
+
+function htmlFiles(dir, out = []) {
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) htmlFiles(full, out);
+    else if (entry.isFile() && entry.name.endsWith(".html")) out.push(full);
+  }
+  return out;
+}
+
+const pages = [
+  ...fs.readdirSync(ROOT, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".html"))
+    .map((entry) => path.join(ROOT, entry.name)),
+  ...["colors", "bracelet", "category", "blog"].flatMap((dir) => htmlFiles(path.join(ROOT, dir))),
+];
 let changed = 0;
 
-for (const dirName of ["", "colors", "bracelet", "category", "blog"]) {
-  const dir = path.join(ROOT, dirName);
-  if (!fs.existsSync(dir)) continue;
+for (const full of [...new Set(pages)]) {
+  const before = fs.readFileSync(full, "utf8");
+  let src = before;
+  const relative = path.relative(ROOT, full);
+  const isRootPage = !relative.includes(path.sep);
+  const privatePage = isRootPage && SKIP.has(path.basename(full));
 
-  for (const file of fs.readdirSync(dir).filter((name) => name.endsWith(".html"))) {
-    const full = path.join(dir, file);
-    const before = fs.readFileSync(full, "utf8");
-    let src = before;
-    const privatePage = dirName === "" && SKIP.has(file);
+  /* Keep one loader cache token throughout the complete HTML tree, including
+     older nested generated pages and private pages that already carry a tag. */
+  if (src.includes("cara-assistant-loader.js")) {
+    src = src.replace(
+      /\/js\/cara-assistant-loader\.js\?v=[^"\s]+/g,
+      LOADER_SRC
+    );
+  }
 
-    /* Keep one loader cache version across public and private pages, including
-       pages that already contain a loader and therefore used to be skipped. */
-    if (src.includes("cara-assistant-loader.js")) {
+  if (!privatePage) {
+    /* Append at the end of <head>: after page CSS, theme and builder-app layers. */
+    if (/\/css\/cara-visual-refresh\.css\?v=[^"\s]+/.test(src)) {
       src = src.replace(
-        /\/js\/cara-assistant-loader\.js\?v=[^"\s]+/g,
-        LOADER_SRC
+        /\/css\/cara-visual-refresh\.css\?v=[^"\s]+/g,
+        VISUAL_HREF
       );
+    } else if (src.includes("</head>")) {
+      src = src.replace("</head>", `  ${VISUAL_TAG}\n</head>`);
     }
 
-    if (!privatePage) {
-      /* The visual stylesheet belongs in <head>, after page CSS and theme.css,
-         so fonts, colors and component geometry are correct at first paint. */
-      if (/\/css\/cara-visual-refresh\.css\?v=[^"\s]+/.test(src)) {
-        src = src.replace(
-          /\/css\/cara-visual-refresh\.css\?v=[^"\s]+/g,
-          VISUAL_HREF
-        );
-      } else if (src.includes("</head>")) {
-        src = src.replace("</head>", `  ${VISUAL_TAG}\n</head>`);
-      }
-
-      if (!src.includes("cara-assistant-loader.js") && src.includes("</body>")) {
-        const eol = src.includes("\r\n") ? "\r\n" : "\n";
-        src = src.replace(/<\/body>/, `  ${LOADER_TAG}${eol}</body>`);
-      }
+    if (!src.includes("cara-assistant-loader.js") && src.includes("</body>")) {
+      const eol = src.includes("\r\n") ? "\r\n" : "\n";
+      src = src.replace(/<\/body>/, `  ${LOADER_TAG}${eol}</body>`);
     }
+  }
 
-    if (src !== before) {
-      fs.writeFileSync(full, src);
-      changed++;
-    }
+  if (src !== before) {
+    fs.writeFileSync(full, src);
+    changed++;
   }
 }
 console.log(`${changed} page(s) updated with Cara's visual system and assistant loader`);
