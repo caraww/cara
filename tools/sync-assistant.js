@@ -28,7 +28,6 @@ for (const dirName of ["", "colors", "bracelet", "category", "blog"]) {
     }
     if (!src.includes("</body>")) continue;
     const eol = src.includes("\r\n") ? "\r\n" : "\n";
-    const before = src;
     src = src.replace(/<\/body>/, `  ${TAG}${eol}</body>`);
     if (src !== before) {
       fs.writeFileSync(full, src);
