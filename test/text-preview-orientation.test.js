@@ -21,3 +21,13 @@ test("text placed along the wrist keeps the same orientation in builder and chec
   assert.match(name, /visible\[mirror \? across - 1 - col : col\]\[row\]/);
   assert.doesNotMatch(name, /visible\[mirror \? col : across - 1 - col\]\[row\]/);
 });
+
+test("homepage weave saves and loom renders the same canonical orientation", () => {
+  const weave = read("js/weave.js");
+  assert.match(weave, /Array\.from\(\{ length: rows \}, \(_, c\) => cells\[r\]\[c\]\)/);
+  assert.doesNotMatch(weave, /cells\[r\]\[rows - 1 - c\]/);
+
+  const decor = read("js/decor.js");
+  assert.match(decor, /const cx = \(r\) => x0 \+ r \* s \+ s \/ 2, cy = \(c\) => y0 \+ c \* s \+ s \/ 2;/);
+  assert.doesNotMatch(decor, /FLIP_COLS = true/);
+});
