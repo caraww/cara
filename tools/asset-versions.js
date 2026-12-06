@@ -22,7 +22,11 @@ function sourceFiles() {
   const listed = execSync('git ls-files -z "*.html" "lib/*.js" "tools/*.js"', { cwd: ROOT, encoding: "utf8" })
     .split("\0")
     .filter(Boolean)
-    .filter((f) => f !== "tools/asset-versions.js");
+    /* Generated-page layout is a build template: sync-assistant.js normalizes
+       its emitted HTML after build. Do not count the template's stale loader
+       placeholder as a shipped asset reference. */
+    .filter((f) => f !== "tools/asset-versions.js")
+    .filter((f) => f !== "lib/generated-page-layout.js");
   return listed.sort();
 }
 
