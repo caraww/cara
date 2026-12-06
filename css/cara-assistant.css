@@ -367,3 +367,18 @@ body.builder-page #cara-ai.cara-ai--docked .cara-ai__launcher:hover {
     bottom: calc(214px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* آیکن گفتگو بدون بریدگی در لبهٔ موبایل */
+@media (max-width: 640px) {
+  #cara-ai { left: 12px; }
+  #cara-ai .cara-ai__launcher {
+    transform: none;
+    animation: none;
+    border-left: 1px solid #ffffff2e;
+    border-radius: 18px;
+    box-shadow: 0 10px 26px #241d313d, 0 0 0 1px #b8975a3d inset;
+  }
+  #cara-ai .cara-ai__launcher:hover,
+  #cara-ai .cara-ai__launcher:active { transform: translateY(-2px); }
+  #cara-ai .cara-ai__launcher:active { transform: translateY(0) scale(.96); }
+}

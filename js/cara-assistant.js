@@ -657,4 +657,9 @@
   }
 
   scheduleHint();
+
+  if (window.__caraAiOpenRequested) {
+    window.__caraAiOpenRequested = false;
+    openChat("launcher");
+  }
 })();

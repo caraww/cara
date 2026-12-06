@@ -203,16 +203,12 @@
 
 @media (max-width: 760px) {
   .cara-weaving__copy {
-    text-align: center;
-  }
-
-  .cara-weaving__copy h2::after {
-    margin-inline: auto;
+    text-align: start;
   }
 
   .cara-weaving__link {
-    justify-content: center;
+    justify-content: flex-start;
     width: max-content;
-    margin-inline: auto;
+    margin-inline: 0;
   }
 }

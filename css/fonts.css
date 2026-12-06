@@ -10,20 +10,11 @@
        url(/fonts/vazirmatn-var.woff2?v=subset1) format('woff2');
 }
 
-/* Lalezar فقط برای تیتر اصلی هیرو؛ یک وزن ۴۰۰ دارد و بولد مصنوعی نمی‌سازیم. */
+/* اردیبهشت فقط برای تیتر اصلی هیرو؛ یک وزن بولد دارد. */
 @font-face {
-  font-family: 'Lalezar';
+  font-family: 'Ordibehesht';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 700;
   font-display: swap;
-  src: url(/fonts/lalezar-arabic.woff2) format('woff2');
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFF;
-}
-@font-face {
-  font-family: 'Lalezar';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/lalezar-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+2000-206F;
+  src: url(/fonts/ordibehesht.woff2) format('woff2');
 }

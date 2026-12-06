@@ -62,11 +62,7 @@
       const link = document.createElement("a");
       link.className = "hx-cardlink";
       link.href = workHref(work.id);
-      link.setAttribute("aria-label", "دیدن و سفارش دستبند " + work.id);
-      const cta = document.createElement("span");
-      cta.className = "hx-cardcta";
-      cta.textContent = "سفارش این دستبند";
-      link.appendChild(cta);
+      link.setAttribute("aria-label", "دیدن دستبند " + work.id);
       fig.appendChild(link);
       frag.appendChild(fig);
     });

@@ -82,7 +82,7 @@
 .sh__nav a[aria-current="page"]::after { transform: scaleX(1); }
 .sh__nav a.sh__cta {
   padding: 9px 22px;
-  border-radius: 999px;
+  border-radius: 14px;
   background: var(--nh-gold);
   color: #202033;
   font-weight: 800;
@@ -225,7 +225,7 @@
   min-height: 52px;
   padding: 0 24px;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 14px;
   font-size: 15px;
   font-weight: 800;
   line-height: 1;
@@ -605,10 +605,10 @@
   .hx__beads i, .hx__halo, .hx__card.is-active::before { animation: none; }
 }
 
-/* ===== تیتر اصلی با فونت نمایشی لاله‌زار ===== */
+/* ===== تیتر اصلی با فونت نمایشی اردیبهشت ===== */
 .hx__copy h1 {
-  font-family: "Lalezar", "Vazir", Tahoma, system-ui, sans-serif !important;
-  font-weight: 400 !important;
+  font-family: "Ordibehesht", "Vazir", Tahoma, system-ui, sans-serif !important;
+  font-weight: 700 !important;
   line-height: 1.48;
   letter-spacing: 0;
 }
