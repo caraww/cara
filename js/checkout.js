@@ -118,12 +118,13 @@ try {
 /* Keep a broken external trust seal from leaving an empty white box. */
 try {
   document.querySelectorAll(".sf__seal img").forEach((img) => {
+    const box = img.closest(".sf__seal");
     const drop = () => { const link = img.closest("a"); if (link) link.remove(); };
-    if (img.complete && !img.naturalWidth) drop();
-    else {
-      img.addEventListener("error", drop, { once: true });
-      setTimeout(() => { if (!img.naturalWidth) drop(); }, 2500);
-    }
+    const show = () => { if (box) box.hidden = false; };
+    if (img.complete) return img.naturalWidth ? show() : drop();
+    img.addEventListener("load", show, { once: true });
+    img.addEventListener("error", drop, { once: true });
+    setTimeout(() => { if (!img.naturalWidth) drop(); }, 2500);
   });
 } catch (e) { console.error("checkout:seal", e); }
 
@@ -449,8 +450,10 @@ try {
     const portrait = p.height > p.width;
     if (portrait) {
       /* الگوی عمودی رو ۹۰ درجه می‌چرخونیم تا مثل یه دستبند افقی دیده بشه */
-      const cell = Math.max(3, Math.min(8, Math.floor(160 / p.height)));
+      const cell = Math.max(4, Math.min(8, Math.floor(320 / p.height)));
       mini.width = p.height * cell; mini.height = p.width * cell;
+      mini.setAttribute("role", "img");
+      mini.setAttribute("aria-label", "پیش‌نمایش الگوی دستبند");
       const g = mini.getContext("2d");
       g.translate(mini.width, 0); g.rotate(Math.PI / 2);
       C.drawPattern(g, p.data, cell, cell);

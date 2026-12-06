@@ -21,7 +21,7 @@ test("Worker rate limiting fails closed when Durable Object is missing or unavai
 
 test("game page loads its styles from an external stylesheet", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "game.html"), "utf8");
-  assert.match(html, /<link rel="stylesheet" href="\/css\/game\.css"/);
+  assert.match(html, /<link rel="stylesheet" href="\/css\/game\.css(?:\?v=[^"\s]+)?"/);
   assert.doesNotMatch(html, /<style[\s>]/i);
   const css = fs.readFileSync(path.join(__dirname, "..", "css", "game.css"), "utf8");
   assert.match(css, /\.gm\s*\{/);

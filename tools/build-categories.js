@@ -35,16 +35,16 @@ function head({ title, desc, p, ld }) {
   <link rel="stylesheet" href="/css/fonts.css?v=20261206-mobilefix">
   <link rel="preload" href="/fonts/vazirmatn-var.woff2?v=subset1" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/studio.css?v=20261128-finishtiles">
-  <link rel="stylesheet" href="/css/decor.css?v=2">
+  <link rel="stylesheet" href="/css/decor.css?v=20261207-audit1">
   <link rel="stylesheet" href="/css/accessibility.css">
   <link rel="stylesheet" href="/css/content-pages.css?v=20261128-cache1">
   ${footerCSS}
   <link rel="stylesheet" href="/css/polish.css?v=20261205-vazir">
   <link rel="stylesheet" href="/css/site-nav.css?v=20261128-cache1">
   <link rel="stylesheet" href="/css/nav-hero.css?v=20261207-hero-cards3">
-  <link rel="stylesheet" href="/css/premium.css?v=20261207-banner2">
-  <link rel="stylesheet" href="/css/theme.css?v=20261205-layoutfix">
-  <script src="/js/theme.js?v=20261128-cache1" defer></script>
+  <link rel="stylesheet" href="/css/premium.css?v=20261207-audit1">
+  <link rel="stylesheet" href="/css/theme.css?v=20261207-audit1">
+  <script src="/js/theme.js?v=20261207-audit1" defer></script>
   ${gtmSnippet()}
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>

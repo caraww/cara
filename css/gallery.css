@@ -188,7 +188,7 @@
 }
 #surprise {
   border-color: transparent;
-  color: #fff;
+  color: #241d31;
   background: linear-gradient(135deg, #cfae6c, #a7853f);
   box-shadow: 0 6px 16px rgba(167, 133, 63, 0.32);
 }
@@ -533,7 +533,7 @@
 #lbOrder {
   background: linear-gradient(135deg, #cfae6c, #a7853f);
   border-color: transparent;
-  color: #fff;
+  color: #241d31;
   box-shadow: 0 8px 20px rgba(167, 133, 63, 0.34);
   font-weight: 700;
 }
