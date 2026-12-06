@@ -207,7 +207,8 @@ try {
   const blockH = () => w * ch + LINE_GAP;
 
   function cellRect(r, c) {
-    if (!horizontal) return { x: M + c * cw, y: T + r * ch, w: cw, h: ch };
+    /* چیدمان عمودی همون الگوی افقی است که ۹۰ درجه چرخیده؛ آینه نمی‌شود. */
+    if (!horizontal) return { x: M + (w - 1 - c) * cw, y: T + r * ch, w: cw, h: ch };
     const ln = Math.floor(r / perMain), lr = r % perMain;
     return { x: M + lr * cw, y: T + ln * blockH() + c * ch, w: cw, h: ch };
   }
@@ -223,7 +224,7 @@ try {
     };
   }
   function cellXY(r, c, cw, ch, G) {
-    if (!G.horiz) return [c * cw, r * ch];
+    if (!G.horiz) return [(w - 1 - c) * cw, r * ch];
     const ln = Math.floor(r / G.per), lr = r % G.per;
     return [lr * cw, ln * (w * ch + LINE_GAP) + c * ch];
   }
@@ -271,8 +272,9 @@ try {
           if (r % 5 === 0) { g.fillStyle = "#6C6478"; g.textAlign = "right"; g.fillText(C.faNum(r + 1), ox - 10, by + r * ch + ch / 2); }
         }
         for (let c = 0; c < w; c++) {
-          if (c && c % 5 === 0) vline(ox + c * cw, c, by, H + 1);
-          if (c % 5 === 0) { g.fillStyle = "#6C6478"; g.textAlign = "center"; g.fillText(C.faNum(c + 1), ox + c * cw + cw / 2, by - 11); }
+          const cx = ox + (w - 1 - c) * cw;
+          if (c && c % 5 === 0) vline(cx, c, by, H + 1);
+          if (c % 5 === 0) { g.fillStyle = "#6C6478"; g.textAlign = "center"; g.fillText(C.faNum(c + 1), cx + cw / 2, by - 11); }
         }
       }
     }
@@ -344,7 +346,7 @@ try {
       c = Math.floor(ly / ch);
       if (!clampIt && (dy < 0 || ly < 0 || ly >= w * ch || dx < 0 || dx >= perMain * cw)) return null;
     } else {
-      r = Math.floor(dy / ch); c = Math.floor(dx / cw);
+      r = Math.floor(dy / ch); c = w - 1 - Math.floor(dx / cw);
     }
     if (clampIt) return [clamp(r, 0, h - 1), clamp(c, 0, w - 1)];
     return r >= 0 && r < h && c >= 0 && c < w ? [r, c] : null;
@@ -713,9 +715,8 @@ try {
   addEventListener("keyup", (e) => { if (e.code === "Space" && space) { space = false; setTool(tool); } });
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
 
-  /* پیش‌نمایش دستبند: الگو ۹۰ درجه (در جهت ساعت) چرخیده و مثل استوانه سایه‌زده روی مچ */
-  /* جهت پیش‌نمایش مچ: FLIP_ROWS = ردیف اول سمت راست (به‌جای چپ)، FLIP_COLS = ستون اول پایین (به‌جای بالا). هر کدوم true/false = یه آینه‌ی ساده. */
-  const FLIP_ROWS = false, FLIP_COLS = true;
+  /* پیش‌نمایش مچ هم‌جهت با گرید افقی است؛ هیچ محوری آینه نمی‌شود. */
+  const FLIP_ROWS = false, FLIP_COLS = false;
   function drawWrist() {
     const cv = $("wrist"), Wd = Math.max(140, cv.parentElement.clientWidth - 20), d = devicePixelRatio || 1;
     const s = Math.max(1, Math.min(8, (Wd - 60) / h, 110 / w)), len = h * s, wid = w * s, Ht = Math.round(wid + 40), x0 = (Wd - len) / 2, y0 = 20;

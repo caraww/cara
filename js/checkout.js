@@ -449,13 +449,14 @@ try {
     const mini = $("mini");
     const portrait = p.height > p.width;
     if (portrait) {
-      /* الگوی عمودی رو ۹۰ درجه می‌چرخونیم تا مثل یه دستبند افقی دیده بشه */
+      /* الگوی عمودی رو افقی نشون می‌دیم تا مثل یه دستبند دیده بشه */
       const cell = Math.max(4, Math.min(8, Math.floor(320 / p.height)));
       mini.width = p.height * cell; mini.height = p.width * cell;
       mini.setAttribute("role", "img");
       mini.setAttribute("aria-label", "پیش‌نمایش الگوی دستبند");
+      /* ردیف‌های الگو در محور طول و ستون‌ها در محور عرض می‌نشینند؛ ترانهاده، نه چرخش آینه‌ای. */
       const g = mini.getContext("2d");
-      g.translate(mini.width, 0); g.rotate(Math.PI / 2);
+      g.setTransform(0, 1, 1, 0, 0, 0);
       C.drawPattern(g, p.data, cell, cell);
     } else {
       mini.width = p.width * cw; mini.height = p.height * ch;
