@@ -1303,20 +1303,31 @@
 }
 .palette-btn[aria-expanded="true"] { background: var(--ink, #221a2c); color: #fff; border-color: var(--ink, #221a2c); }
 
-/* ===== نوار سفارش موبایل: فقط با اسکرول بالا می‌آید ===== */
+
+/* ===== نوار سفارش موبایل: ثابت در انتهای محتوا، بدون پاپ‌آپ اسکرول ===== */
 @media (max-width: 760px) {
+  body:has(.builder) .wrap { padding-bottom: 0 !important; }
   .mb-bar {
-    transform: translateY(110%);
-    visibility: hidden;
-    pointer-events: none;
-    transition: transform .28s cubic-bezier(.2,.8,.3,1), visibility 0s .28s;
-  }
-  .mb-bar.is-up {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    margin: 14px 10px 0;
     transform: none;
     visibility: visible;
     pointer-events: auto;
-    transition: transform .28s cubic-bezier(.2,.8,.3,1);
+    border: 1px solid var(--line, #ddd6e6);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(27, 18, 38, .12);
+    transition: none;
   }
-  body:has(.builder) .wrap { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
-  body.mb-bar-up:has(.builder) .wrap { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
+  .mb-bar .mb-color { display: none !important; }
+  .mb-bar .mb-info { order: 1; flex: 1 1 auto; }
+  .mb-bar #mbNext { order: 2; flex: 0 0 auto; max-width: none; }
+}
+
+@media (min-width: 761px) {
+  .mb-bar { display: none !important; }
 }
