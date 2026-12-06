@@ -3,16 +3,19 @@
   if (window.__caraAssistantLoading) return;
   window.__caraAssistantLoading = true;
 
-  const CSS = "/css/cara-assistant.css?v=20261207-gap1";
-  const JS = "/js/cara-assistant.js?v=20261206-minimal3";
+  const CSS = "/css/cara-assistant.css?v=20261206-minimal4";
+  const JS = "/js/cara-assistant.js?v=20261206-minimal4";
 
-  if (!document.querySelector("link[data-cara-ai]")) {
-    const css = document.createElement("link");
-    css.rel = "stylesheet";
-    css.href = CSS;
-    css.dataset.caraAi = "1";
-    document.head.appendChild(css);
+  function addStylesheet(href, marker) {
+    if (document.querySelector(`link[${marker}]`)) return;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    link.setAttribute(marker, "1");
+    document.head.appendChild(link);
   }
+  addStylesheet("/css/cara-visual-refresh.css?v=20261206-1", "data-cara-visual");
+  addStylesheet(CSS, "data-cara-ai");
 
 
   function load() {
