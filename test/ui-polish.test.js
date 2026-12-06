@@ -8,49 +8,45 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
 test("shared cara visual system is loaded after all page styles on public primary pages", () => {
   for (const file of [
-    "index.html",
-    "builder.html",
-    "upload.html",
-    "gallery.html",
-    "checkout.html",
-    "account.html",
-    "game.html",
-    "name-bracelet.html",
-    "admin.html",
-    "customers.html",
+    "index.html", "builder.html", "upload.html", "gallery.html",
+    "checkout.html", "account.html", "game.html", "name-bracelet.html",
+    "admin.html", "customers.html",
   ]) {
     const html = read(file);
+    const asset = "cara-visual-refresh.css";
     if (file === "admin.html" || file === "customers.html") {
-      assert.doesNotMatch(html, /cara-visual-refresh\\.css/, file + " must not load the public visual layer");
+      assert.equal(html.includes(asset), false, file + " must not load the public visual layer");
       continue;
     }
 
-    const visualTag = html.match(/<link[^>]+rel="stylesheet"[^>]+cara-visual-refresh\\.css[^>]*>/);
-    assert.ok(visualTag, file + " should load the shared visual system from the head");
-    const visualIndex = html.indexOf(visualTag[0]);
-    const allStyleTags = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+>/g)]
-      .map(([tag]) => html.indexOf(tag))
-      .filter((index) => index !== visualIndex);
-    assert.ok(
-      visualIndex > Math.max(-1, ...allStyleTags),
-      file + " should load the visual system after every page, theme and app stylesheet",
-    );
-    assert.equal((html.match(/cara-visual-refresh\\.css/g) || []).length, 1, file + " should load the visual system once");
+    const assetIndex = html.indexOf(asset);
+    assert.ok(assetIndex >= 0, file + " should load the shared visual system from the head");
+    assert.equal(html.indexOf(asset, assetIndex + asset.length), -1, file + " should load the visual system once");
+    const linkStart = html.lastIndexOf("<link", assetIndex);
+    const linkEnd = html.indexOf(">", assetIndex);
+    const visualTag = html.slice(linkStart, linkEnd + 1);
+    assert.ok(visualTag.includes('rel="stylesheet"'), file + " visual system must be a stylesheet");
+    assert.ok(visualTag.includes('data-cara-visual="1"'), file + " visual stylesheet needs its stable marker");
+
+    const styleLinks = [...html.matchAll(/<link[^>]*>/g)]
+      .filter(([tag]) => tag.includes('rel="stylesheet"') && !tag.includes(asset))
+      .map(([tag]) => html.indexOf(tag));
+    assert.ok(assetIndex > Math.max(-1, ...styleLinks), file + " should load the visual system after all stylesheets");
 
     if (file === "index.html") {
-      assert.match(html, /<style data-home-bundle="1">/, file + " should keep its bundled homepage styles");
+      assert.ok(html.includes('<style data-home-bundle="1">'), file + " should keep its bundled homepage styles");
       continue;
     }
     if (file === "gallery.html") {
-      assert.match(html, /<style data-gallery-bundle="1">/, file + " should keep its bundled gallery styles");
+      assert.ok(html.includes('<style data-gallery-bundle="1">'), file + " should keep its bundled gallery styles");
       continue;
     }
-    assert.match(html, /\\/css\\/polish\\.css\\?v=\\d+/, file + " should keep its existing shared polish layer");
+    assert.ok(html.includes("/css/polish.css?v="), file + " should keep its existing shared polish layer");
     if (html.includes("/css/theme.css")) {
-      assert.ok(html.indexOf("/css/theme.css") < visualIndex, file + " should load theme.css before the visual system");
+      assert.ok(html.indexOf("/css/theme.css") < assetIndex, file + " should load theme.css before the visual system");
     }
     if (html.includes("css/builder-app.css")) {
-      assert.ok(html.indexOf("css/builder-app.css") < visualIndex, file + " should load the builder app layer before the visual system");
+      assert.ok(html.indexOf("css/builder-app.css") < assetIndex, file + " should load the builder app layer before the visual system");
     }
   }
 });
