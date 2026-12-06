@@ -1133,7 +1133,12 @@ try {
     aside.classList.toggle("mb-pinned", o && pinned);
     scrim.classList.toggle("on", o && !pinned);
     btn.setAttribute("aria-expanded", o ? "true" : "false");
-    if (!o && aside.contains(document.activeElement)) btn.focus();
+    var trigger = document.getElementById("paletteTool");
+    if (trigger) {
+      trigger.setAttribute("aria-expanded", o ? "true" : "false");
+      trigger.setAttribute("aria-pressed", o ? "true" : "false");
+    }
+    if (!o && aside.contains(document.activeElement)) (trigger || btn).focus();
   }
   pin.addEventListener("click", function () {
     pinned = !pinned;

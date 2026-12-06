@@ -15,6 +15,7 @@ test("builder disclosure panels close with Escape and restore focus", () => {
 test("mobile color panel exposes its control relationship and restores focus", () => {
   const js = fs.readFileSync(path.join(root, "js/builder.js"), "utf8");
   assert.match(js, /btn\.setAttribute\("aria-controls", aside\.id\)/);
-  assert.match(js, /if \(!o && aside\.contains\(document\.activeElement\)\) btn\.focus\(\)/);
+  assert.match(js, /if \(!o && aside\.contains\(document\.activeElement\)\) \(trigger \|\| btn\)\.focus\(\)/);
   assert.match(js, /btn\.setAttribute\("aria-expanded", o \? "true" : "false"\)/);
+  assert.match(js, /trigger\.setAttribute\("aria-expanded", o \? "true" : "false"\)/);
 });

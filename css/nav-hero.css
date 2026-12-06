@@ -647,3 +647,8 @@
   -webkit-text-stroke: .22px currentColor;
 }
 .hx__copy h1 .gilt { -webkit-text-stroke-color: #efd7a2; }
+
+@media (max-width: 760px) {
+  /* فاصله‌ی دکمه‌های کاروسل از تصاویر کوچک پایین */
+  .hx__arrow { bottom: 96px; }
+}
