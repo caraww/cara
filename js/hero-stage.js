@@ -30,8 +30,13 @@
       }
       sessionStorage.setItem("cara-hero-first", shuffled[0].id);
     } catch {}
+    /* کارت اولِ استاتیک را نگه می‌داریم تا تصویر LCP از خود HTML کشف شود؛
+       بقیه‌ی دستبندها بعد از آن اضافه می‌شوند. */
+    const firstCard = ring.querySelector(".hx__card");
+    const firstCaption = firstCard && firstCard.querySelector("figcaption");
+    const firstId = firstCaption && firstCaption.firstChild ? firstCaption.firstChild.textContent.trim() : "";
     const frag = document.createDocumentFragment();
-    shuffled.forEach((work, i) => {
+    shuffled.filter((work) => work.id !== firstId).forEach((work, i) => {
       const fig = document.createElement("figure");
       fig.className = "hx__card";
       const img = document.createElement("img");
@@ -44,6 +49,7 @@
       img.width = 560;
       img.height = 560;
       img.loading = i < 3 ? "eager" : "lazy";
+      img.fetchPriority = i === 0 ? "high" : "auto";
       img.decoding = "async";
       const picture = document.createElement("picture");
       if (work.thumbAvif) {
@@ -66,7 +72,7 @@
       fig.appendChild(link);
       frag.appendChild(fig);
     });
-    ring.replaceChildren(frag);
+    ring.replaceChildren(...(firstCard ? [firstCard, frag] : [frag]));
   }
 
   const cards = Array.from(stage.querySelectorAll(".hx__card"));
@@ -91,6 +97,7 @@
       const src = card.querySelector("img");
       const im = document.createElement("img");
       im.src = src ? src.currentSrc || src.src : "";
+      if (src && src.srcset) { im.srcset = src.srcset; im.sizes = "46px"; }
       im.alt = "";
       im.loading = "lazy";
       im.decoding = "async";

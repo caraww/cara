@@ -189,3 +189,25 @@
   .drop__title--desktop { display: none; }
   .drop__title--mobile { display: block; }
 }
+
+
+/* اطمینان نزدیک دکمه‌ی پرداخت: نماد اعتماد، تلفن پشتیبانی و دو وعده‌ی اصلی */
+.pay-trust {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(184, 151, 90, .34);
+  border-radius: 14px;
+  background: rgba(184, 151, 90, .07);
+}
+.pay-trust__seal { flex: none; display: grid; place-items: center; }
+.pay-trust__seal img { width: 58px; height: 58px; object-fit: contain; }
+.pay-trust__copy { display: grid; gap: 3px; font-size: 13px; line-height: 1.7; }
+.pay-trust__copy a { display: inline-flex; align-items: baseline; gap: 6px; color: inherit; font-weight: 700; text-decoration: none; }
+.pay-trust__copy a span { color: var(--cp-muted, #6b6274); font-weight: 500; }
+.pay-trust__copy > span { color: var(--cp-muted, #6b6274); }
+html[data-theme="dark"] .pay-trust { border-color: rgba(217, 187, 133, .38); background: rgba(217, 187, 133, .08); }
+html[data-theme="dark"] .pay-trust__copy a span,
+html[data-theme="dark"] .pay-trust__copy > span { color: #cfc6dd; }

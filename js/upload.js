@@ -319,7 +319,7 @@
     }
     return data;
   }
-  function convert() {
+  function convertNow() {
     if (!work || !crop) return;
     try {
       const w = clamp(Number($("w").value) || L.DEF_W, 1, L.MAX_W), h = clamp(Number($("h").value) || L.DEF_H, 1, L.MAX_H);
@@ -340,12 +340,21 @@
         msg.textContent = "الگو ساخته شد، اما در مرورگر ذخیره نشد؛ فضای ذخیره‌سازی را آزاد کن و دوباره امتحان کن.";
       } /* ذخیره خودکار برای سازنده و سفارش */
       const now = Date.now();
-      if (!convert.lastTrack || now - convert.lastTrack > 3000) {
-        convert.lastTrack = now;
+      if (!convertNow.lastTrack || now - convertNow.lastTrack > 3000) {
+        convertNow.lastTrack = now;
         window.CARA && CARA.track && CARA.track("photo_convert", { beads: w * h, colors: used });
       }
     } catch (err) {
       console.error(err); msg.hidden = false; msg.textContent = "تبدیل عکس انجام نشد؛ یک عکس دیگه امتحان کن.";
     }
+  }
+  function convert() {
+    if (!work || !crop || convert.busy) return;
+    convert.busy = true;
+    msg.hidden = false;
+    msg.textContent = "دارم عکس رو به الگو تبدیل می‌کنم…";
+    setTimeout(() => {
+      try { convertNow(); } finally { convert.busy = false; }
+    }, 30);
   }
 })();
