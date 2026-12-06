@@ -403,7 +403,7 @@ html[data-theme="light"] .hx__arrow {
   color: #74521a;
   box-shadow: 0 6px 18px -8px rgba(52, 59, 100, .35);
 }
-html[data-theme="light"] .hx__arrow:hover { background: #b8975a; border-color: #b8975a; color: #fff; }
+html[data-theme="light"] .hx__arrow:hover { background: #b8975a; border-color: #b8975a; color: #241d31; }
 html[data-theme="light"] .hx__dot::before { background: rgba(90, 74, 110, .26); }
 html[data-theme="light"] .hx__dot.is-active::before { background: #9a7a34; }
 html[data-theme="light"] .hx__card { box-shadow: 0 34px 60px -34px rgba(52, 59, 100, .45), 0 0 0 1px rgba(160, 124, 58, .28), inset 0 1px 0 #fff; }

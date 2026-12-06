@@ -100,12 +100,13 @@
 // اگر نماد اعتماد لود نشد (ادبلاک یا شبکه)، قاب سفید خالی زیر برند نماند.
 (function () {
   function drop(box) { if (box) box.hidden = true; }
+  function show(box) { if (box) box.hidden = false; }
   function guard() {
     document.querySelectorAll(".sf__seal img").forEach(function (im) {
       var box = im.closest(".sf__seal");
-      if (im.complete && !im.naturalWidth) return drop(box);
+      if (im.complete) return im.naturalWidth ? show(box) : drop(box);
       im.addEventListener("error", function () { drop(box); });
-      im.addEventListener("load", function () { if (box) box.hidden = false; });
+      im.addEventListener("load", function () { show(box); });
       setTimeout(function () { if (!im.complete || !im.naturalWidth) drop(box); }, 3500);
     });
   }

@@ -85,7 +85,7 @@ function article({ slug, title, desc, h1, kicker, date, body, faqs }) {
   <link rel="preload" href="/fonts/vazirmatn-var.woff2?v=subset1" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/blog.css?v=20261205-vazir">
   ${footerCSS}
-  <link rel="stylesheet" href="/css/premium.css?v=20261207-banner2">
+  <link rel="stylesheet" href="/css/premium.css?v=20261207-audit1">
   <link rel="alternate" type="application/rss+xml" title="دفتر کارا | cara journal" href="/feed.xml">
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
   ${gtmSnippet()}
