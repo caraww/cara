@@ -428,3 +428,9 @@ body.builder-page.mb-bar-up #cara-ai { bottom: calc(92px + env(safe-area-inset-b
 
 /* وقتی شیت پالت باز است، دستیار روی آن نیفتد */
 body:has(#palettePanel.mb-open) #cara-ai { opacity: 0; visibility: hidden; pointer-events: none; }
+
+
+/* Minimal chat mark: a quiet outline, not a decorative bead wreath. */
+#cara-ai .cara-ai__mark { background: transparent; box-shadow: none; }
+#cara-ai .cara-ai__icon { width: 42px; height: 42px; color: #343b64; filter: none; }
+html[data-theme="dark"] #cara-ai .cara-ai__icon { color: #343b64; }
