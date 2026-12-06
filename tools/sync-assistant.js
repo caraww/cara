@@ -22,7 +22,7 @@ const SKIP_DIRS = new Set([".git", "node_modules", "dist", "coverage", "vendor"]
 function htmlFiles(dir, out = []) {
   if (!fs.existsSync(dir)) return out;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name.startsWith(".") || SKIP_DIRS.has(entry.name)) continue;
+    if (SKIP_DIRS.has(entry.name)) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) htmlFiles(full, out);
     else if (entry.isFile() && entry.name.endsWith(".html")) out.push(full);
