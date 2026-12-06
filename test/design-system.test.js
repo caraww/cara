@@ -22,7 +22,7 @@ test("shared design system defines light and dark semantic roles", () => {
     "--cara-space-1", "--cara-space-8", "--cara-radius-control",
     "--cara-radius-card", "--cara-button-height", "--cara-control-height",
   ]) assert.ok(css.includes(token), `missing design token: ${token}`);
-  assert.match(css, /html\[data-theme="dark"\]/);
+  assert.ok(css.includes("html[data-theme=\"dark\"] #cara-ai .cara-ai__icon { color: #f2eef7; }"));
   assert.match(css, /--cara-type-body:\s*16px/);
   assert.match(css, /--cara-space-1:\s*4px/);
   assert.match(css, /--cara-space-8:\s*64px/);
