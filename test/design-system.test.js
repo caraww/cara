@@ -1,10 +1,3 @@
-
-test("shared visual CSS parses cleanly before browsers load it", () => {
-  const { transform } = require("lightningcss");
-  const css = Buffer.from(read("css/cara-visual-refresh.css"));
-  assert.doesNotThrow(() => transform({ filename: "cara-visual-refresh.css", code: css }));
-});
-
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -12,6 +5,12 @@ const path = require("node:path");
 
 const root = path.join(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+
+test("shared visual CSS parses cleanly before browsers load it", () => {
+  const { transform } = require("lightningcss");
+  const css = Buffer.from(read("css/cara-visual-refresh.css"));
+  assert.doesNotThrow(() => transform({ filename: "cara-visual-refresh.css", code: css }));
+});
 
 test("shared design system defines light and dark semantic roles", () => {
   const css = read("css/cara-visual-refresh.css");
@@ -21,14 +20,14 @@ test("shared design system defines light and dark semantic roles", () => {
     "--cara-gold", "--cara-type-body", "--cara-type-h1", "--cara-type-h2",
     "--cara-space-1", "--cara-space-8", "--cara-radius-control",
     "--cara-radius-card", "--cara-button-height", "--cara-control-height",
-  ]) assert.ok(css.includes(token), `missing design token: ${token}`);
-  assert.ok(css.includes("html[data-theme=\"dark\"] #cara-ai .cara-ai__icon { color: #f2eef7; }"));
+  ]) assert.ok(css.includes(token), "missing design token: " + token);
+  assert.match(css, /html\[data-theme="dark"\]/);
   assert.match(css, /--cara-type-body:\s*16px/);
   assert.match(css, /--cara-space-1:\s*4px/);
   assert.match(css, /--cara-space-8:\s*64px/);
 });
 
-test("shared visual stylesheet is linked once in the head on primary pages", () => {
+test("shared visual stylesheet is loaded once, last, on representative public pages", () => {
   const pages = [
     "index.html", "builder.html", "upload.html", "gallery.html",
     "cart.html", "checkout.html", "account.html", "faq.html",
@@ -39,25 +38,31 @@ test("shared visual stylesheet is linked once in the head on primary pages", () 
     const html = read(page);
     const head = html.match(/<head\b[\s\S]*?<\/head>/i)?.[0] || "";
     const matches = head.match(/cara-visual-refresh\.css\?v=/g) || [];
-    assert.equal(matches.length, 1, `${page} must load the shared design system exactly once`);
+    assert.equal(matches.length, 1, page + " must load the shared system exactly once");
     const themeIndex = head.indexOf("/css/theme.css");
     const visualIndex = head.indexOf("cara-visual-refresh.css");
-    assert.ok(themeIndex < 0 || visualIndex > themeIndex, `${page}: visual system must follow theme.css`);
+    assert.ok(themeIndex < 0 || visualIndex > themeIndex, page + ": visual system must follow theme.css");
     assert.match(head, /data-cara-visual="1"/);
+    const styleLinks = [...head.matchAll(/<link[^>]*rel="stylesheet"[^>]*>/g)]
+      .map(([tag]) => head.indexOf(tag));
+    assert.ok(visualIndex > Math.max(-1, ...styleLinks.filter((index) => index !== visualIndex)),
+      page + ": visual system must be the final linked stylesheet");
   }
 });
 
-test("visual system respects Persian typography, accessible control sizes and reduced motion", () => {
+test("typography, controls and responsive type floors follow the shared scale", () => {
   const css = read("css/cara-visual-refresh.css");
   assert.match(css, /font-family:\s*var\(--cara-font\)/);
   assert.match(css, /--cara-type-body:\s*16px/);
   assert.match(css, /--cara-control-height:\s*48px/);
   assert.match(css, /--cara-tap:\s*44px/);
+  assert.match(css, /font-size: 12px !important/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
-  assert.ok(css.includes("font-size: max(12px, .875em)"));
+  assert.match(css, /feed-heading h1/);
+  assert.ok(css.includes("font-size: clamp(28px, 7vw, 34px)"));
 });
 
-test("Cara assistant launcher uses the minimal outline icon", () => {
+test("Cara assistant uses a compact chat icon with contrast on both launcher themes", () => {
   const js = read("js/cara-assistant.js");
   const css = read("css/cara-assistant.css");
   assert.match(js, /viewBox="0 0 24 24"/);
@@ -65,8 +70,8 @@ test("Cara assistant launcher uses the minimal outline icon", () => {
   assert.doesNotMatch(js, /<circle cx="36" cy="36"/);
   assert.match(css, /Minimal assistant launcher/);
   assert.match(css, /cara-ai__label\s*\{\s*display:\s*none/);
-  assert.match(css, /color: #343b64;/);
-  assert.match(css, /html\\[data-theme="dark"\\] #cara-ai \\.cara-ai__icon \\{ color: #f2eef7; \\}/);
+  assert.ok(css.includes("color: #343b64;"));
+  assert.ok(css.includes('html[data-theme="dark"] #cara-ai .cara-ai__icon { color: #f2eef7; }'));
 });
 
 test("semantic text and CTA pairs meet WCAG AA contrast for normal text", () => {
@@ -115,9 +120,9 @@ test("semantic text and CTA pairs meet WCAG AA contrast for normal text", () => 
 test("independent page shells use the shared heading and body scale", () => {
   const css = read("css/cara-visual-refresh.css");
   for (const shell of ["blog-article", "size-wrap", "track-wrap", "chl"]) {
-    assert.ok(css.includes(`main.${shell} h1`), shell + " needs shared H1 sizing");
-    assert.ok(css.includes(`main.${shell} h2`), shell + " needs shared H2 sizing");
-    assert.ok(css.includes(`main.${shell} p`), shell + " needs shared body sizing");
+    assert.ok(css.includes("main." + shell + " h1"), shell + " needs shared H1 sizing");
+    assert.ok(css.includes("main." + shell + " h2"), shell + " needs shared H2 sizing");
+    assert.ok(css.includes("main." + shell + " p"), shell + " needs shared body sizing");
   }
   assert.match(css, /feed-heading h1/);
   assert.ok(css.includes("font-size: clamp(28px, 7vw, 34px)"));
