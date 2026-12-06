@@ -84,9 +84,9 @@
     </script>
     <link rel="stylesheet" href="css/decor.css" />
     <link rel="stylesheet" href="css/builder.css?v=20261206-minimal2" />
-    <link rel="stylesheet" href="css/builder-studio.css?v=20261207-mobile2" />
+    <link rel="stylesheet" href="css/builder-studio.css?v=20261207-labels2" />
     <link rel="stylesheet" href="css/pattern-extras.css?v=2" />
-    <link rel="stylesheet" href="/css/content-blocks.css?v=20261205-paytrust" />
+    <link rel="stylesheet" href="/css/content-blocks.css?v=20261207-paytrust1" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261206-mobilefix" />
     <link rel="stylesheet" href="/css/fixes.css?v=3" />
     <link rel="stylesheet" href="/css/site-footer.css?v=20261129-audit2">
@@ -316,7 +316,7 @@
               data-tip="متن به الگو"
             >
               <svg class="ic" aria-hidden="true"><use href="#i-text" /></svg>
-              <span class="text-tool__lbl">متن</span>
+              <span class="text-tool__lbl">متن به الگو</span>
             </button>
             <div class="grp">
               <button
@@ -329,7 +329,7 @@
                 aria-label="پالت رنگ منجوق"
                 data-tip="پالت رنگ"
               >
-                <span class="tool-bead" aria-hidden="true"></span></button
+                <span class="tool-bead" aria-hidden="true"></span><span class="tool-label">پالت رنگ</span></button
               ><button
                 type="button"
                 class="tool ib"
@@ -546,7 +546,7 @@
               >
             </div>
           </div>
-          <div class="grid-wrap" id="gridWrap">
+          <div class="grid-wrap" id="gridWrap" tabindex="0" role="region" aria-label="بوم طراحی؛ با کلیدهای جهت‌دار جابه‌جا شوید">
             <canvas id="grid" aria-label="گرید طراحی"></canvas
             ><i class="ghost" id="ghost" hidden></i>
           </div>
@@ -1073,10 +1073,10 @@
           if (grid) grid.style.visibility = "visible";
         };
         document.addEventListener("studio:change", function () { setTimeout(show, 0); }, { once: true });
-        setTimeout(show, 2500);
+        setTimeout(show, 0);
       })();
     </script>
-    <script src="js/builder.js?v=20261206-minimal2"></script>
+    <script src="js/builder.js?v=20261207-cta1"></script>
     <script src="js/builder-extras.js?v=1"></script>
     <script src="js/builder-studio.js?v=20261206-mobilefix"></script>
     <script src="js/decor.js?v=20261128-cache1" defer></script>
@@ -1137,6 +1137,6 @@
   <script src="/js/recovery.js?v=1" defer></script>
 
 <script src="/js/consent.js?v=1" defer></script>
-  <script src="/js/cara-assistant-loader.js?v=20261207-icon1" defer></script>
+  <script src="/js/cara-assistant-loader.js?v=20261207-icon2" defer></script>
 </body>
 </html>

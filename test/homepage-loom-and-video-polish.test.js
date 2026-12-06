@@ -26,10 +26,12 @@ test("handmade video feature is compact and proportionate", () => {
   const videos = html.match(/<video[\s\S]*?class="cara-weaving__video"[\s\S]*?<\/video>/g) || [];
   assert.equal(videos.length, 2);
   for (const video of videos) {
-    assert.match(video, /autoplay/);
+    assert.match(video, /preload="none"/);
+    assert.match(video, /data-lazy-video/);
     assert.match(video, /muted/);
     assert.match(video, /loop/);
     assert.match(video, /poster="[^"]+(firstframe|logo)"/);
+    assert.match(video, /data-src="[^"]+"/);
   }
   assert.doesNotMatch(html, /cara-weaving__logo/);
   assert.match(html, /cara-weaving-backstage-portrait\.mp4\?v=20261202-logo/);

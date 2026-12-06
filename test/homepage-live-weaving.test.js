@@ -17,9 +17,10 @@ test("homepage contains one interactive live-weaving section and all controls", 
   assert.doesNotMatch(html, /<h2 id="wvTitle">ببین چطور می‌بافم/);
   assert.match(html, /<section\s+class="cara-weaving"[\s\S]*?id="weaving"/);
   assert.match(html, /ببین چطور می‌بافم/);
-  assert.match(html, /src="\/media\/cara-weaving\.MP4(?:\?v=\d+)?"/);
+  assert.match(html, /data-src="\/media\/cara-weaving\.MP4(?:\?v=\d+)?"/);
   assert.match(html, /<style data-home-bundle="1">/);
-  assert.match(html, /querySelector\("\.cara-weaving__video"\)/);
+  assert.match(html, /data-lazy-video/);
+  assert.match(html, /src="\/js\/lazy-video\.js\?v=1"/);
   assert.ok(html.indexOf('class="cara-weaving"') < html.indexOf('class="wv-home"'), "video section should appear before interactive name weaving");
   assert.equal((html.match(/class="cara-weaving"/g) || []).length, 1, "the video section appears exactly once");
   assert.ok(html.indexOf('class="wv-home"') > html.indexOf('<section class="sec" id="paths">'), "interactive weaving follows the start paths");
