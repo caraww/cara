@@ -6,7 +6,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
-test("shared cara visual system is loaded after page styles on primary pages", () => {
+test("shared cara visual system is loaded after all page styles on public primary pages", () => {
   for (const file of [
     "index.html",
     "builder.html",
@@ -20,33 +20,37 @@ test("shared cara visual system is loaded after page styles on primary pages", (
     "customers.html",
   ]) {
     const html = read(file);
+    if (file === "admin.html" || file === "customers.html") {
+      assert.doesNotMatch(html, /cara-visual-refresh\\.css/, file + " must not load the public visual layer");
+      continue;
+    }
+
+    const visualTag = html.match(/<link[^>]+rel="stylesheet"[^>]+cara-visual-refresh\\.css[^>]*>/);
+    assert.ok(visualTag, file + " should load the shared visual system from the head");
+    const visualIndex = html.indexOf(visualTag[0]);
+    const allStyleTags = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+>/g)]
+      .map(([tag]) => html.indexOf(tag))
+      .filter((index) => index !== visualIndex);
+    assert.ok(
+      visualIndex > Math.max(-1, ...allStyleTags),
+      file + " should load the visual system after every page, theme and app stylesheet",
+    );
+    assert.equal((html.match(/cara-visual-refresh\\.css/g) || []).length, 1, file + " should load the visual system once");
+
     if (file === "index.html") {
-      assert.match(html, /<style data-home-bundle="1">/, file + " should load the bundled shared layer");
+      assert.match(html, /<style data-home-bundle="1">/, file + " should keep its bundled homepage styles");
       continue;
     }
     if (file === "gallery.html") {
-      assert.match(html, /<style data-gallery-bundle="1">/, file + " should load the bundled shared layer");
+      assert.match(html, /<style data-gallery-bundle="1">/, file + " should keep its bundled gallery styles");
       continue;
     }
-    const polishMatch = html.match(/\/css\/polish\.css\?v=\d+/);
-    assert.ok(polishMatch, file + " should load polish.css");
-    const polishPath = polishMatch[0];
-    const sharedLayerIndex = html.indexOf(polishPath);
-    const pageStyles = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+>/g)]
-      .filter(([tag]) => !tag.includes("polish.css") && !tag.includes("premium.css") && !tag.includes("hero-signature.css") && !tag.includes("hero-wow.css") && !tag.includes("site-nav.css") && !tag.includes("nav-hero.css") && !tag.includes("site-footer.css") && !tag.includes("theme.css") && !tag.includes("builder-app.css") && !tag.includes("home.bundle.css"))
-      .map(([tag]) => html.indexOf(tag));
-    assert.ok(
-      sharedLayerIndex > Math.max(-1, ...pageStyles),
-      file + " should load the shared layer after its page styles",
-    );
-    if (html.includes("/css/nav-hero.css?v=3")) {
-      assert.ok(html.indexOf("/css/nav-hero.css?v=3") > sharedLayerIndex, file + " should load the current header/hero layer after polish.css");
-    }
-    if (html.includes("/css/premium.css?v=2")) {
-      assert.ok(html.indexOf("/css/premium.css?v=2") > sharedLayerIndex, file + " should load the final premium layer after polish.css");
+    assert.match(html, /\\/css\\/polish\\.css\\?v=\\d+/, file + " should keep its existing shared polish layer");
+    if (html.includes("/css/theme.css")) {
+      assert.ok(html.indexOf("/css/theme.css") < visualIndex, file + " should load theme.css before the visual system");
     }
     if (html.includes("css/builder-app.css")) {
-      assert.ok(html.indexOf("css/builder-app.css") > html.indexOf("/css/theme.css"), file + " should load the builder app layer last");
+      assert.ok(html.indexOf("css/builder-app.css") < visualIndex, file + " should load the builder app layer before the visual system");
     }
   }
 });
