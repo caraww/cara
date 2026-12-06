@@ -1099,11 +1099,11 @@ try {
   var btn = document.createElement("button");
   btn.type = "button";
   btn.className = "mb-color";
-  btn.setAttribute("aria-label", "انتخاب رنگ‌ها");
+  btn.setAttribute("aria-label", "انتخاب رنگ");
   btn.setAttribute("aria-expanded", "false");
   aside.id = aside.id || "mobilePalettePanel";
   btn.setAttribute("aria-controls", aside.id);
-  btn.innerHTML = '<i></i><span>رنگ‌ها</span>';
+  btn.innerHTML = '<i></i><span>رنگ</span>';
   bar.insertBefore(btn, bar.firstChild);
   var scrim = document.createElement("div");
   scrim.className = "mb-scrim";
@@ -1245,18 +1245,5 @@ try {
       new MutationObserver(dot).observe(panel, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
       dot();
     }
-
-    const bar = document.getElementById("mbBar");
-    if (!bar) return;
-    let up = false;
-    const sync = () => {
-      const show = (window.scrollY || document.documentElement.scrollTop || 0) > 36;
-      if (show === up) return;
-      up = show;
-      bar.classList.toggle("is-up", show);
-      document.body.classList.toggle("mb-bar-up", show);
-    };
-    window.addEventListener("scroll", sync, { passive: true });
-    sync();
   })();
 } catch (e) { console.error("builder:ui", e); }

@@ -563,7 +563,7 @@ html[data-theme="dark"] .bs-zoom button:hover { background: rgba(255, 255, 255, 
   box-shadow: inset 0 2px rgba(255,255,255,.65), inset 0 -3px 5px rgba(0,0,0,.22), 0 0 0 1px rgba(34,26,44,.16);
 }
 .text-tool { display: inline-flex !important; }
-.text-tool__lbl { font-size: 12px; font-weight: 800; white-space: nowrap; }
+.text-tool__lbl { white-space: nowrap; }
 
 @media (max-width: 760px) {
   .text-tool {
@@ -575,7 +575,7 @@ html[data-theme="dark"] .bs-zoom button:hover { background: rgba(255, 255, 255, 
     gap: 5px;
     flex: 0 0 auto !important;
   }
-  .text-tool__lbl { font-size: 12px; font-weight: 800; white-space: nowrap; }
+  .text-tool__lbl { white-space: nowrap; }
 
   /* فضای طراحی تا خود فوتر؛ نوار تزئینی «منجوق‌به‌منجوق» حذف می‌شود */
   body.builder-page .wrap::after { display: none !important; }
@@ -626,7 +626,7 @@ body.builder-page:has(#textCard:not([hidden])) #textCard { display: block; borde
 html[data-theme="dark"] body.builder-page:has(#textCard:not([hidden])) .sp-wrap { background: #241d33; }
 
 
-/* برچسب کامل «متن به الگو» و «پالت رنگ» در نوار ابزار */
+/* برچسب کوتاه «متن» و «رنگ» در نوار ابزار */
 .text-tool::after,
 .palette-btn::after { display: none !important; }
 .text-tool,
@@ -639,17 +639,21 @@ html[data-theme="dark"] body.builder-page:has(#textCard:not([hidden])) .sp-wrap 
   padding: 4px 6px !important;
   white-space: normal !important;
 }
-.text-tool { width: 82px !important; min-width: 82px !important; flex: 0 0 82px !important; }
-.palette-btn { width: 62px !important; min-width: 62px !important; flex: 0 0 62px !important; }
+.text-tool,
+.palette-btn { width: 52px !important; min-width: 52px !important; flex: 0 0 52px !important; }
 .text-tool__lbl,
 .palette-btn .tool-label {
   display: block;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.3;
   white-space: nowrap;
   text-align: center;
 }
+
+/* وقتی پنل باز است، عنوان پنل تنها برچسب دیده‌شده باشد. */
+body.builder-page:has(#textCard:not([hidden])) .text-tool__lbl { visibility: hidden; }
+body.builder-page:has(#palettePanel.mb-open) .palette-btn .tool-label { visibility: hidden; }
 
 
 /* دکمه‌ی سبد تا وقتی منجوقی چیده نشده، غیرفعال و واضح است */
