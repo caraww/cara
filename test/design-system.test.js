@@ -46,7 +46,7 @@ test("visual system respects Persian typography, accessible control sizes and re
   assert.match(css, /--cara-control-height:\s*48px/);
   assert.match(css, /--cara-tap:\s*44px/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
-  assert.match(css, /font-size:\s*max\(12px,\s*0\.875em\)/);
+  assert.match(css, /font-size:\\s*max\\(12px,\\s*(?:0)?\\.875em\\)/);
 });
 
 test("Cara assistant launcher uses the minimal outline icon", () => {
@@ -57,4 +57,32 @@ test("Cara assistant launcher uses the minimal outline icon", () => {
   assert.doesNotMatch(js, /<circle cx="36" cy="36"/);
   assert.match(css, /Minimal assistant launcher/);
   assert.match(css, /cara-ai__label\s*\{\s*display:\s*none/);
+});
+
+test("semantic text and CTA pairs meet WCAG AA contrast for normal text", () => {
+  const css = read("css/cara-visual-refresh.css");
+  const darkBlock = css.match(/html\\[data-theme="dark"\\]\\s*\\{([\\s\\S]*?)\\n\\}/)?.[1] || "";
+  const value = (source, token) => {
+    const match = source.match(new RegExp(token + ":\\\\s*(#[0-9a-fA-F]{6})"));
+    assert.ok(match, "missing color token " + token);
+    return match[1];
+  };
+  const luminance = (hex) => {
+    const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const channels = rgb.map((v) => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+    return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
+  };
+  const ratio = (a, b) => {
+    const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (high + .05) / (low + .05);
+  };
+  const lightAccent = value(css, "--cara-accent");
+  const darkAccent = value(darkBlock, "--cara-accent");
+  const lightGold = value(css, "--cara-gold");
+  const darkGold = value(darkBlock, "--cara-gold");
+  const onGold = value(css, "--cara-on-gold");
+  assert.ok(ratio(lightAccent, "#ffffff") >= 4.5, "light primary CTA text");
+  assert.ok(ratio(darkAccent, "#ffffff") >= 4.5, "dark primary CTA text");
+  assert.ok(ratio(lightGold, onGold) >= 4.5, "light gold CTA text");
+  assert.ok(ratio(darkGold, onGold) >= 4.5, "dark gold CTA text");
 });
