@@ -57,6 +57,8 @@ test("Cara assistant launcher uses the minimal outline icon", () => {
   assert.doesNotMatch(js, /<circle cx="36" cy="36"/);
   assert.match(css, /Minimal assistant launcher/);
   assert.match(css, /cara-ai__label\s*\{\s*display:\s*none/);
+  assert.match(css, /color: #343b64;/);
+  assert.match(css, /html\\[data-theme="dark"\\] #cara-ai \\.cara-ai__icon \\{ color: #f2eef7; \\}/);
 });
 
 test("semantic text and CTA pairs meet WCAG AA contrast for normal text", () => {
@@ -100,4 +102,15 @@ test("semantic text and CTA pairs meet WCAG AA contrast for normal text", () => 
   assert.ok(ratio(lightMuted, lightBg) >= 4.5, "light secondary text");
   assert.ok(ratio(darkText, darkBg) >= 4.5, "dark body text");
   assert.ok(ratio(darkMuted, darkBg) >= 4.5, "dark secondary text");
+});
+
+test("independent page shells use the shared heading and body scale", () => {
+  const css = read("css/cara-visual-refresh.css");
+  for (const shell of ["blog-article", "size-wrap", "track-wrap", "chl"]) {
+    assert.ok(css.includes(`main.${shell} h1`), shell + " needs shared H1 sizing");
+    assert.ok(css.includes(`main.${shell} h2`), shell + " needs shared H2 sizing");
+    assert.ok(css.includes(`main.${shell} p`), shell + " needs shared body sizing");
+  }
+  assert.match(css, /feed-heading h1/);
+  assert.match(css, /font-size: clamp\\(28px, 7vw, 34px\\)/);
 });
