@@ -62,7 +62,7 @@ test("Cara assistant launcher uses the minimal outline icon", () => {
 test("semantic text and CTA pairs meet WCAG AA contrast for normal text", () => {
   const css = read("css/cara-visual-refresh.css");
   const darkStart = css.indexOf('html[data-theme="dark"] {');
-  const darkEnd = css.indexOf("\\n}", darkStart);
+  const darkEnd = css.indexOf("\n}", darkStart);
   assert.ok(darkStart >= 0 && darkEnd > darkStart, "dark theme tokens must be present");
   const darkBlock = css.slice(darkStart, darkEnd);
   const value = (source, token) => {
