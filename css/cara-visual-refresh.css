@@ -1,0 +1,91 @@
+/* cara — sitewide visual refinement. Presentation only; business logic is untouched. */
+:root {
+  --cara-polish-radius: 22px;
+  --cara-polish-control: 13px;
+  --cara-polish-shadow: 0 12px 34px rgba(36,29,49,.075);
+  --cara-polish-shadow-hover: 0 18px 42px rgba(36,29,49,.12);
+}
+html { scroll-padding-top: 88px; }
+body { text-rendering: optimizeLegibility; }
+:where(button,a,input,select,textarea) { -webkit-tap-highlight-color: transparent; }
+:where(button,input,select,textarea) { font: inherit; }
+:where(button,a,input,select,textarea):focus-visible {
+  outline: 2px solid var(--cara-gold-brand,#b8975a); outline-offset: 3px;
+}
+:where(.btn,.tool,.theme-toggle,.sh__toggle,.mb-pin,.mb-close,.text-quick__btn,.sp-tab,.cara-ai__launcher) {
+  border-radius: var(--cara-polish-control);
+  transition: background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+:where(.btn,.text-quick__btn) { font-weight: 700; letter-spacing: -.01em; }
+:where(.btn,.tool,.mb-pin,.mb-close,.theme-toggle) { min-height: 44px; }
+:where(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea) {
+  border-radius: 12px; border-color: var(--cara-line,#d8d3e2);
+  transition: border-color .18s ease,box-shadow .18s ease,background-color .18s ease;
+}
+:where(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):focus {
+  border-color: var(--cara-gold-brand,#b8975a); box-shadow: 0 0 0 3px rgba(184,151,90,.16);
+}
+:where(.panel,.card,.account-card,.account-order,.cart-item,.cart-summary,.cart-empty,.quiz__card,.wk-card,.starter-card,.featured-card,.pg-img,.cara-journal__reader,.sp-card,.controls,.preview,.flt-panel) {
+  border-radius: var(--cara-polish-radius);
+}
+:where(.panel,.card,.account-card,.account-order,.cart-item,.cart-summary,.cart-empty,.quiz__card,.starter-card,.sp-card,.controls,.preview) {
+  box-shadow: var(--cara-polish-shadow);
+}
+:where(.wk-card,.starter-card,.mini-gal a,.rel a,.cara-journal__card) {
+  transition: transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  :where(.wk-card,.starter-card,.mini-gal a,.rel a,.cara-journal__card):hover {
+    transform: translateY(-3px); box-shadow: var(--cara-polish-shadow-hover);
+  }
+}
+:where(.pg,.cp,.page-head,.wrap) :where(h1,h2) { text-wrap: pretty; letter-spacing: -.025em; }
+:where(.pg,.cp,.page-head) :where(p,li) { text-wrap: pretty; }
+:where(.pg,.cp) :where(img,video) { border-radius: 16px; }
+:where(.tags span,.chipbar .tool,.cara-ai__chip) { border-radius: 999px; }
+:where(.btn):disabled,:where(button):disabled { cursor: not-allowed; transform: none; filter: saturate(.72); }
+
+/* Studio: calmer work surface, clearer tool groups, stronger canvas frame. */
+body.builder-page .wrap { isolation: isolate; }
+body.builder-page .builder > .panel,body.builder-page .builder > section.panel {
+  border: 1px solid rgba(52,59,100,.12); border-radius: 20px; box-shadow: 0 10px 30px rgba(36,29,49,.055);
+}
+body.builder-page .builder > section.panel .grid-wrap {
+  border: 1px solid rgba(52,59,100,.12); border-radius: 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+}
+body.builder-page .tools { align-items: center; border-radius: 16px; }
+body.builder-page .tools .grp { border-radius: 13px; }
+body.builder-page .tools .tool { border-radius: 11px; }
+body.builder-page .tools .tool[aria-pressed=true] {
+  box-shadow: inset 0 0 0 1px rgba(184,151,90,.62),0 3px 10px rgba(36,29,49,.08);
+}
+body.builder-page .palette-panel .swatch { border-radius: 8px; }
+body.builder-page .palette-panel .current { border-radius: 14px; }
+body.builder-page .statusbar { line-height: 1.7; }
+@media (max-width:760px) {
+  body.builder-page .wrap { padding-inline: 12px; }
+  body.builder-page .builder > section.panel .grid-wrap { border-radius: 16px; }
+  body.builder-page .tools { gap: 6px; }
+}
+html[data-theme=light] :where(.panel,.card,.account-card,.account-order,.cart-item,.cart-summary,.cart-empty,.quiz__card,.starter-card,.sp-card,.controls,.preview) {
+  border-color: rgba(52,59,100,.11);
+}
+html[data-theme=dark] :where(.panel,.card,.account-card,.account-order,.cart-item,.cart-summary,.cart-empty,.quiz__card,.starter-card,.sp-card,.controls,.preview,.flt-panel) {
+  border-color: var(--cara-line,rgba(236,233,246,.16)); box-shadow: 0 14px 36px rgba(0,0,0,.22);
+}
+html[data-theme=dark] :where(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea) {
+  color: var(--cara-text,#ece9f6); background: var(--cara-surface-2,#232135); border-color: var(--cara-line,rgba(236,233,246,.16));
+}
+html[data-theme=dark] body.builder-page .builder > .panel,html[data-theme=dark] body.builder-page .builder > section.panel {
+  border-color: rgba(217,187,133,.16); background: var(--cara-surface,#1b1a2b);
+}
+html[data-theme=dark] body.builder-page .builder > section.panel .grid-wrap {
+  border-color: rgba(217,187,133,.2); box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+}
+html[data-theme=dark] body.builder-page .tools .grp { background: var(--cara-surface-2,#232135); }
+html[data-theme=dark] body.builder-page .tools .tool[aria-pressed=true] { background: rgba(217,187,133,.14); color: #f3dfb7; }
+@media (prefers-reduced-motion:reduce) {
+  :where(.btn,.tool,.theme-toggle,.sh__toggle,.mb-pin,.mb-close,.text-quick__btn,.sp-tab,.cara-ai__launcher,.wk-card,.starter-card,.mini-gal a,.rel a,.cara-journal__card) {
+    transition: none !important; animation: none !important;
+  }
+}
