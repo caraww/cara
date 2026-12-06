@@ -133,8 +133,9 @@
         })
       );
       const mirror = $("mirror").checked;
+      /* ردیف‌های الگو در محور طول و ستون‌ها در محور عرض می‌نشینند. */
       grid = Array.from({ length: rows }, (_, row) =>
-        Array.from({ length: across }, (_, col) => visible[mirror ? col : across - 1 - col][row])
+        Array.from({ length: across }, (_, col) => visible[mirror ? across - 1 - col : col][row])
       );
       const cell = Math.max(4, Math.min(16, Math.floor(860 / rows)));
       const canvas = $("cv"), context = canvas.getContext("2d");
