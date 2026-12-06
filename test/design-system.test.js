@@ -46,7 +46,7 @@ test("visual system respects Persian typography, accessible control sizes and re
   assert.match(css, /--cara-control-height:\s*48px/);
   assert.match(css, /--cara-tap:\s*44px/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
-  assert.match(css, /font-size:\\s*max\\(12px,\\s*(?:0)?\\.875em\\)/);
+  assert.ok(css.includes("font-size: max(12px, .875em)"));
 });
 
 test("Cara assistant launcher uses the minimal outline icon", () => {
@@ -61,11 +61,16 @@ test("Cara assistant launcher uses the minimal outline icon", () => {
 
 test("semantic text and CTA pairs meet WCAG AA contrast for normal text", () => {
   const css = read("css/cara-visual-refresh.css");
-  const darkBlock = css.match(/html\\[data-theme="dark"\\]\\s*\\{([\\s\\S]*?)\\n\\}/)?.[1] || "";
+  const darkStart = css.indexOf('html[data-theme="dark"] {');
+  const darkEnd = css.indexOf("\\n}", darkStart);
+  assert.ok(darkStart >= 0 && darkEnd > darkStart, "dark theme tokens must be present");
+  const darkBlock = css.slice(darkStart, darkEnd);
   const value = (source, token) => {
-    const match = source.match(new RegExp(token + ":\\\\s*(#[0-9a-fA-F]{6})"));
-    assert.ok(match, "missing color token " + token);
-    return match[1];
+    const start = source.indexOf(token + ":");
+    assert.ok(start >= 0, "missing color token " + token);
+    const match = source.slice(start + token.length + 1).match(/#[0-9a-fA-F]{6}/);
+    assert.ok(match, "missing hex value for " + token);
+    return match[0];
   };
   const luminance = (hex) => {
     const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
@@ -81,8 +86,18 @@ test("semantic text and CTA pairs meet WCAG AA contrast for normal text", () => 
   const lightGold = value(css, "--cara-gold");
   const darkGold = value(darkBlock, "--cara-gold");
   const onGold = value(css, "--cara-on-gold");
+  const lightText = value(css, "--cara-text");
+  const lightMuted = value(css, "--cara-muted");
+  const lightBg = value(css, "--cara-bg");
+  const darkText = value(darkBlock, "--cara-text");
+  const darkMuted = value(darkBlock, "--cara-muted");
+  const darkBg = value(darkBlock, "--cara-bg");
   assert.ok(ratio(lightAccent, "#ffffff") >= 4.5, "light primary CTA text");
   assert.ok(ratio(darkAccent, "#ffffff") >= 4.5, "dark primary CTA text");
   assert.ok(ratio(lightGold, onGold) >= 4.5, "light gold CTA text");
   assert.ok(ratio(darkGold, onGold) >= 4.5, "dark gold CTA text");
+  assert.ok(ratio(lightText, lightBg) >= 4.5, "light body text");
+  assert.ok(ratio(lightMuted, lightBg) >= 4.5, "light secondary text");
+  assert.ok(ratio(darkText, darkBg) >= 4.5, "dark body text");
+  assert.ok(ratio(darkMuted, darkBg) >= 4.5, "dark secondary text");
 });
