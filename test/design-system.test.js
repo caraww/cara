@@ -1,3 +1,10 @@
+
+test("shared visual CSS parses cleanly before browsers load it", () => {
+  const { transform } = require("lightningcss");
+  const css = Buffer.from(read("css/cara-visual-refresh.css"));
+  assert.doesNotThrow(() => transform({ filename: "cara-visual-refresh.css", code: css }));
+});
+
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -25,7 +32,8 @@ test("shared visual stylesheet is linked once in the head on primary pages", () 
   const pages = [
     "index.html", "builder.html", "upload.html", "gallery.html",
     "cart.html", "checkout.html", "account.html", "faq.html",
-    "about.html", "blog/index.html",
+    "about.html", "blog/index.html", "blog/miyuki-delica.html",
+    "bracelet/خطر.html", "colors/DB0010.html", "category/beaded-bracelet.html",
   ];
   for (const page of pages) {
     const html = read(page);
