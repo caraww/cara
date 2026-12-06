@@ -155,6 +155,7 @@ html body {
 html body :where(button, input, select, textarea) { font-family: inherit; }
 :where(a, button, input, select, textarea) { -webkit-tap-highlight-color: transparent; }
 :where(p, li, dd, dt, label) { text-wrap: pretty; }
+html body small { font-size: max(12px, .8125em); line-height: 1.7; }
 
 html body .pg h1,
 html body .cp h1,
@@ -194,18 +195,21 @@ html body :where(.lead, .cp__lead, .page-lead, .pg-lead) {
   line-height: 1.9;
 }
 
-/* Compact labels are never reduced below 12px */
+/* Compact metadata has a predictable, legible scale. */
 html body :is(
-  .account-eyebrow, .account-help, .feed-note, .feed-note span,
-  .card-topline, .card-art small, .card-kicker, .card-open,
-  .scroll-hint, .wk-grid > .wk-card figcaption span:not(.wk-price):not(.price),
+  .account-eyebrow, .feed-note, .feed-note span, .card-topline, .card-art small,
+  .card-kicker, .card-open, .scroll-hint,
+  .wk-grid > .wk-card figcaption span:not(.wk-price):not(.price),
   .wk-grid > .wk-card figcaption .wk-price, .wk-grid > .wk-card figcaption .price,
-  .cart-heading > span, .cart-summary > span, .cart-summary p,
-  .checkout-payment-choice__hint, .quiz__work small, .cp__process small,
-  .pg .tags span, .pg .crumb
+  .cart-heading > span, .cart-summary > span, .checkout-payment-choice__hint,
+  .quiz__work small, .pg .tags span, .pg .crumb
 ) {
-  font-size: max(12px, .875em) !important;
+  font-size: 12px !important;
   line-height: 1.7;
+}
+html body :is(.account-help, .cart-summary p, .cp__process small) {
+  font-size: 13px !important;
+  line-height: 1.8;
 }
 html body .scroll-hint { font-size: 12px !important; }
 html body :is(.feed-note, .feed-footer, .card-open) { line-height: 1.8; }
@@ -276,7 +280,7 @@ html body :is(.tool, .theme-toggle, .sh__toggle, .mb-close) {
 }
 
 /* Form controls. Studio dimensions and range sliders keep their own geometry. */
-html body:not(.builder-page) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+html body:not(.builder-page) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]),
 html body:not(.builder-page) select,
 html body:not(.builder-page) textarea {
   min-height: var(--cara-control-height);
@@ -428,7 +432,7 @@ html[data-theme="dark"] body :is(
   color: var(--cara-text);
   border-color: var(--cara-line);
 }
-html[data-theme="dark"] body:not(.builder-page) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+html[data-theme="dark"] body:not(.builder-page) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]),
 html[data-theme="dark"] body:not(.builder-page) select,
 html[data-theme="dark"] body:not(.builder-page) textarea {
   background: var(--cara-surface-2);
