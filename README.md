@@ -46,6 +46,7 @@
   `builder-app.css`، `upload.css`، `gallery.css`، `cart.css`، `checkout` از
   `content-blocks.css`، `game.css` و …
 - `css/studio.css` پایه‌ی مشترک استودیو است؛ `css/tokens.css` متغیرهای طراحی.
+- `css/cara-visual-refresh.css` سیستم طراحی مشترک صفحات عمومی است: رنگ‌های معنایی، مقیاس فونت فارسی، فاصله‌ها، کنترل‌ها و تم روشن/تیره.
 - استایل‌های تکراری قدیمی (hero/nav/polish/fixes/recovery) در باندل صفحه‌ی
   اصلی ادغام شده‌اند؛ فایل‌های منبع هنوز برای صفحه‌های دیگر استفاده می‌شوند.
 

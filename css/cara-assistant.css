@@ -428,3 +428,42 @@ body.builder-page.mb-bar-up #cara-ai { bottom: calc(92px + env(safe-area-inset-b
 
 /* وقتی شیت پالت باز است، دستیار روی آن نیفتد */
 body:has(#palettePanel.mb-open) #cara-ai { opacity: 0; visibility: hidden; pointer-events: none; }
+
+
+/* Minimal assistant launcher — a single quiet chat symbol, no ornamental ring. */
+#cara-ai .cara-ai__launcher {
+  width: 54px;
+  height: 54px;
+  min-height: 54px;
+  padding: 0;
+  justify-content: center;
+  gap: 0;
+  border-radius: 17px;
+}
+#cara-ai .cara-ai__label { display: none; }
+#cara-ai .cara-ai__mark {
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+#cara-ai .cara-ai__mark::before,
+#cara-ai .cara-ai__mark::after { display: none; }
+#cara-ai .cara-ai__icon {
+  display: block;
+  width: 40px;
+  height: 40px;
+  color: #343b64;
+  filter: none;
+}
+html[data-theme="dark"] #cara-ai .cara-ai__icon { color: #f2eef7; }
+@media (max-width: 640px) {
+  #cara-ai { left: 12px; }
+  #cara-ai .cara-ai__launcher {
+    border-radius: 17px;
+    border-left: 1px solid #ffffff2e;
+    transform: none;
+    animation: none;
+  }
+}

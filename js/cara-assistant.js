@@ -366,22 +366,9 @@
 
   /* ---------- رابط ---------- */
   const icon = `
-    <svg class="cara-ai__icon" viewBox="0 0 72 72" fill="none" aria-hidden="true" focusable="false">
-      <circle cx="36" cy="36" r="31" fill="#fffdf9" stroke="#b8975a" stroke-opacity=".55" stroke-width="1.2"/>
-      <g class="cara-ai__beads">
-        <circle cx="36" cy="6" r="4" fill="#343b64"/>
-        <circle cx="57.2" cy="14.8" r="4" fill="#9b8fc1"/>
-        <circle cx="66" cy="36" r="4" fill="#b8975a"/>
-        <circle cx="57.2" cy="57.2" r="4" fill="#b9647a"/>
-        <circle cx="36" cy="66" r="4" fill="#343b64"/>
-        <circle cx="14.8" cy="57.2" r="4" fill="#9b8fc1"/>
-        <circle cx="6" cy="36" r="4" fill="#b8975a"/>
-        <circle cx="14.8" cy="14.8" r="4" fill="#b9647a"/>
-      </g>
-      <path d="M18 27c0-4.4 3.6-8 8-8h20c4.4 0 8 3.6 8 8v10c0 4.4-3.6 8-8 8h-9l-7 7v-7h-4c-4.4 0-8-3.6-8-8V27Z" fill="#3b2650"/>
-      <circle cx="28" cy="32" r="2.6" fill="#e9d4a8"/>
-      <circle cx="36" cy="32" r="2.6" fill="#e9d4a8"/>
-      <circle cx="44" cy="32" r="2.6" fill="#e9d4a8"/>
+    <svg class="cara-ai__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+      <path d="M20 11.4a7.4 7.4 0 0 1-7.4 7.4H8l-4 2v-4.2a7.4 7.4 0 1 1 16-5.2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8.2 11.8h.01M12 11.8h.01M15.8 11.8h.01" stroke="#b8975a" stroke-width="2.6" stroke-linecap="round"/>
     </svg>`;
   const root = document.createElement("div");
   root.id = "cara-ai";
