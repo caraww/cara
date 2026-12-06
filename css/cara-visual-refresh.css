@@ -525,3 +525,58 @@ html body .section-top h2 {
   }
   html body .feed-intro { font-size: 15px; }
 }
+
+
+/* Standalone page shells that do not use the .pg/.cp content wrappers. */
+html body main.blog-article h1,
+html body main.size-wrap h1,
+html body main.track-wrap h1,
+html body main.chl h1 {
+  font-size: var(--cara-type-h1);
+  line-height: 1.4;
+  font-weight: 850;
+  letter-spacing: -.025em;
+}
+html body main.blog-article h2,
+html body main.size-wrap h2,
+html body main.track-wrap h2,
+html body main.chl h2 {
+  font-size: var(--cara-type-h2);
+  line-height: 1.5;
+  font-weight: 800;
+}
+html body main.blog-article h3,
+html body main.size-wrap h3,
+html body main.track-wrap h3,
+html body main.chl h3 {
+  font-size: var(--cara-type-h3);
+  line-height: 1.55;
+  font-weight: 750;
+}
+html body main.blog-article p,
+html body main.size-wrap p,
+html body main.track-wrap p,
+html body main.chl p {
+  font-size: var(--cara-type-body);
+  line-height: 1.9;
+}
+html body main.blog-article :where(h2, h3),
+html body main.size-wrap :where(h2, h3),
+html body main.track-wrap :where(h2, h3),
+html body main.chl :where(h2, h3) {
+  text-wrap: balance;
+}
+@media (max-width: 760px) {
+  html body main.blog-article h1,
+  html body main.size-wrap h1,
+  html body main.track-wrap h1,
+  html body main.chl h1 { font-size: clamp(27px, 7vw, 34px); }
+  html body main.blog-article h2,
+  html body main.size-wrap h2,
+  html body main.track-wrap h2,
+  html body main.chl h2 { font-size: clamp(22px, 5.5vw, 27px); }
+  html body main.blog-article h3,
+  html body main.size-wrap h3,
+  html body main.track-wrap h3,
+  html body main.chl h3 { font-size: 19px; }
+}
