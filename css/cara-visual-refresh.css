@@ -46,8 +46,6 @@
   --cara-paper: var(--cara-bg);
   --cara-heading: var(--cara-accent);
   --cara-heading-invert: #f6f4fb;
-  --cara-surface-2: #f6f3f8;
-  --cara-surface-3: #eeeaf3;
   --cara-on-accent: #ffffff;
 
   /* Typography — Vazirmatn is the one UI and content family */
@@ -434,4 +432,96 @@ html[data-theme="dark"] body :where(.form-hint, .field-hint, .muted, .sub, .crum
     transition: none !important;
     animation: none !important;
   }
+}
+
+
+/* Page-specific type refinements — information remains readable on compact cards. */
+html body :where(
+  .account-eyebrow, .account-help, .feed-note, .feed-note span,
+  .card-topline, .card-art small, .card-kicker, .card-open,
+  .scroll-hint, .wk-grid figcaption span:not(.wk-price):not(.price),
+  .wk-grid figcaption .wk-price, .wk-grid figcaption .price,
+  .cart-heading > span, .cart-summary > span, .cart-summary p,
+  .checkout-payment-choice__hint, .quiz__work small,
+  .cp__process small, .pg .tags span, .pg .crumb
+) {
+  font-size: max(12px, 0.875em);
+  line-height: 1.7;
+}
+html body .scroll-hint { font-size: 12px; }
+html body .account-eyebrow,
+html body .card-kicker,
+html body .card-topline { font-weight: 700; }
+html body :where(.feed-note, .feed-footer, .card-open) { line-height: 1.8; }
+
+/* Headings are consistent without flattening the large homepage hero. */
+html body :where(.pg, .cp) > h1,
+html body :where(.pg, .cp) .page-title {
+  font-size: var(--cara-type-h1);
+  line-height: 1.4;
+  font-weight: 850;
+}
+html body :where(.pg, .cp) > h2,
+html body :where(.pg, .cp) .section-title {
+  font-size: var(--cara-type-h2);
+  line-height: 1.5;
+  font-weight: 800;
+}
+html body :where(.pg, .cp) > h3 {
+  font-size: var(--cara-type-h3);
+  line-height: 1.55;
+}
+
+/* Shared spacing for content blocks and section starts. */
+html body :where(.pg, .cp) > :where(.btns, .actions, .pg-grid, .cp__grid) {
+  margin-block-start: var(--cara-space-4);
+}
+html body :where(.pg, .cp) > :where(.pg-grid, .cp__grid) { gap: var(--cara-space-5); }
+html body :where(.pg, .cp) :where(.tags, .chipbar, .btns) { gap: var(--cara-space-2); }
+
+/* Card text and metadata keep a stable floor; dense product cards remain compact. */
+html body :where(.wk-card, .starter-card, .mini-gal, .rel) :where(small, .meta, .caption) {
+  font-size: 12px;
+  line-height: 1.7;
+}
+html[data-theme="dark"] body :where(.wk-card, .starter-card, .mini-gal, .rel) :where(small, .meta, .caption) {
+  color: var(--cara-muted);
+}
+html body :where(.account-eyebrow, .card-kicker, .feed-note) {
+  letter-spacing: 0;
+}
+
+/* Page backgrounds and image plates stay intentional; only UI surfaces use
+   semantic colors. This deliberately does not recolor .hx, .feed-header,
+   product cutouts, swatches, canvas pixels or generated bead previews. */
+html[data-theme="dark"] body :where(.cart-summary, .cart-empty, .account-empty,
+  .account-card, .account-design, .account-order, .checkout-payment-choice,
+  .controls, .cropper, .preview, .quiz__card, .quiz__work, .sp-card,
+  .flt-panel, .gal-tools, .faq details, .cp__faq details) {
+  background-color: var(--cara-surface);
+  color: var(--cara-text);
+  border-color: var(--cara-line);
+}
+html[data-theme="dark"] body :where(.cart-summary p, .account-help,
+  .account-mark, .checkout-payment-choice__hint, .quiz__work small) {
+  color: var(--cara-muted);
+}
+html[data-theme="dark"] body :where(.cart-item img, .cart-art, .wk-card img,
+  .starter-card img, .gal-card img, .pg-img img) {
+  background-color: var(--cara-img-plate);
+}
+
+/* Consistent vertical section rhythm while preserving each page's structure. */
+html body :where(.pg, .cp) > h2:not(:first-child) {
+  margin-block-start: clamp(36px, 4.5vw, 56px);
+}
+html body :where(.pg, .cp) > p + p { margin-block-start: var(--cara-space-3); }
+html body :where(.pg, .cp) :where(.btn, .cb, .mb-pin, .mb-color) {
+  min-height: 44px;
+}
+@media (max-width: 760px) {
+  html body :where(.pg, .cp) > h1 { font-size: clamp(27px, 7vw, 34px); }
+  html body :where(.pg, .cp) > h2 { font-size: clamp(22px, 5.5vw, 27px); }
+  html body :where(.pg, .cp) > h3 { font-size: 19px; }
+  html body :where(.pg, .cp) > :where(.pg-grid, .cp__grid) { gap: 16px; }
 }
