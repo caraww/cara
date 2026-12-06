@@ -1314,13 +1314,14 @@
     display: flex;
     flex-wrap: nowrap;
     justify-content: space-between;
-    margin: 14px 10px 0;
+    margin: 14px 0 0;
     transform: none;
     visibility: visible;
     pointer-events: auto;
     border: 1px solid var(--line, #ddd6e6);
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(27, 18, 38, .12);
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -6px 24px rgba(27, 18, 38, .08);
     transition: none;
   }
   .mb-bar .mb-color { display: none !important; }
@@ -1330,4 +1331,13 @@
 
 @media (min-width: 761px) {
   .mb-bar { display: none !important; }
+}
+
+/* دایره‌ی طلایی رنگ انتخاب‌شده نباید زیر لبه‌ی منجوق بریده شود */
+.palette .swatch,
+.sp-pal .swatch { overflow: visible; }
+.palette .swatch[aria-pressed="true"]::after,
+.sp-pal .swatch[aria-pressed="true"]::after { z-index: 3; }
+@media (max-width: 760px) {
+  .palette { gap: 12px; }
 }
