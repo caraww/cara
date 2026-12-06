@@ -78,3 +78,30 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* لینک پرش فقط برای صفحه‌خوان/کیبورد؛ در حالت عادی هیچ فضایی نمی‌گیرد. */
+.skip-link:not(:focus):not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  transform: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  position: fixed;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  transform: translateY(0);
+}

@@ -291,7 +291,9 @@ try {
   function layout() {
     const avail = wrap.clientWidth - 28 - M;
     lines = 1; perMain = h;
-    const base = clamp(Math.floor(avail / (horizontal ? perMain : w)), 6, 30);
+    /* روی گوشی خانه‌ها زیر ۱۴px با انگشت لمس نمی‌شوند؛ بوم اجازه دارد افقی اسکرول شود. */
+    const minCell = window.matchMedia("(max-width: 760px)").matches ? 14 : 6;
+    const base = clamp(Math.floor(avail / (horizontal ? perMain : w)), minCell, 30);
     cw = clamp(Math.round(base * zoom), 3, 60); ch = Math.round(cw / L.BEAD_ASPECT);
     const d = devicePixelRatio || 1;
     const W = M + (horizontal ? perMain : w) * cw + 4;

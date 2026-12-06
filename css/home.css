@@ -1724,3 +1724,100 @@ html[data-theme="dark"] .mini-gal__quote small { color: #e0c48f; }
 /* Skip layout/paint for below-the-fold swatch and gallery cards. */
 .chips li{content-visibility:auto;contain-intrinsic-size:auto 150px}
 .mini-gal>a{content-visibility:auto;contain-intrinsic-size:auto 260px}
+
+/* ===== اصلاحات چیدمان موبایل صفحه‌ی اصلی ===== */
+@media (max-width: 760px) {
+  /* فضای نفس‌کشیدن زیر بخش اسم، تا دکمه‌ی ثابت و دستیار روی ورودی نیفتند */
+  .wv-home {
+    padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .wv-card {
+    margin-bottom: 20px;
+  }
+
+  /* وقتی نوار CTA کنار بخش‌های تعاملی است، کنار می‌رود */
+  .m-cta.is-quiet {
+    transform: translateY(110%);
+    pointer-events: none;
+  }
+
+  #paths,
+  #loom,
+  #featured,
+  #samples,
+  .cara-journal,
+  .cara-weaving {
+    scroll-margin-top: 86px;
+  }
+
+  /* کارت «طرح این هفته» در یک نگاه: تصویر کنار متن، نه دو تکه‌ی پشت سر هم */
+  html body .featured-card {
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: stretch;
+    margin-top: 16px;
+  }
+
+  html body .featured-card__img {
+    grid-area: auto;
+    min-height: 0;
+    max-height: none;
+    height: 100%;
+  }
+
+  html body .featured-card__img img {
+    height: 100%;
+    min-height: 170px;
+    object-fit: cover;
+  }
+
+  html body .featured-card__body {
+    align-content: center;
+    gap: 4px;
+    padding: 14px 14px 14px 10px;
+  }
+
+  html body .featured-card__body .section-kicker {
+    font-size: 10.5px !important;
+    line-height: 1.5;
+  }
+
+  html body .featured-card__body h3 {
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  html body .featured-card__body p {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 1.75;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  html body .featured-card__row {
+    gap: 7px;
+    margin-top: 5px;
+  }
+
+  html body .featured-card__row b {
+    font-size: 13px;
+  }
+
+  html body .featured-card__row .btn {
+    min-height: 40px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 380px) {
+  html body .featured-card {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+
+  html body .featured-card__body p {
+    -webkit-line-clamp: 2;
+  }
+}

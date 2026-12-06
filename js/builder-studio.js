@@ -152,6 +152,13 @@
     '<button type="button" class="bs-zoom__fit bs-zoom__flip" data-zoom="flip" aria-pressed="true">افقی</button>';
   wrap.appendChild(zoomBox);
 
+  /* روی موبایل «نمای کامل» عملاً عرض کامل است؛ برچسب را همان می‌گذاریم. */
+  const fitBtn = zoomBox.querySelector('[data-zoom="fit"]');
+  if (fitBtn && narrow.matches) {
+    fitBtn.textContent = "عرض کامل";
+    fitBtn.setAttribute("aria-label", "تنظیم عرض کامل الگو");
+  }
+
   let fitMode = false;
 
   function setZoomTo(value) {
@@ -162,6 +169,12 @@
   let fitting = false;
 
   function fitToView() {
+    /* روی گوشی «نمای کامل» یعنی عرض کامل، نه کوچک‌کردن کل طول دستبند:
+       خانه‌های منجوق باید به اندازه‌ی لمس باشند. */
+    if (narrow.matches) {
+      setZoomTo(100);
+      return;
+    }
     const avail = wrap.clientHeight - 26;
     if (avail < 80) return;
     fitting = true;
@@ -287,8 +300,8 @@
   syncFlip();
   document.addEventListener("builder:flipped", syncFlip);
 
-  /* از همان اول کل الگو در دید تا بیشترین منجوق هم‌زمان دیده شود */
-  fitMode = true;
+  /* دسکتاپ: کل الگو در دید. موبایل: صد درصد و عرض کامل تا خانه‌ها لمس‌شدنی باشند. */
+  fitMode = !narrow.matches;
   setTimeout(fitToView, 120);
 
   updateTip();

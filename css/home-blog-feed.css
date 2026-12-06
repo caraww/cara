@@ -102,3 +102,23 @@
     padding-inline: 4px;
   }
 }
+
+/* کارت‌های دفتر کارا از بالا بریده نشوند و فاصله‌ی امن داشته باشند. */
+.cara-journal {
+  scroll-margin-top: 86px;
+}
+
+.cara-journal__rail {
+  padding-block: 10px 22px;
+}
+
+@media (max-width: 700px) {
+  .cara-journal__rail {
+    padding-block: 10px 22px;
+    padding-inline: 4px;
+  }
+
+  .cara-journal__card {
+    min-height: 360px;
+  }
+}

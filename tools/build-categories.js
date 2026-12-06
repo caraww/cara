@@ -32,7 +32,7 @@ function head({ title, desc, p, ld }) {
   <meta property="og:image" content="${SITE}/img/og-image.png?v=2">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/img/cara-favicon.png?v=2">
-  <link rel="stylesheet" href="/css/fonts.css?v=20261205-vazir">
+  <link rel="stylesheet" href="/css/fonts.css?v=20261206-mobilefix">
   <link rel="preload" href="/fonts/vazirmatn-var.woff2?v=subset1" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/studio.css?v=20261128-finishtiles">
   <link rel="stylesheet" href="/css/decor.css?v=2">
@@ -41,9 +41,9 @@ function head({ title, desc, p, ld }) {
   ${footerCSS}
   <link rel="stylesheet" href="/css/polish.css?v=20261205-vazir">
   <link rel="stylesheet" href="/css/site-nav.css?v=20261128-cache1">
-  <link rel="stylesheet" href="/css/nav-hero.css?v=20261205-vazir">
+  <link rel="stylesheet" href="/css/nav-hero.css?v=20261206-mobilefix">
   <link rel="stylesheet" href="/css/premium.css?v=20261202-cache3">
-  <link rel="stylesheet" href="/css/theme.css?v=20261203-finalpolish">
+  <link rel="stylesheet" href="/css/theme.css?v=20261205-layoutfix">
   <script src="/js/theme.js?v=20261128-cache1" defer></script>
   ${gtmSnippet()}
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -89,7 +89,7 @@ function page({ p, title, desc, h1, lead, body, faqs, related }) {
 ${footerHTML()}
 <script src="/js/nav-hero.js?v=20261128-cache1" defer></script>
 <script src="/js/analytics.js?v=20261128-cache1" defer></script>
-<script src="/js/cara-assistant-loader.js?v=20261205-chaticon" defer></script>
+<script src="/js/cara-assistant-loader.js?v=20261205-chat90" defer></script>
 </body>
 </html>`;
 }

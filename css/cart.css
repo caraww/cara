@@ -54,3 +54,22 @@ main.is-checkout-result .trust-strip{display:none}
 main.is-checkout-result #result{margin:0 0 18px}
 main.is-checkout-success .page-title{font-size:clamp(26px,5vw,40px)}
 main.is-checkout-success #result .ok{font-size:clamp(17px,2.5vw,20px);line-height:2}
+
+/* ===== موبایل: فاصله از نوار مرورگر و دستیار شناور ===== */
+@media (max-width: 760px) {
+  .cart-wrap {
+    padding-bottom: max(140px, calc(112px + env(safe-area-inset-bottom, 0px)));
+  }
+
+  .cart-summary {
+    margin-bottom: 28px;
+  }
+
+  .cart-empty {
+    margin-bottom: 56px;
+  }
+
+  .cart-item {
+    scroll-margin-bottom: 120px;
+  }
+}

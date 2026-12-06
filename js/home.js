@@ -12,17 +12,55 @@ try {
     var bar = document.getElementById("mCta"),
       hero = document.querySelector(".hx");
     if (!bar || !hero || !("IntersectionObserver" in window)) return;
+
+    var heroVisible = true;
+    var quiet = false;
+
+    function sync() {
+      var on = !heroVisible && !quiet;
+      bar.classList.toggle("on", on);
+      bar.classList.toggle("is-quiet", quiet);
+      bar.setAttribute("aria-hidden", on ? "false" : "true");
+      bar.querySelectorAll("a").forEach(function (a) {
+        a.tabIndex = on ? 0 : -1;
+      });
+    }
+
     new IntersectionObserver(
-      function (e) {
-        var on = !e[0].isIntersecting;
-        bar.classList.toggle("on", on);
-        bar.setAttribute("aria-hidden", on ? "false" : "true");
-        bar.querySelectorAll("a").forEach(function (a) {
-          a.tabIndex = on ? 0 : -1;
-        });
+      function (entries) {
+        heroVisible = entries[0].isIntersecting;
+        hero.classList.toggle("is-out", !heroVisible);
+        sync();
       },
       { threshold: 0.15 },
     ).observe(hero);
+
+    /* روی بخش‌هایی که دکمه‌ی اصلی داخلشان است، نوار ثابت کنار می‌رود
+       تا روی «برو سراغ استودیو»، فرم اسم و کارت‌های دفتر کارا نیفتد. */
+    var sections = Array.prototype.slice.call(
+      document.querySelectorAll(
+        "#paths, #loom, #featured, #samples, .cara-journal, .cara-weaving",
+      ),
+    );
+    if (sections.length) {
+      var visible = new Set();
+      var sectionObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) visible.add(entry.target);
+            else visible.delete(entry.target);
+          });
+          quiet = visible.size > 0;
+          sync();
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -56px 0px" },
+      );
+      sections.forEach(function (section) {
+        sectionObserver.observe(section);
+      });
+    }
+
+    sync();
   })();
 } catch (e) {
   console.error("home:mcta", e);

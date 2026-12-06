@@ -348,3 +348,22 @@ body.builder-page #cara-ai.cara-ai--docked .cara-ai__launcher:hover {
 @media (prefers-reduced-motion: reduce) {
   #cara-ai .cara-ai__beads { transition: none; }
 }
+
+/* روی گوشی دستیار بالاتر از نوارهای پایین و کارت‌ها می‌نشیند. */
+@media (max-width: 640px) {
+  #cara-ai {
+    bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+  }
+
+  #cara-ai .cara-ai__hint {
+    bottom: calc(154px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body:has(.m-cta.on) #cara-ai {
+    bottom: calc(150px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body:has(.m-cta.on) #cara-ai .cara-ai__hint {
+    bottom: calc(214px + env(safe-area-inset-bottom, 0px));
+  }
+}
