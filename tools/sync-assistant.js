@@ -17,7 +17,14 @@ for (const dirName of ["", "colors", "bracelet", "category", "blog"]) {
     if (dirName === "" && SKIP.has(file)) continue;
     const full = path.join(dir, file);
     let src = fs.readFileSync(full, "utf8");
-    if (src.includes("cara-assistant-loader.js")) continue;
+    if (src.includes("cara-assistant-loader.js")) {
+      src = src.replace(/cara-assistant-loader\\.js\\?v=[^"\\s]+/g, "cara-assistant-loader.js?v=20261206-minimal4");
+      if (src !== before) {
+        changed++;
+        if (!dry) fs.writeFileSync(full, src);
+      }
+      continue;
+    }
     if (!src.includes("</body>")) continue;
     const eol = src.includes("\r\n") ? "\r\n" : "\n";
     const before = src;
