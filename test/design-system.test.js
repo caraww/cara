@@ -112,5 +112,5 @@ test("independent page shells use the shared heading and body scale", () => {
     assert.ok(css.includes(`main.${shell} p`), shell + " needs shared body sizing");
   }
   assert.match(css, /feed-heading h1/);
-  assert.match(css, /font-size: clamp\\(28px, 7vw, 34px\\)/);
+  assert.ok(css.includes("font-size: clamp(28px, 7vw, 34px)"));
 });
