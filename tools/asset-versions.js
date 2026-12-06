@@ -67,7 +67,7 @@ function check(useGit) {
     const target = path.join(ROOT, asset.replace(/^\//, ""));
     if (!fs.existsSync(target)) problems.push(`${asset}: فایل وجود ندارد`);
     if (byToken.size > 1) {
-      const detail = [...byToken].map(([t, files]) => `${t} (${files.size} صفحه)`).join("، ");
+      const detail = [...byToken].map(([t, files]) => `${t} (${files.size} صفحه: ${[...files].join(", ")})`).join("، ");
       problems.push(`${asset}: چند توکن هم‌زمان در سایت — ${detail}`);
     }
     if (!useGit) continue;
