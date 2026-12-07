@@ -1273,11 +1273,18 @@ html body .hx__copy h1 {
   font-weight: 950 !important;
   font-synthesis-weight: none;
   font-kerning: none;
-  letter-spacing: .055em;
-  word-spacing: .16em;
-  line-height: 1.6;
+  letter-spacing: .015em;
+  word-spacing: .08em;
+  line-height: 1.38;
   text-rendering: geometricPrecision;
   -webkit-text-stroke: 0;
+}
+html body .hx__copy h1 .hx__line2 {
+  display: block;
+  white-space: nowrap;
+}
+html body .hx__copy h1 .hx__line2 .gilt {
+  display: inline !important;
 }
 /* طلای تیتر: ثابت، تیره و خوانا؛ انیمیشن گرادیان روشن/تیره حذف شد. */
 html body .hx__copy h1 .gilt {
@@ -1300,9 +1307,9 @@ html body .hx__copy h1 .gilt {
   color: #7a5518 !important;
   -webkit-text-stroke: 0;
   font-size: 1.04em;
-  letter-spacing: .065em;
-  word-spacing: .14em;
-  line-height: 1.5;
+  letter-spacing: 0;
+  word-spacing: .04em;
+  line-height: 1.32;
   animation: none !important;
 }
 
