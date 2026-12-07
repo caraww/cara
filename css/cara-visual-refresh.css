@@ -1340,3 +1340,26 @@ html[data-theme="dark"] body .hx__copy h1 .gilt {
   html body .hx__price { margin-top: 8px; }
   html body .hx .hx__proof { margin-top: 26px; padding-top: 12px; }
 }
+
+/* دکمه‌های تیره‌ی غیرفعال (مثل «تموم شد» در ابزار اسم) در تم روز
+   نباید متن تیره روی گرادیان تیره داشته باشند. */
+html:not([data-theme="dark"]) body :is(.btn.dark, .btn.accent, .btn.plum):disabled,
+html:not([data-theme="dark"]) body :is(.btn.dark, .btn.accent, .btn.plum)[aria-disabled="true"] {
+  background: #e2dcee !important;
+  background-image: none !important;
+  border-color: #c9c1db !important;
+  color: #3f3956 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] body :is(.btn.dark, .btn.accent, .btn.plum):disabled,
+html[data-theme="dark"] body :is(.btn.dark, .btn.accent, .btn.plum)[aria-disabled="true"] {
+  background: var(--cara-surface-3, #2a2638) !important;
+  background-image: none !important;
+  border-color: var(--cara-line, #3a3550) !important;
+  color: #c9c3d8 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
