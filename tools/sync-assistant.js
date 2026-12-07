@@ -7,7 +7,7 @@ const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
 const LOADER_VERSION = "20261207-minimal5";
-const VISUAL_VERSION = "20261207-beauty4";
+const VISUAL_VERSION = "20261207-beauty7";
 const LOADER_SRC = `/js/cara-assistant-loader.js?v=${LOADER_VERSION}`;
 const VISUAL_HREF = `/css/cara-visual-refresh.css?v=${VISUAL_VERSION}`;
 const LOADER_TAG = `<script src="${LOADER_SRC}" defer></script>`;

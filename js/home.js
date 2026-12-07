@@ -466,6 +466,11 @@ try {
       )
         .catch(() => {})
         .finally(() => {
+          const r = li.getBoundingClientRect();
+          const x = Math.max(90, Math.min(window.innerWidth - 90, r.left + r.width / 2));
+          const y = r.top > 220 ? r.top - 48 : r.bottom + 8;
+          toast.style.setProperty("--toast-x", `${x}px`);
+          toast.style.setProperty("--toast-y", `${Math.max(12, Math.min(window.innerHeight - 56, y))}px`);
           toast.textContent = `کد ${code} کپی شد`;
           toast.classList.add("on");
           clearTimeout(tt);

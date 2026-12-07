@@ -1243,3 +1243,63 @@ html body .hx__copy h1 .gilt {
   -webkit-text-stroke-color: #7d5a1a;
   filter: drop-shadow(0 2px 6px rgba(138, 100, 34, .18));
 }
+
+/* فونت تیتر: اگر بهمن روی سیستم نصب باشد از آن، وگرنه Lalezar آزاد و سنگین. */
+@font-face {
+  font-family: "Bahman";
+  src: local("Bahman"), local("Bahman Bold"), local("Bahman-Bold");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lalezar";
+  src: url("/fonts/lalezar-arabic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Lalezar";
+  src: url("/fonts/lalezar-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+2122, U+2191, U+2193, U+2212;
+}
+html body .hx__copy h1 {
+  font-family: "Bahman", "Lalezar", "Ordibehesht", "Vazir", Tahoma, sans-serif !important;
+  font-weight: 400 !important;
+  font-synthesis-weight: none;
+  letter-spacing: 0;
+  line-height: 1.38;
+  -webkit-text-stroke: .12px currentColor;
+}
+/* طلای تیتر: ثابت، تیره و خوانا؛ انیمیشن گرادیان روشن/تیره حذف شد. */
+html body .hx__copy h1 .gilt {
+  background: linear-gradient(100deg, #6f4c13 0%, #8f6722 38%, #b8873d 58%, #7a5518 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  -webkit-text-stroke: 0;
+  animation: none !important;
+  filter: drop-shadow(0 2px 5px rgba(111, 76, 19, .16));
+}
+
+/* رنگ ثابت و تیره برای عبارت طلایی؛ گرادیان روی بعضی مرورگرها کم‌رنگ دیده می‌شد. */
+html body .hx__copy h1 .gilt {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #7a5518 !important;
+  color: #7a5518 !important;
+  -webkit-text-stroke: .12px #7a5518;
+  animation: none !important;
+}
+
+html[data-theme="dark"] body .hx__copy h1 .gilt {
+  -webkit-text-fill-color: #e2c58e !important;
+  color: #e2c58e !important;
+  -webkit-text-stroke: .12px #e2c58e;
+}
