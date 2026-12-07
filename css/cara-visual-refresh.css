@@ -1318,3 +1318,23 @@ html[data-theme="dark"] body .hx__copy h1 .gilt {
   color: #e2c58e !important;
   -webkit-text-stroke: 0;
 }
+
+/* دسکتاپ: هیرو و کاروسل در اولین لود کامل دیده شوند، بدون اسکرول اولیه. */
+@media (min-width: 851px) {
+  html body .hx__in {
+    min-height: min(690px, 100svh) !important;
+    padding-top: calc(var(--nh-h) + 14px) !important;
+    padding-bottom: 26px !important;
+    gap: clamp(20px, 3.4vw, 56px) !important;
+  }
+  html body .hx__stage {
+    width: min(100%, 500px);
+    --hx-card-w: 286px;
+    --hx-card-h: 364px;
+  }
+  html body .hx__eyebrow { margin-bottom: 14px; }
+  html body .hx__copy p.hx__lead { margin: 14px 0 22px; }
+  html body .hx__btns { margin-top: 20px; }
+  html body .hx__price { margin-top: 12px; }
+  html body .hx__proof { margin-top: 4px; padding-top: 12px; }
+}

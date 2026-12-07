@@ -14,7 +14,7 @@
     link.setAttribute(marker, "1");
     document.head.appendChild(link);
   }
-  addStylesheet("/css/cara-visual-refresh.css?v=20261207-beauty15", "data-cara-visual");
+  addStylesheet("/css/cara-visual-refresh.css?v=20261207-beauty16", "data-cara-visual");
   addStylesheet(CSS, "data-cara-ai");
 
 
