@@ -1247,8 +1247,9 @@ html body .hx__copy h1 .gilt {
 /* فونت تیتر: اگر بهمن روی سیستم نصب باشد از آن، وگرنه Lalezar آزاد و سنگین. */
 @font-face {
   font-family: "Bahman";
-  src: local("Bahman"), local("Bahman Bold"), local("Bahman-Bold");
-  font-weight: 400 900;
+  src: local("Bahman"), local("Bahman Bold"), local("Bahman-Bold"), url("/fonts/bahman.woff2") format("woff2");
+  font-weight: 400 950;
+  font-style: normal;
   font-display: swap;
 }
 @font-face {
@@ -1269,11 +1270,14 @@ html body .hx__copy h1 .gilt {
 }
 html body .hx__copy h1 {
   font-family: "Bahman", "Lalezar", "Ordibehesht", "Vazir", Tahoma, sans-serif !important;
-  font-weight: 400 !important;
+  font-weight: 950 !important;
   font-synthesis-weight: none;
-  letter-spacing: 0;
-  line-height: 1.38;
-  -webkit-text-stroke: .12px currentColor;
+  font-kerning: none;
+  letter-spacing: .055em;
+  word-spacing: .16em;
+  line-height: 1.6;
+  text-rendering: geometricPrecision;
+  -webkit-text-stroke: 0;
 }
 /* طلای تیتر: ثابت، تیره و خوانا؛ انیمیشن گرادیان روشن/تیره حذف شد. */
 html body .hx__copy h1 .gilt {
@@ -1294,12 +1298,16 @@ html body .hx__copy h1 .gilt {
   background-clip: border-box !important;
   -webkit-text-fill-color: #7a5518 !important;
   color: #7a5518 !important;
-  -webkit-text-stroke: .12px #7a5518;
+  -webkit-text-stroke: 0;
+  font-size: 1.04em;
+  letter-spacing: .065em;
+  word-spacing: .14em;
+  line-height: 1.5;
   animation: none !important;
 }
 
 html[data-theme="dark"] body .hx__copy h1 .gilt {
   -webkit-text-fill-color: #e2c58e !important;
   color: #e2c58e !important;
-  -webkit-text-stroke: .12px #e2c58e;
+  -webkit-text-stroke: 0;
 }

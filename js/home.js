@@ -457,25 +457,36 @@ try {
     toast.setAttribute("role", "status");
     document.body.appendChild(toast);
     let tt;
+    const copyCode = (code) => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(code).catch(() => {});
+          return;
+        }
+      } catch {}
+      const ta = document.createElement("textarea");
+      ta.value = code;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch {}
+      ta.remove();
+    };
     chips.addEventListener("click", (e) => {
       const li = e.target.closest("li");
       if (!li) return;
       const code = li.querySelector("b").textContent;
-      Promise.resolve(
-        navigator.clipboard && navigator.clipboard.writeText(code),
-      )
-        .catch(() => {})
-        .finally(() => {
-          const r = li.getBoundingClientRect();
-          const x = Math.max(90, Math.min(window.innerWidth - 90, r.left + r.width / 2));
-          const y = r.top > 220 ? r.top - 48 : r.bottom + 8;
-          toast.style.setProperty("--toast-x", `${x}px`);
-          toast.style.setProperty("--toast-y", `${Math.max(12, Math.min(window.innerHeight - 56, y))}px`);
-          toast.textContent = `کد ${code} کپی شد`;
-          toast.classList.add("on");
-          clearTimeout(tt);
-          tt = setTimeout(() => toast.classList.remove("on"), 1600);
-        });
+      copyCode(code);
+      const r = li.getBoundingClientRect();
+      const x = Math.max(90, Math.min(window.innerWidth - 90, r.left + r.width / 2));
+      const y = r.top > 220 ? r.top - 48 : r.bottom + 8;
+      toast.style.setProperty("--toast-x", `${x}px`);
+      toast.style.setProperty("--toast-y", `${Math.max(12, Math.min(window.innerHeight - 56, y))}px`);
+      toast.textContent = `کد ${code} کپی شد`;
+      toast.classList.add("on");
+      clearTimeout(tt);
+      tt = setTimeout(() => toast.classList.remove("on"), 5000);
     });
     /* با کیبورد هم می‌شه کد رنگ رو کپی کرد */
     chips.addEventListener("keydown", (e) => {
