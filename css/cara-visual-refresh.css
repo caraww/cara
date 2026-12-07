@@ -1334,8 +1334,9 @@ html[data-theme="dark"] body .hx__copy h1 .gilt {
     --hx-card-h: 364px;
   }
   html body .hx__eyebrow { margin-bottom: 14px; }
-  html body .hx__copy p.hx__lead { margin: 14px 0 22px; }
-  html body .hx__btns { margin-top: 20px; }
-  html body .hx__price { margin-top: 12px; }
-  html body .hx__proof { margin-top: 0; padding-top: 8px; }
+  html body .hx__copy h1 { line-height: 1.22; }
+  html body .hx__copy p.hx__lead { margin: 10px 0 14px; }
+  html body .hx__btns { margin-top: 14px; }
+  html body .hx__price { margin-top: 8px; }
+  html body .hx .hx__proof { margin-top: 26px; padding-top: 12px; }
 }
