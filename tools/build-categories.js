@@ -89,7 +89,7 @@ function page({ p, title, desc, h1, lead, body, faqs, related }) {
 ${footerHTML()}
 <script src="/js/nav-hero.js?v=20261128-cache1" defer></script>
 <script src="/js/analytics.js?v=20261128-cache1" defer></script>
-<script src="/js/cara-assistant-loader.js?v=20261206-minimal4" defer></script>
+<script src="/js/cara-assistant-loader.js?v=20261207-minimal5" defer></script>
 </body>
 </html>`;
 }

@@ -744,3 +744,502 @@ html[data-theme="dark"] body .cara-journal__card :is(b, strong, h3, p, span, tim
 @media (max-width: 640px) {
   body:has(.cookie-bar) #cara-ai { display: none; }
 }
+
+
+/* ==========================================================================
+   Beauty pass (آذر ۱۴۰۵) — گرم‌تر، عمیق‌تر و تمیزتر برای صفحه‌های عمومی.
+   فقط لایهٔ ظاهری است؛ بوم استودیو، پالت و منطق بافت دست‌نخورده می‌ماند.
+   ========================================================================== */
+
+:root {
+  --cara-beauty-gold: #c9a86b;
+  --cara-beauty-gold-deep: #8a6422;
+  --cara-beauty-cream: #fdfbf7;
+  --cara-beauty-shadow: 0 18px 44px rgba(58, 42, 20, .11);
+  --cara-beauty-shadow-soft: 0 8px 24px rgba(58, 42, 20, .07);
+}
+
+/* زمینهٔ گرم و لایه‌های نوری بسیار ملایم؛ صفحه‌های داخلی هم از این فضا نفس می‌کشند. */
+html body:not(.builder-page) {
+  background-color: var(--cara-bg);
+  background-image:
+    radial-gradient(ellipse 42rem 30rem at 100% 0%, rgba(184, 151, 90, .11), transparent 70%),
+    radial-gradient(ellipse 38rem 28rem at 0% 18%, rgba(52, 59, 100, .055), transparent 72%),
+    linear-gradient(180deg, #fdfbf7 0%, #fbfafc 44%, #f7f4fa 100%);
+}
+
+/* هدر: شیشهٔ گرم‌تر، خط طلایی نازک و CTA یکدست در همهٔ صفحه‌ها. */
+html body .sh.is-solid,
+html body .sh.is-open {
+  background: linear-gradient(180deg, rgba(255, 253, 248, .98), rgba(252, 248, 241, .93));
+  box-shadow:
+    0 1px 0 rgba(184, 151, 90, .22),
+    0 12px 34px rgba(36, 29, 49, .07);
+  -webkit-backdrop-filter: blur(18px) saturate(1.22);
+  backdrop-filter: blur(18px) saturate(1.22);
+}
+html body .sh__nav a {
+  font-weight: 650;
+  letter-spacing: 0;
+}
+html body .sh__nav a[aria-current="page"] {
+  color: var(--cara-beauty-gold-deep);
+}
+html body .sh__nav a::after {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cara-beauty-gold), transparent);
+}
+html body .sh__nav a.sh__cta,
+html body .sh.is-solid .sh__nav a.sh__cta {
+  border: 1px solid rgba(122, 86, 26, .22);
+  background: linear-gradient(135deg, #e4c98f 0%, #c9a86b 48%, #b08a48 100%);
+  color: #241d31;
+  box-shadow:
+    0 8px 20px rgba(138, 100, 34, .22),
+    inset 0 1px 0 rgba(255, 255, 255, .58);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+html body .sh__nav a.sh__cta:hover,
+html body .sh.is-solid .sh__nav a.sh__cta:hover {
+  color: #241d31;
+  background: linear-gradient(135deg, #ecd7a6 0%, #d4b57b 48%, #b99350 100%);
+  box-shadow:
+    0 12px 26px rgba(138, 100, 34, .28),
+    inset 0 1px 0 rgba(255, 255, 255, .68);
+  transform: translateY(-1px);
+}
+
+/* هیرو: لایه‌های نور طلایی/یاسی، قیمت خوانا و ویژگی‌ها به شکل کارت‌های کوچک. */
+html body .hx {
+  background:
+    radial-gradient(ellipse 40rem 34rem at 82% 18%, rgba(184, 151, 90, .20), transparent 68%),
+    radial-gradient(ellipse 34rem 30rem at 12% 78%, rgba(52, 59, 100, .10), transparent 70%),
+    linear-gradient(120deg, #fffdf8 0%, #fbf7ef 48%, #f6f1f8 100%);
+}
+html body .hx__sale {
+  border: 1px solid rgba(184, 151, 90, .38);
+  background: linear-gradient(135deg, rgba(255, 250, 238, .98), rgba(244, 226, 190, .92));
+  color: #5c431a;
+  box-shadow: 0 8px 22px rgba(138, 100, 34, .12);
+}
+html body .hx__eyebrow {
+  border-color: rgba(184, 151, 90, .36);
+  background: rgba(255, 255, 255, .70);
+  color: var(--cara-gold-ink);
+  box-shadow: 0 4px 14px rgba(138, 100, 34, .07);
+}
+html body .hx__copy h1 {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .7);
+}
+html body .hx__copy h1 .gilt {
+  filter: drop-shadow(0 3px 8px rgba(184, 151, 90, .22));
+}
+html body .hx__lead {
+  color: var(--cara-muted);
+}
+html body .hx__price {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 18px 0 0;
+  padding: 8px 15px;
+  border: 1px solid rgba(184, 151, 90, .32);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .74);
+  color: var(--cara-text);
+  box-shadow: 0 6px 18px rgba(58, 42, 20, .06);
+  font-size: 14px;
+}
+html body .hx__price b {
+  color: var(--cara-beauty-gold-deep);
+  font-size: 18px;
+  font-weight: 850;
+}
+html body .hx__btn--gold {
+  border: 1px solid rgba(122, 86, 26, .20);
+  background: linear-gradient(135deg, #e4c98f 0%, #c9a86b 48%, #b08a48 100%);
+  color: #241d31;
+  box-shadow:
+    0 14px 30px rgba(138, 100, 34, .25),
+    inset 0 1px 0 rgba(255, 255, 255, .58);
+}
+html body .hx__btn--gold:hover {
+  background: linear-gradient(135deg, #ecd7a6 0%, #d4b57b 48%, #b99350 100%);
+  box-shadow:
+    0 18px 38px rgba(138, 100, 34, .31),
+    inset 0 1px 0 rgba(255, 255, 255, .68);
+}
+html body .hx__btn--ghost {
+  border-color: rgba(52, 59, 100, .20);
+  background: rgba(255, 255, 255, .72);
+  color: var(--cara-accent);
+  box-shadow: 0 8px 22px rgba(52, 59, 100, .07);
+}
+html body .hx__btn--ghost:hover {
+  border-color: rgba(184, 151, 90, .55);
+  background: #fff;
+  color: var(--cara-gold-ink);
+}
+html body .hx__stage {
+  filter: drop-shadow(0 28px 48px rgba(138, 100, 34, .10));
+}
+html body .hx__arrow {
+  border-color: rgba(184, 151, 90, .42);
+  background: rgba(255, 253, 248, .90);
+  color: var(--cara-gold-ink);
+  box-shadow: 0 8px 20px rgba(58, 42, 20, .12);
+}
+html body .hx__arrow:hover {
+  background: #fff;
+  border-color: var(--cara-beauty-gold);
+}
+html body .hx__dots button {
+  border-color: rgba(184, 151, 90, .42);
+  background: rgba(255, 255, 255, .70);
+}
+html body .hx__dots button.is-active {
+  background: var(--cara-beauty-gold);
+  border-color: var(--cara-beauty-gold);
+  box-shadow: 0 0 0 4px rgba(184, 151, 90, .16);
+}
+html body .hx .hx__proof {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 18px;
+  border-top-color: rgba(52, 59, 100, .14);
+}
+html body .hx .hx__proof span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 12px !important;
+  border: 1px solid rgba(52, 59, 100, .11) !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, .74) !important;
+  box-shadow: 0 4px 14px rgba(58, 42, 20, .045) !important;
+  color: #4c4660 !important;
+  font-size: 12.5px !important;
+  line-height: 1.55;
+}
+html body .hx .hx__proof i {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(184, 151, 90, .16);
+  color: var(--cara-beauty-gold-deep);
+  font-size: 11px;
+}
+
+/* تیتر بخش‌ها: یک نقطهٔ طلایی کوچک به‌جای نوارهای تزئینی. */
+html body main .section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cara-beauty-gold-deep);
+}
+html body main .section-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cara-beauty-gold);
+  box-shadow: 0 0 0 4px rgba(184, 151, 90, .13);
+}
+html body main :is(.sec > h2, .wv-heading h2, .cara-weaving__copy h2,
+                   .cara-journal__heading h2, .cara-payment-promo__heading h2) {
+  text-wrap: balance;
+}
+
+/* کارت‌ها: قاب گرم‌تر، سایهٔ نرم و هاور آرام. */
+html body:not(.builder-page) :is(.path, .featured-card, .mini-gal > a,
+  .wk-card, .post-card, .starter-card, .cara-journal__card, .chl-card) {
+  border-color: rgba(184, 151, 90, .24) !important;
+  box-shadow:
+    0 1px 2px rgba(36, 29, 49, .04),
+    0 16px 38px rgba(58, 42, 20, .085) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html body:not(.builder-page) :is(.path, .featured-card, .mini-gal > a,
+    .wk-card, .post-card, .starter-card, .cara-journal__card, .chl-card):hover {
+    border-color: rgba(184, 151, 90, .52) !important;
+    box-shadow:
+      0 2px 4px rgba(36, 29, 49, .05),
+      0 24px 52px rgba(58, 42, 20, .14) !important;
+  }
+}
+html body:not(.builder-page) .path {
+  background:
+    radial-gradient(ellipse 80% 70% at 100% 0%, rgba(184, 151, 90, .10), transparent 62%),
+    linear-gradient(180deg, #fff 0%, #fdfaf5 100%);
+}
+html body:not(.builder-page) .path.tint {
+  background:
+    radial-gradient(ellipse 80% 70% at 100% 0%, rgba(155, 143, 193, .14), transparent 62%),
+    linear-gradient(180deg, #f8f4fb 0%, #f2edf8 100%);
+}
+html body:not(.builder-page) .featured-card__img {
+  background:
+    radial-gradient(circle at 50% 38%, #fffdf8 0%, #f3e8d3 100%);
+}
+html body:not(.builder-page) .featured-card__body h3 {
+  color: var(--cara-heading);
+}
+html body:not(.builder-page) .featured-card__row b {
+  color: var(--cara-beauty-gold-deep);
+}
+html body:not(.builder-page) .wk-card figcaption {
+  background: linear-gradient(180deg, #fff 0%, #fcf8f1 100%);
+  border-top: 1px solid rgba(184, 151, 90, .14);
+}
+html body:not(.builder-page) .wk-card figcaption b {
+  color: var(--cara-heading);
+  font-weight: 850;
+}
+
+/* دکمه‌ها: گرادیان ملایم، درخشش کوتاه و حالت فعال تمیز. */
+html body:not(.builder-page) :is(.btn.plum, .btn.dark, .btn.accent, .cart-checkout) {
+  border-color: transparent;
+  background: linear-gradient(135deg, #3f4675 0%, #343b64 52%, #2b3156 100%);
+  color: #fff;
+  box-shadow:
+    0 1px 2px rgba(36, 29, 49, .10),
+    0 12px 26px rgba(52, 59, 100, .22);
+}
+html body:not(.builder-page) :is(.btn.plum, .btn.dark, .btn.accent, .cart-checkout):hover {
+  background: linear-gradient(135deg, #4a5286 0%, #3b4370 52%, #30375f 100%);
+  box-shadow:
+    0 2px 4px rgba(36, 29, 49, .12),
+    0 18px 34px rgba(52, 59, 100, .28);
+}
+html body:not(.builder-page) :is(.btn.gold, .btn--gold, .bf__cta) {
+  border-color: rgba(122, 86, 26, .20);
+  background: linear-gradient(135deg, #e4c98f 0%, #c9a86b 48%, #b08a48 100%);
+  color: #241d31;
+  box-shadow:
+    0 10px 24px rgba(138, 100, 34, .22),
+    inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+html body:not(.builder-page) :is(.btn.gold, .btn--gold, .bf__cta):hover {
+  background: linear-gradient(135deg, #ecd7a6 0%, #d4b57b 48%, #b99350 100%);
+  color: #241d31;
+}
+html body:not(.builder-page) :is(.btn.plum, .btn.dark, .btn.accent,
+  .btn.gold, .btn--gold, .bf__cta, .cart-checkout) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+html body:not(.builder-page) :is(.btn.plum, .btn.dark, .btn.accent,
+  .btn.gold, .btn--gold, .bf__cta, .cart-checkout)::after {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  z-index: -1;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .34) 48%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform .65s ease;
+  pointer-events: none;
+}
+html body:not(.builder-page) :is(.btn.plum, .btn.dark, .btn.accent,
+  .btn.gold, .btn--gold, .bf__cta, .cart-checkout):hover::after {
+  transform: translateX(120%);
+}
+
+/* فرم‌ها: زمینهٔ کرم، قاب نرم و فوکوس طلایی. */
+html body:not(.builder-page) :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  border-color: rgba(52, 59, 100, .16);
+  background-color: rgba(255, 253, 248, .92);
+}
+html body:not(.builder-page) :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus {
+  border-color: var(--cara-beauty-gold);
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(184, 151, 90, .14);
+}
+html body:not(.builder-page) :is(label, .field > span, .form-label) {
+  color: var(--cara-text);
+}
+
+/* بنر حراج: کاغذ گرم و قاب طلایی. */
+html body .bf__in {
+  border: 1px solid rgba(184, 151, 90, .30);
+  border-radius: var(--cara-radius-card, 22px);
+  background:
+    radial-gradient(ellipse 60% 90% at 100% 0%, rgba(184, 151, 90, .18), transparent 65%),
+    linear-gradient(135deg, #fffaf0 0%, #f8ecd4 100%);
+  box-shadow: var(--cara-beauty-shadow-soft);
+  overflow: hidden;
+}
+html body .bf__kicker {
+  color: var(--cara-beauty-gold-deep);
+}
+html body .bf__gif img {
+  filter: drop-shadow(0 16px 28px rgba(58, 42, 20, .14));
+}
+
+/* فوتر روشن: کاغذ کرم، خط طلایی و مهر اعتماد تمیزتر. */
+html:not([data-theme="dark"]) body .sf {
+  background:
+    radial-gradient(ellipse 50% 80% at 100% 0%, rgba(184, 151, 90, .14), transparent 70%),
+    linear-gradient(180deg, #fdfaf4 0%, #f5ecdf 100%);
+  border-block-start: 1px solid rgba(184, 151, 90, .42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72);
+}
+html:not([data-theme="dark"]) body .sf__title {
+  color: var(--cara-beauty-gold-deep);
+}
+html:not([data-theme="dark"]) body .sf__seal {
+  background: #fffdf8;
+  border: 1px solid rgba(184, 151, 90, .26);
+  box-shadow: 0 12px 28px rgba(58, 42, 20, .12);
+}
+html[data-theme="dark"] body .sf {
+  background:
+    radial-gradient(ellipse 50% 80% at 100% 0%, rgba(217, 187, 133, .10), transparent 70%),
+    linear-gradient(118deg, #17192e 0%, #22243b 58%, #191b31 100%);
+  border-block-start-color: rgba(217, 187, 133, .34);
+}
+html body .sf__bottom {
+  letter-spacing: 0;
+}
+
+/* حالت تیره: قاب‌ها و متن‌ها با همان گرمای طلایی ولی کنتراست بالا. */
+html[data-theme="dark"] body:not(.builder-page) {
+  background-image:
+    radial-gradient(ellipse 42rem 30rem at 100% 0%, rgba(217, 187, 133, .07), transparent 70%),
+    radial-gradient(ellipse 38rem 28rem at 0% 18%, rgba(110, 113, 168, .08), transparent 72%),
+    linear-gradient(180deg, #17151f 0%, #15131d 55%, #12101a 100%);
+}
+html[data-theme="dark"] body .hx {
+  background:
+    radial-gradient(ellipse 40rem 34rem at 82% 18%, rgba(217, 187, 133, .10), transparent 68%),
+    radial-gradient(ellipse 34rem 30rem at 12% 78%, rgba(110, 113, 168, .12), transparent 70%),
+    linear-gradient(120deg, #17151f 0%, #1b1826 48%, #15131d 100%);
+}
+html[data-theme="dark"] body .hx .hx__proof span {
+  border-color: rgba(236, 229, 245, .14) !important;
+  background: rgba(43, 39, 55, .72) !important;
+  color: #e6dfef !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .16) !important;
+}
+html[data-theme="dark"] body .hx .hx__proof i {
+  background: rgba(217, 187, 133, .16);
+  color: #e4c98f;
+}
+html[data-theme="dark"] body .hx__price {
+  border-color: rgba(217, 187, 133, .28);
+  background: rgba(43, 39, 55, .72);
+  color: #f2eef7;
+}
+html[data-theme="dark"] body .hx__price b { color: #e4c98f; }
+html[data-theme="dark"] body .hx__eyebrow {
+  border-color: rgba(217, 187, 133, .34);
+  background: rgba(43, 39, 55, .62);
+  color: #e4c98f;
+}
+html[data-theme="dark"] body .bf__in {
+  border-color: rgba(217, 187, 133, .24);
+  background:
+    radial-gradient(ellipse 60% 90% at 100% 0%, rgba(217, 187, 133, .10), transparent 65%),
+    linear-gradient(135deg, #211d2c 0%, #191622 100%);
+}
+html[data-theme="dark"] body .bf__kicker { color: #e4c98f; }
+html[data-theme="dark"] body:not(.builder-page) :is(.path, .featured-card,
+  .mini-gal > a, .wk-card, .post-card, .starter-card, .cara-journal__card, .chl-card) {
+  border-color: rgba(217, 187, 133, .18) !important;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, .18),
+    0 18px 42px rgba(0, 0, 0, .26) !important;
+}
+html[data-theme="dark"] body:not(.builder-page) .path {
+  background:
+    radial-gradient(ellipse 80% 70% at 100% 0%, rgba(217, 187, 133, .07), transparent 62%),
+    linear-gradient(180deg, #211e2b 0%, #1b1824 100%);
+}
+html[data-theme="dark"] body:not(.builder-page) .wk-card figcaption {
+  background: linear-gradient(180deg, #211e2b 0%, #1b1824 100%);
+  border-top-color: rgba(217, 187, 133, .14);
+}
+
+@media (max-width: 640px) {
+  html body .hx .hx__proof {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  html body .hx .hx__proof span {
+    min-height: 38px;
+    font-size: 12px !important;
+  }
+  html body .hx__price {
+    margin-top: 14px;
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+  html body .hx__price b { font-size: 16px; }
+  html body .sh__nav a.sh__cta,
+  html body .sh.is-solid .sh__nav a.sh__cta {
+    box-shadow: 0 6px 16px rgba(138, 100, 34, .20);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .sh__nav a.sh__cta,
+  html body .hx__btn--gold,
+  html body:not(.builder-page) :is(.btn.plum, .btn.dark, .btn.accent,
+    .btn.gold, .btn--gold, .bf__cta, .cart-checkout) {
+    transition: none;
+  }
+  html body:not(.builder-page) :is(.btn.plum, .btn.dark, .btn.accent,
+    .btn.gold, .btn--gold, .bf__cta, .cart-checkout)::after {
+    display: none;
+  }
+}
+
+/* موبایل: بافت خال‌خالی هیرو وسط‌چین و یکنواخت شود؛ نوار سفید پایین هیرو
+   دیگر روی کارت دستبند نیفتد. دسکتاپ دست‌نخورده می‌ماند. */
+@media (max-width: 850px) {
+  html[data-theme="light"] body .hx {
+    background:
+      radial-gradient(ellipse 28rem 20rem at 50% 14%, rgba(184, 151, 90, .16), transparent 72%),
+      radial-gradient(ellipse 26rem 22rem at 50% 62%, rgba(155, 143, 193, .12), transparent 72%),
+      linear-gradient(180deg, #fffdf8 0%, #fbf7ef 58%, #f7f2f8 100%);
+  }
+  html[data-theme="dark"] body .hx {
+    background:
+      radial-gradient(ellipse 28rem 20rem at 50% 14%, rgba(217, 187, 133, .09), transparent 72%),
+      radial-gradient(ellipse 26rem 22rem at 50% 62%, rgba(110, 113, 168, .12), transparent 72%),
+      linear-gradient(180deg, #17151f 0%, #1b1826 58%, #15131d 100%);
+  }
+  html body .hx::before {
+    background-position: 50% 0, 0 0;
+    background-size: 52px 52px, 13px 13px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .72) 56%, transparent 88%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .72) 56%, transparent 88%);
+  }
+}
+
+@media (max-width: 850px) {
+  /* خال‌ها پس‌زمینه‌اند، نه رقیب متن: نرم‌تر و کمی درشت‌تر. */
+  html body .hx::before {
+    background-size: 60px 60px, 15px 15px;
+    opacity: .58;
+  }
+}
+
+/* تیتر هیرو: ضخیم‌تر و محکم‌تر، بدون تغییر فونت برند. */
+html body .hx__copy h1 {
+  font-weight: 900 !important;
+  font-synthesis-weight: auto;
+  -webkit-text-stroke: .18px currentColor;
+  paint-order: stroke fill;
+}
+html body .hx__copy h1 .gilt {
+  -webkit-text-stroke-color: #7d5a1a;
+  filter: drop-shadow(0 2px 6px rgba(138, 100, 34, .18));
+}

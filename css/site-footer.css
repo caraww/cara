@@ -58,10 +58,10 @@
 .sf a {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
   min-width: 44px;
-  min-height: 44px;
+  min-height: 40px;
   color: var(--sf-muted);
   font-size: 14.5px;
   line-height: 1.8;
@@ -136,7 +136,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 2px 18px;
   width: min(1120px, 100%);
   margin: 24px auto 0;
@@ -244,4 +244,33 @@
 .cookie-bar button:hover { background: #e7cfa0; }
 @media (max-width: 760px) {
   .cookie-bar { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+}
+
+
+/* --- پالایش فوتر: ترازِ لینک‌ها، هاور نرم و آیدی اینستاگرام --- */
+.sf__col a { transition: color .18s ease, transform .18s ease; }
+.sf__col a:hover { transform: translateX(-3px); }
+.sf__contact a bdi {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: start;
+  letter-spacing: .01em;
+  font-feature-settings: "ss01" 0;
+}
+.sf__col .sf__title {
+  position: relative;
+  padding-block-end: 10px;
+}
+.sf__col .sf__title::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 0;
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(207,174,108,.9), rgba(207,174,108,0));
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf__col a:hover { transform: none; }
 }
