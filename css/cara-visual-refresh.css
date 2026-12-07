@@ -1325,7 +1325,8 @@ html[data-theme="dark"] body .hx__copy h1 .gilt {
     min-height: min(690px, 100svh) !important;
     padding-top: calc(var(--nh-h) + 14px) !important;
     padding-bottom: 26px !important;
-    gap: clamp(20px, 3.4vw, 56px) !important;
+    column-gap: clamp(20px, 3.4vw, 56px) !important;
+    row-gap: 0 !important;
   }
   html body .hx__stage {
     width: min(100%, 500px);
@@ -1336,5 +1337,5 @@ html[data-theme="dark"] body .hx__copy h1 .gilt {
   html body .hx__copy p.hx__lead { margin: 14px 0 22px; }
   html body .hx__btns { margin-top: 20px; }
   html body .hx__price { margin-top: 12px; }
-  html body .hx__proof { margin-top: 4px; padding-top: 12px; }
+  html body .hx__proof { margin-top: 0; padding-top: 8px; }
 }
