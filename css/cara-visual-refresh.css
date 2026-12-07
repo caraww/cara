@@ -164,7 +164,7 @@ html body .page-head h1 {
   font-size: var(--cara-type-h1);
   font-weight: 850;
   line-height: 1.4;
-  letter-spacing: -.025em;
+  letter-spacing: 0;
 }
 html body .pg h2,
 html body .cp h2,
@@ -174,7 +174,7 @@ html body .sec > h2 {
   font-size: var(--cara-type-h2);
   font-weight: 800;
   line-height: 1.5;
-  letter-spacing: -.02em;
+  letter-spacing: 0;
 }
 html body .pg h3,
 html body .cp h3,
@@ -496,7 +496,7 @@ html body:not(.builder-page) .page-title {
   font-size: var(--cara-type-h1);
   font-weight: 850;
   line-height: 1.4;
-  letter-spacing: -.025em;
+  letter-spacing: 0;
 }
 html body:not(.builder-page) .page-title + p {
   font-size: var(--cara-type-lead);
@@ -539,7 +539,7 @@ html body main.chl h1 {
   font-size: var(--cara-type-h1);
   line-height: 1.4;
   font-weight: 850;
-  letter-spacing: -.025em;
+  letter-spacing: 0;
 }
 html body main.blog-article h2,
 html body main.size-wrap h2,
@@ -583,4 +583,164 @@ html body main.chl :where(h2, h3) {
   html body main.size-wrap h3,
   html body main.track-wrap h3,
   html body main.chl h3 { font-size: 19px; }
+}
+
+
+/* ==========================================================================
+   Unify pass (۱۶ آذر ۱۴۰۵) — یکدست‌سازی تایپوگرافی، عرض و فاصله‌ی بخش‌ها،
+   هیرو، نوار کوکی موبایل و کارت‌های دفتر کارا.
+   فقط این بخش را ویرایش کن؛ باندل صفحه‌ی اصلی دست نخورده می‌ماند.
+   ========================================================================== */
+
+:root {
+  --cara-frame: 1240px;                       /* هم‌عرض هدر */
+  --cara-gutter-x: clamp(18px, 3vw, 36px);    /* هم‌اندازه‌ی padding هدر */
+  --cara-wrap: min(calc(var(--cara-frame) - 2 * var(--cara-gutter-x)), calc(100% - 2 * var(--cara-gutter-x)));
+  --cara-gap-section: clamp(56px, 7vw, 96px);
+  --cara-h2-size: clamp(26px, 2.9vw, 38px);
+  --cara-gold-text: #8a6422;                  /* طلایی خوانا روی زمینه‌ی روشن */
+}
+
+/* ۱) حروف فارسی چسبیده‌اند؛ فاصله‌ی منفی بین حروف اتصال‌ها را می‌شکند. */
+html body :is(h1, h2, h3, h4, .btn, .page-title) { letter-spacing: 0 !important; }
+
+/* ۲) هر صفحه‌ی داخلی: همان زمینه‌ی روشن کل سایت (بعضی صفحه‌ها سفید خالص بودند). */
+html body:not(.builder-page):not(:has(main.blog-article)) { background-color: var(--cara-bg); }
+
+/* ۳) ریتم بخش‌های صفحه‌ی اصلی: یک عرض، یک فاصله. */
+html body main > :is(section.sec, .wv-home, .cara-weaving, .cara-payment-promo, .cara-journal) {
+  box-sizing: border-box;
+  width: var(--cara-wrap);
+  max-width: none;
+  margin-block: var(--cara-gap-section) 0;
+  margin-inline: auto;
+}
+html body main > section.sec { padding-inline: 0; padding-block: 0; }
+html body main > section.hx { margin-block-start: 0; }
+
+/* ۴) یک الگوی تیتر برای همه‌ی بخش‌ها (بدون نوار تزئینی زیر تیتر). */
+html body main :is(.sec > h2, .wv-heading h2, .cara-weaving__copy h2,
+                   .cara-journal__heading h2, .cara-payment-promo__heading h2) {
+  margin: 0;
+  color: var(--cara-heading);
+  font-size: var(--cara-h2-size);
+  font-weight: 850;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+html body main :is(.sec > h2, .wv-heading h2, .cara-weaving__copy h2,
+                   .cara-journal__heading h2, .cara-payment-promo__heading h2)::after {
+  content: none !important;
+  display: none !important;
+}
+html body main .section-kicker {
+  margin: 0 0 8px;
+  color: var(--cara-gold-ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+html body main :is(.sec > .lead, .wv-heading > p, .cara-journal__heading p, .cara-weaving__copy > p) {
+  max-width: 38em;
+  margin: 10px 0 0;
+  color: var(--cara-muted);
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.95;
+}
+html body main .sec > .lead + * { margin-top: clamp(28px, 3.4vw, 44px); }
+
+/* ۵) شماره‌ی مرحله‌ها همیشه فارسی. */
+html body .steps li::before { content: counter(s, persian); }
+
+/* ۶) دفتر کارا: کارت‌ها هم‌رنگ هویت سایت (ایندیگو، طلایی، یاسی). */
+html:not([data-theme="dark"]) body .cara-journal__card--peach  { background: #efe3c9; color: #5a4420; }
+html:not([data-theme="dark"]) body .cara-journal__card--lilac  { background: #e4def0; color: #43365a; }
+html:not([data-theme="dark"]) body .cara-journal__card--sage   { background: #dbe0f0; color: #2f3961; }
+html:not([data-theme="dark"]) body .cara-journal__card--butter { background: #d9cde8; color: #402f5a; }
+
+/* ۷) هیرو: تیتر درشت‌تر، فاصله‌ی کلمه‌ی درست، عبارت طلایی واقعی، بافت منجوق. */
+html body .hx { position: relative; isolation: isolate; }
+html body .hx::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, rgba(184, 151, 90, .38) 0 2.4px, transparent 3px) 0 0 / 64px 64px,
+    radial-gradient(circle, rgba(52, 59, 100, .16) 0 3px, transparent 3.6px) 0 0 / 16px 16px;
+  -webkit-mask-image: radial-gradient(ellipse 62% 78% at 24% 48%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 62% 78% at 24% 48%, #000 0%, transparent 78%);
+}
+html body .hx__copy h1 {
+  font-size: clamp(40px, 4.3vw, 62px);
+  line-height: 1.3;
+  word-spacing: .16em;
+  max-width: none;
+  text-wrap: pretty;
+}
+/* عبارت طلایی: در باندل با !important تخت و کم‌رنگ شده بود؛ گرادیان عمیق‌تر و خواناتر. */
+html body .hx__copy h1 .gilt {
+  display: block;
+  background: linear-gradient(96deg, #7d5a1c 0%, #b8903f 38%, #d4ae5e 62%, #8a6422 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+html body .hx__lead { font-size: clamp(16px, 1.45vw, 19px); }
+html body .hx__btn { min-height: 56px; padding-inline: 28px; font-size: 16px; }
+html body .hx__btn--gold { box-shadow: 0 14px 34px rgba(138, 100, 34, .28); }
+html body .hx__stage { --hx-card-w: 330px; --hx-card-h: 420px; }
+html body .hx__card { box-shadow: 0 30px 70px rgba(36, 29, 49, .20), 0 0 0 1px rgba(184, 151, 90, .45); }
+html body .hx__proof { gap: 10px 22px; padding-top: 18px; }
+html body .hx__proof span { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; font-size: 13px; }
+
+/* ۸) نوار کوکی موبایل: کوتاه و یک‌ردیفه، تا صفحه‌ی کوچک را نگیرد. */
+@media (max-width: 640px) {
+  html body .cookie-bar {
+    inset-inline: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 14px;
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+  html body .cookie-bar p { flex: 1 1 auto; margin: 0; }
+  html body .cookie-bar button { min-height: 40px; padding: 0 14px; font-size: 13px; white-space: nowrap; }
+  html body:has(.cookie-bar) #cara-ai { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  html body:has(.cookie-bar) #cara-ai .cara-ai__hint { bottom: calc(100% + 10px); }
+}
+
+/* ۹) هم‌ترازی دقیق لبه‌ی بخش‌ها با هدر و هیرو. */
+html body main > :is(.cara-weaving, .wv-home) { padding-inline: 0 !important; }
+html body main > .cara-payment-promo {
+  width: var(--cara-wrap) !important;
+  margin-inline: auto !important;
+  margin-block-start: var(--cara-gap-section) !important;
+}
+html body main .cara-journal__heading { margin-inline: 0 !important; padding-inline: 0 !important; }
+html body main .wv-heading { max-width: none; margin-inline: 0; }
+
+/* ۱۰) «از صفر بکش» و «از عکس بساز» دو راه جدا هستند، نه دو مرحله؛ شماره‌ی بزرگ حذف شد. */
+html body .path::before { content: none !important; }
+
+/* ۱۱) کارت طرح این هفته: عکس بریده نشود. */
+html body .featured-card__img img { object-fit: contain; padding: clamp(14px, 2.4vw, 28px); box-sizing: border-box; }
+
+/* ۱۲) نوار زیر تیتر صفحه‌های داخلی هم حذف شد تا با صفحه‌ی اصلی یکدست باشد. */
+html body :is(h1.page-title, .page-title)::after { content: none !important; display: none !important; }
+
+/* حالت تیره — کارت‌های دفتر کارا باید متن روشن و پس‌زمینهٔ هم‌خانوادهٔ سایت داشته باشند. */
+html[data-theme="dark"] body .cara-journal__card--peach  { background: #3a2f22 !important; color: #f4e4c6; }
+html[data-theme="dark"] body .cara-journal__card--lilac  { background: #302a44 !important; color: #e9e2f7; }
+html[data-theme="dark"] body .cara-journal__card--sage   { background: #263247 !important; color: #dce8f7; }
+html[data-theme="dark"] body .cara-journal__card--butter { background: #352c46 !important; color: #eee3fa; }
+html[data-theme="dark"] body .cara-journal__card :is(b, strong, h3, p, span, time, small) { color: inherit; }
+
+/* روی موبایل تا وقتی نوار کوکی باز است، حباب دستیار روی محتوا نیفتد. */
+@media (max-width: 640px) {
+  body:has(.cookie-bar) #cara-ai { display: none; }
 }

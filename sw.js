@@ -1,4 +1,4 @@
-const CACHE_NAME = "cara-pwa-v29";
+const CACHE_NAME = "cara-pwa-v31";
 const CORE_ASSETS = [
   "/",
   "/offline.html",
