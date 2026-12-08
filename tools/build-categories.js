@@ -44,7 +44,7 @@ function head({ title, desc, p, ld }) {
   <link rel="stylesheet" href="/css/nav-hero.css?v=20261207-hero-cards3">
   <link rel="stylesheet" href="/css/premium.css?v=20261208-fastnav1">
   <link rel="stylesheet" href="/css/theme.css?v=20261207-audit1">
-  <script src="/js/theme.js?v=20261207-audit1" defer></script>
+  <script src="/js/theme.js?v=20261208-visual1" defer></script>
   ${gtmSnippet()}
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>

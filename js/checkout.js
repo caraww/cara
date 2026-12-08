@@ -120,11 +120,14 @@ try {
   document.querySelectorAll(".sf__seal img").forEach((img) => {
     const box = img.closest(".sf__seal");
     const drop = () => { const link = img.closest("a"); if (link) link.remove(); };
-    const show = () => { if (box) box.hidden = false; };
+    const show = () => {
+      if (!box) return;
+      box.hidden = false;
+      box.removeAttribute("data-pending");
+    };
     if (img.complete) return img.naturalWidth ? show() : drop();
     img.addEventListener("load", show, { once: true });
     img.addEventListener("error", drop, { once: true });
-    setTimeout(() => { if (!img.naturalWidth) drop(); }, 2500);
   });
 } catch (e) { console.error("checkout:seal", e); }
 

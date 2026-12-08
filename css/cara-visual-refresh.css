@@ -1363,3 +1363,25 @@ html[data-theme="dark"] body :is(.btn.dark, .btn.accent, .btn.plum)[aria-disable
   filter: none !important;
   box-shadow: none !important;
 }
+
+/* گالری موبایل: دو ستون واقعی. قاعده‌ی ۵۶۰px در باندل قدیمی با یک
+   قاعده‌ی دیرتر خنثی می‌شد و کارت‌ها تمام‌عرض می‌شدند. */
+@media (max-width: 560px) {
+  html body #wkGrid.wk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  html body #wkGrid .wk-card figcaption {
+    padding: 10px 10px 13px;
+    line-height: 1.65;
+  }
+  html body #wkGrid .wk-card figcaption b { font-size: 13.5px; }
+  html body #wkGrid .wk-card figcaption span:not(.wk-price):not(.price) {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 11.5px;
+    line-height: 1.7;
+  }
+}

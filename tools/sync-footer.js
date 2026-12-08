@@ -27,9 +27,12 @@ for (const dirName of DIRS) {
     } else {
       html = html.replace(/<\/body>/i, `${footerHTML()}\n</body>`);
     }
-    if (!html.includes("/css/site-footer.css")) {
-      html = html.replace(/<\/head>/i, `  ${footerCSS}\n</head>`);
-    }
+    const footerLink = /<link[^>]*\/css\/site-footer\.css[^>]*>/i;
+    const visualLink = /<link[^>]*cara-visual-refresh\.css[^>]*>/i;
+    html = html.replace(footerLink, "");
+    html = visualLink.test(html)
+      ? html.replace(visualLink, `${footerCSS}\n  $&`)
+      : html.replace(/<\/head>/i, `  ${footerCSS}\n</head>`);
     if (html !== before) {
       changed++;
       if (!dry) fs.writeFileSync(full, html);
