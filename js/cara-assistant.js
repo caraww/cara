@@ -397,7 +397,7 @@
         <button class="cara-ai__send" type="button" aria-label="ارسال پیام" disabled>
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.6 18-3.9-7.5L3 9.6 21 3Z"/></svg>
         </button>
-        <span class="cara-ai__note">پاسخ‌های آزاد با هوش مصنوعی Cloudflare؛ اطلاعات حساس (شماره، آدرس، کارت) نفرست.</span>
+        <span class="cara-ai__note">پاسخ‌های آزاد با هوش مصنوعی GLM؛ اطلاعات حساس (شماره، آدرس، کارت) نفرست.</span>
       </div>
     </section>`;
   document.body.appendChild(root);

@@ -4,7 +4,7 @@
   window.__caraAssistantLoading = true;
 
   const CSS = "/css/cara-assistant.css?v=20261206-system2";
-  const JS = "/js/cara-assistant.js?v=20261206-system2";
+  const JS = "/js/cara-assistant.js?v=20261209-glm1";
 
   function addStylesheet(href, marker) {
     if (document.querySelector(`link[${marker}]`)) return;

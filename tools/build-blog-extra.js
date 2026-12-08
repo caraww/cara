@@ -107,7 +107,7 @@ function article({ slug, title, desc, h1, kicker, date, body, faqs }) {
 </main>
 ${footerHTML()}
 <script src="/js/analytics.js?v=20261128-cache1" defer></script>
-<script src="/js/cara-assistant-loader.js?v=20261207-minimal5" defer></script>
+<script src="/js/cara-assistant-loader.js?v=20261209-glm1" defer></script>
 </body>
 </html>`;
 }

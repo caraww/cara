@@ -948,7 +948,7 @@ html body :is(.path, .wk-card, .wk-grid > *, .mini-gal > a, .featured-card, .pos
 }
 
 /* فوکوس کیبورد: حلقه‌ی نرم به‌جای فقط outline */
-html body :is(.wk-card, .mini-gal > a, .post-card, .cara-journal__card, .starter-card, .chl-card, .path):focus-within,
+html body :is(.wk-card, .mini-gal > a, .post-card, .cara-journal__card, .starter-card, .chl-card, .path):has(:focus-visible),
 html body :is(.wk-card, .mini-gal > a, .post-card, .cara-journal__card, .starter-card):focus-visible {
   box-shadow: var(--cc-shadow-hover), var(--cc-ring) !important;
   border-color: var(--cc-border-hover) !important;
@@ -968,13 +968,13 @@ html body .wk-card figcaption b { font-size: 15.5px; letter-spacing: 0; }
 
 /* قواعد #wkGrid در gallery.css مشخص‌ترند؛ همان سطح کارت را اینجا هم اعمال می‌کنیم. */
 html body main.wrap #wkGrid > .wk-card,
-html body main.wrap #wkGrid > .wk-card:focus-within {
+html body main.wrap #wkGrid > .wk-card:has(:focus-visible) {
   border-radius: var(--cc-radius) !important;
   border: 1px solid var(--cc-border) !important;
   outline: 0 !important;
   box-shadow: var(--cc-shadow) !important;
 }
-html body main.wrap #wkGrid > .wk-card:focus-within {
+html body main.wrap #wkGrid > .wk-card:has(:focus-visible) {
   border-color: var(--cc-border-hover) !important;
   box-shadow: var(--cc-shadow-hover), var(--cc-ring) !important;
 }
@@ -988,7 +988,7 @@ html body main.wrap #wkGrid > .wk-card:focus-within {
 }
 @media (max-width: 640px) {
   html body main.wrap #wkGrid > .wk-card,
-  html body main.wrap #wkGrid > .wk-card:focus-within {
+  html body main.wrap #wkGrid > .wk-card:has(:focus-visible) {
     border-radius: var(--cc-radius-sm) !important;
   }
 }
