@@ -1158,3 +1158,23 @@ html.dark .hx__sale, :root[data-theme="dark"] .hx__sale { color: #ffd7dd; backgr
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;
 }
+
+/* Slow networks: show a slim progress line while the next page is loading. */
+html.is-navigating::before {
+  content: "";
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 100000;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #b8975a, #9b8fc1, #b8975a);
+  background-size: 200% 100%;
+  animation: cara-nav-progress 1.1s linear infinite;
+}
+@keyframes cara-nav-progress {
+  to { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.is-navigating::before { animation: none; background: #b8975a; }
+}

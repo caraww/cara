@@ -482,6 +482,41 @@ body:has(.builder) .wrap { max-width: 1400px; }
   border-radius: clamp(16px, 2vw, 24px);
   box-shadow: 0 12px 30px rgba(32, 23, 45, .10);
 }
+.cara-payment-promo__banner-link {
+  display: block;
+  color: inherit;
+  border-radius: clamp(16px, 2vw, 24px);
+  text-align: center;
+  direction: rtl;
+}
+.cara-payment-promo__banner-link:focus-visible {
+  outline: 3px solid rgba(198, 161, 95, .9);
+  outline-offset: 5px;
+}
+.cara-payment-promo__banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--cp-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--cp-ink);
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: var(--cp-shadow-sm);
+}
+.cara-payment-promo__banner-link:hover .cara-payment-promo__banner-cta {
+  border-color: rgba(8, 123, 156, .45);
+  color: #07566c;
+}
+html[data-theme="dark"] .cara-payment-promo__banner-cta {
+  background: #211b2f;
+  border-color: rgba(236, 233, 246, .2);
+  color: #f1ecf9;
+}
 
 /* ---------- Gallery ---------- */
 .gal-tools {

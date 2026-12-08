@@ -39,10 +39,10 @@ function head({ title, desc, p, ld }) {
   <link rel="stylesheet" href="/css/accessibility.css">
   <link rel="stylesheet" href="/css/content-pages.css?v=20261128-cache1">
   ${footerCSS}
-  <link rel="stylesheet" href="/css/polish.css?v=20261205-vazir">
+  <link rel="stylesheet" href="/css/polish.css?v=20261208-fastnav1">
   <link rel="stylesheet" href="/css/site-nav.css?v=20261128-cache1">
   <link rel="stylesheet" href="/css/nav-hero.css?v=20261207-hero-cards3">
-  <link rel="stylesheet" href="/css/premium.css?v=20261207-audit1">
+  <link rel="stylesheet" href="/css/premium.css?v=20261208-fastnav1">
   <link rel="stylesheet" href="/css/theme.css?v=20261207-audit1">
   <script src="/js/theme.js?v=20261207-audit1" defer></script>
   ${gtmSnippet()}

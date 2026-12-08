@@ -1,6 +1,10 @@
-const CACHE_NAME = "cara-pwa-v52";
+const CACHE_NAME = "cara-pwa-v53";
 const CORE_ASSETS = [
   "/",
+  "/gallery.html",
+  "/cart.html",
+  "/checkout.html",
+  "/faq.html",
   "/offline.html",
   "/manifest.webmanifest",
   "/img/cara-favicon.png",
@@ -72,22 +76,15 @@ self.addEventListener("fetch", (event) => {
           return (await cache.match("/")) || (await cache.match("/offline.html"));
         }
       }
-      /* Return a cached page instead of a white screen when the Iranian
-         network stalls for more than four seconds. */
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 4000);
-      try {
-        const response = await fetch(request, { signal: controller.signal });
-        if (response && response.ok) {
-          cache.put(request, response.clone());
-          return response;
-        }
-        return cached;
-      } catch {
-        return cached;
-      } finally {
-        clearTimeout(timer);
-      }
+      /* Serve the cached page immediately and refresh it in the background.
+         Waiting even four seconds for the network made every navigation feel
+         broken on slow mobile connections. */
+      const refresh = fetch(request).then((response) => {
+        if (response && response.ok) cache.put(request, response.clone());
+        return response;
+      }).catch(() => null);
+      event.waitUntil(refresh);
+      return cached;
     })());
     return;
   }

@@ -57,7 +57,7 @@ try {
         <button type="button" class="wk-open" aria-label="${esc(w.title)}"></button>
         <button class="wk-fav" aria-label="علاقه‌مندی" aria-pressed="${favs.has(w.id)}">♥</button>
         <button type="button" class="wk-share" aria-label="اشتراک‌گذاری ${esc(w.title)}">${SHARE_SVG}</button>
-        <img src="${esc(w.thumb)}"${srcset ? ` srcset="${srcset}" sizes="(max-width:560px) 44vw, (max-width:900px) 30vw, 280px"` : ""} data-fb="${esc(w.src)}" alt="دستبند منجوقی ${esc(w.title)}"${w.w ? ` width="${w.w}" height="${w.h}"` : ""} loading="${i < 2 ? "eager" : "lazy"}"${i < 2 ? ' fetchpriority="high" class="in"' : ' decoding="async"'}>
+        <img src="${esc(w.thumb)}"${srcset ? ` srcset="${srcset}" sizes="(max-width:560px) 44vw, 240px"` : ""} data-fb="${esc(w.src)}" alt="دستبند منجوقی ${esc(w.title)}"${w.w ? ` width="${w.w}" height="${w.h}"` : ""} loading="${i < 8 ? "eager" : "lazy"}"${i < 8 ? ' class="in"' : ' decoding="async"'}${i < 4 ? ' fetchpriority="high"' : ""}>
         <figcaption><b>${esc(w.title)}</b>${w.note ? `<span>${esc(w.note)}</span>` : ""}</figcaption></figure>`;
     }).join("");
     grid.querySelectorAll("img").forEach((im) => { if (im.complete) im.classList.add("in"); });
