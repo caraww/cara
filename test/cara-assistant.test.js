@@ -94,8 +94,33 @@ test("assistant route calls Workers AI with generated prices and returns a reply
   assert.equal(body.reply, "این دستبند تست رو ببین.");
   assert.equal(seen.model, ASSISTANT_MODEL);
   assert.equal(seen.options.prompt, undefined, "prompt and messages together fail the model oneOf schema");
+  assert.equal(seen.options.chat_template_kwargs.enable_thinking, false, "GLM should answer without spending the budget on hidden thinking");
   assert.match(seen.options.messages[0].content, /۱۲۳٬۰۰۰ تومان/);
   assert.match(seen.options.messages[0].content, /گالری دستبندها/);
+});
+
+test("assistant falls back to Llama if GLM returns no visible text", async () => {
+  const { handleAssistantRequest, ASSISTANT_MODEL } = await import("../lib/assistant.mjs");
+  const models = [];
+  const request = new Request("https://caraw.ir/api/assistant", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Origin: "https://caraw.ir" },
+    body: JSON.stringify({ message: "یه دستبند برای هدیه معرفی کن" }),
+  });
+  const env = {
+    BASE_URL: "https://caraw.ir",
+    AI: { run: async (model) => { models.push(model); return model === ASSISTANT_MODEL ? {} : { response: "پاسخ جایگزین" }; } },
+  };
+  const response = await handleAssistantRequest(request, env, new URL(request.url), {
+    rateLimit: async () => true,
+    clientIp: () => "127.0.0.1",
+    pricedWorks: async () => ({ list: [], prices: {} }),
+  });
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.reply, "پاسخ جایگزین");
+  assert.notEqual(body.model, ASSISTANT_MODEL);
+  assert.deepEqual(models, [ASSISTANT_MODEL, ASSISTANT_MODEL, body.model]);
 });
 
 test("assistant route rejects phone/email before calling the model", async () => {
