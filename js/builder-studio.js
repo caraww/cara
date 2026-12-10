@@ -62,7 +62,7 @@
   tip.appendChild(cta);
   const ctaNext = document.getElementById("next");
   const ctaAdd = document.getElementById("addDesignToCart");
-  const wide = window.matchMedia("(min-width: 1280px)");
+  const wide = window.matchMedia("(min-width: 1100px)");
   const placeCta = () => {
     [ctaNext, ctaAdd].forEach((el) => {
       if (!el) return;

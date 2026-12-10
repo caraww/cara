@@ -1,7 +1,7 @@
 /* چیدمان اپ‌مانند بیلدر روی لپ‌تاپ و تبلت: فقط بوم، ابزارها و یک دکمه‌ی رنگ.
    ستون پیش‌نمایش و پالت همیشه‌باز کنار می‌روند تا بیشترین منجوق هم‌زمان دیده شود. */
 
-@media (min-width: 761px) and (max-width: 1279px) {
+@media (min-width: 761px) {
   html:has(.builder-page),
   body.builder-page {
     height: 100%;
@@ -50,7 +50,7 @@
     overflow: visible;
   }
 
-  .builder > section.panel > .head { order: 0; flex: none; }
+  .builder > section.panel > .head { order: 0; flex: none; min-height: 86.390625px; }
   .builder > section.panel > .head .page-title { font-size: clamp(17px, 1.6vw, 21px); margin: 0; }
   .builder > section.panel > .head .sub { display: none; }
 
@@ -719,10 +719,4 @@ body.builder-page #grid {
   body.builder-page .bs-zoom .bs-zoom__fit {
     font-size: 12px !important;
   }
-}
-
-/* تبلت: نوار قیمت/سفارش پایین دیده شود؛ در چیدمان اپ پنهان نشود. */
-@media (min-width: 761px) and (max-width: 1279px) {
-  .mb-bar { display: flex !important; }
-  body.builder-page .cookie-bar { bottom: calc(340px + env(safe-area-inset-bottom, 0px)); }
 }
