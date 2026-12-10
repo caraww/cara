@@ -1341,3 +1341,81 @@
 @media (max-width: 760px) {
   .palette { gap: 12px; }
 }
+
+/* ===== برچسب‌های ابعاد و قیمت زنده‌ی دسکتاپ ===== */
+.dims label {
+  align-items: center;
+  text-align: center;
+}
+.dims label > span {
+  display: block;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.dims-x {
+  align-self: flex-end;
+  padding-bottom: 14px;
+  color: var(--muted, #6c6478);
+  font-weight: 600;
+}
+.head-price {
+  display: none;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 132px;
+  padding: 7px 12px 8px;
+  border: 1px solid rgba(184, 151, 90, 0.45);
+  border-radius: 14px;
+  background: linear-gradient(120deg, rgba(184, 151, 90, 0.14), rgba(184, 151, 90, 0.04));
+  line-height: 1.45;
+}
+.head-price span {
+  color: var(--muted, #6c6478);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.head-price strong {
+  color: #7d5f26;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (min-width: 761px) {
+  .head-price { display: flex; }
+}
+@media (max-width: 760px) {
+  .dims-x { align-self: center; padding-bottom: 0; }
+}
+/* ===== نوار سفارش/قیمت روی موبایل همیشه پایین صفحه بماند ===== */
+@media (max-width: 760px) {
+  .mb-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 50;
+    margin: 0;
+    border-radius: 0;
+  }
+  body:has(.builder) .wrap {
+    padding-bottom: calc(var(--bs-mb, 96px) + 12px) !important;
+  }
+  body.builder-page .builder > aside:first-child {
+    bottom: calc(var(--bs-mb, 96px) + 4px);
+  }
+}
+
+/* نوار ابزار دسکتاپ/تبلت باید داخل کادر بشکند، نه اینکه از چپ بیرون بزند */
+@media (min-width: 761px) {
+  .tools-rail {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+}
+
+html[data-theme="dark"] .head-price {
+  background: linear-gradient(120deg, rgba(184, 151, 90, 0.18), rgba(184, 151, 90, 0.05));
+  border-color: rgba(217, 187, 133, 0.45);
+}
+html[data-theme="dark"] .head-price span { color: #c9c1d8; }
+html[data-theme="dark"] .head-price strong { color: #e7cfa0; }

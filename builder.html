@@ -83,8 +83,8 @@
       }
     </script>
     <link rel="stylesheet" href="css/decor.css" />
-    <link rel="stylesheet" href="css/builder.css?v=20261207-orderbar3" />
-    <link rel="stylesheet" href="css/builder-studio.css?v=20261207-labels3" />
+    <link rel="stylesheet" href="css/builder.css?v=20261210-builderfix4" />
+    <link rel="stylesheet" href="css/builder-studio.css?v=20261210-builderfix4" />
     <link rel="stylesheet" href="css/pattern-extras.css?v=2" />
     <link rel="stylesheet" href="/css/content-blocks.css?v=20261207-paytrust2" />
     <link rel="stylesheet" href="/css/accessibility.css?v=20261209-mainframe1" />
@@ -94,7 +94,7 @@
     <link rel="stylesheet" href="/css/polish.css?v=20261208-fastnav1" />
     <link rel="stylesheet" href="/css/nav-hero.css?v=20261207-hero-cards3" />
     <link rel="stylesheet" href="/css/premium.css?v=20261208-fastnav1">
-<link rel="stylesheet" href="/css/theme.css?v=20261209-goldframe1"><link rel="stylesheet" href="css/builder-app.css?v=20261206-chatfix3"><script src="/js/theme.js?v=20261208-visual1" defer></script>
+<link rel="stylesheet" href="/css/theme.css?v=20261209-goldframe1"><link rel="stylesheet" href="css/builder-app.css?v=20261210-builderfix4"><script src="/js/theme.js?v=20261208-visual1" defer></script>
 <script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({"gtm.start":new Date().getTime(),event:"gtm.js"});setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=GTM-P54M67FG";document.head.appendChild(s);},8000);</script>
 <link rel="preload" href="/fonts/vazirmatn-var.woff2?v=subset1" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site-footer.css?v=20261208-visual1">
@@ -289,18 +289,13 @@
                 هر خانه نماینده‌ی یک منجوقه؛ برای پاک‌کردن، ابزار پاک‌کن رو انتخاب کن یا روی منجوق بکش.
               </p>
             </div>
-            <div class="dims">
-              <label
-                >عرض
-                <input
-                  id="w"
-                  type="number"
-                  min="1"
-                  max="40"
-                  value="15" /></label
-              >×<label
-                >طول <input id="h" type="number" min="1" max="200" value="80"
-              /></label>
+            <div class="dims" role="group" aria-label="ابعاد دستبند">
+              <label for="w"><span>عرض</span><input id="w" type="number" min="1" max="40" value="15" /></label>
+              <span class="dims-x" aria-hidden="true">×</span>
+              <label for="h"><span>طول</span><input id="h" type="number" min="1" max="200" value="80" /></label>
+            </div>
+            <div class="head-price" aria-live="polite">
+              <span>قیمت تقریبی</span><strong id="livePrice">در حال محاسبه…</strong>
             </div>
           </div>
           <p id="warn" class="warn" role="alert" hidden>
@@ -581,7 +576,7 @@
             <span>ابعاد</span><strong id="dimText"></strong>
           </div>
           <div class="stat" id="priceRow">
-            <span>قیمت تقریبی</span><strong id="priceText">—</strong>
+            <span>قیمت تقریبی</span><strong id="priceText">در حال محاسبه…</strong>
           </div>
           <p
             class="sr-narration"
@@ -1078,9 +1073,9 @@
         setTimeout(show, 0);
       })();
     </script>
-    <script src="js/builder.js?v=20261207-textfix3"></script>
+    <script src="js/builder.js?v=20261210-builderfix4"></script>
     <script src="js/builder-extras.js?v=1"></script>
-    <script src="js/builder-studio.js?v=20261206-mobilefix"></script>
+    <script src="js/builder-studio.js?v=20261210-builderfix4"></script>
     <script src="js/decor.js?v=20261207-textfix5" defer></script>
     <script src="/js/pwa.js?v=20261208-fastnav2" defer></script>
     <script src="/js/nav-hero.js?v=20261128-cache1" defer></script>

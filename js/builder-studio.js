@@ -234,9 +234,7 @@
   fsBtn.type = "button";
   fsBtn.className = "bs-fs-btn";
   fsBtn.innerHTML = '<span aria-hidden="true">⤢</span> تمام‌صفحه';
-  const head = section.querySelector(".head");
-  if (head) head.appendChild(fsBtn);
-  else section.appendChild(fsBtn);
+  wrap.appendChild(fsBtn);
 
   const setFullscreen = (on) => {
     document.body.classList.toggle("bs-fs", on);
