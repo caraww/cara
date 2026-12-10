@@ -573,7 +573,7 @@ try {
   /* خلاصه و ذخیره */
   function syncCartCtas(total) {
     const off = !total;
-    ["addDesignToCart", "mbNext"].forEach((id) => {
+    ["addDesignToCart", "mbNext", "summaryAdd"].forEach((id) => {
       const el = $(id);
       if (!el) return;
       el.classList.toggle("is-disabled", off);
@@ -602,7 +602,7 @@ try {
     document.dispatchEvent(new CustomEvent("studio:change"));
   }
   addEventListener("pagehide", () => C.savePattern(w, h, data));
-  ["next", "addDesignToCart", "mbNext"].forEach((id) => {
+  ["next", "addDesignToCart", "mbNext", "summaryAdd"].forEach((id) => {
     const el = $(id);
     if (!el) return;
     el.addEventListener("click", (e) => {

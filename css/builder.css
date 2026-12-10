@@ -1404,14 +1404,29 @@
   }
 }
 
-/* نوار ابزار دسکتاپ/تبلت باید داخل کادر بشکند، نه اینکه از چپ بیرون بزند */
-@media (min-width: 761px) {
-  .tools-rail {
-    flex: 1 1 100%;
+/* دسکتاپ: همه‌ی ابزارها در دو ردیف فشرده، بدون هدر اضافه؛ بوم بزرگ‌تر می‌شود */
+@media (min-width: 1280px) {
+  .builder .tools {
+    display: flex;
     flex-wrap: wrap;
-    width: 100%;
+    align-items: flex-start;
+    gap: 4px;
   }
+  .builder .tools-rail { display: contents; }
+  .builder .tools .grp { display: contents; }
+  .builder .tools .grp + .grp { border: 0; padding: 0; }
+  .builder .tools .tool {
+    width: 46px;
+    min-width: 46px;
+    padding: 6px 2px;
+    font-size: 10px;
+  }
+  .builder .tools .grow,
+  .builder .tools #saved { display: none; }
+  .builder .summary-cta { display: block; }
 }
+.summary-cta { display: none; margin-top: 14px; }
+.summary-cta .btn { width: 100%; justify-content: center; }
 
 html[data-theme="dark"] .head-price {
   background: linear-gradient(120deg, rgba(184, 151, 90, 0.18), rgba(184, 151, 90, 0.05));
