@@ -1410,3 +1410,63 @@ html[data-theme="dark"] .head-price {
 }
 html[data-theme="dark"] .head-price span { color: #c9c1d8; }
 html[data-theme="dark"] .head-price strong { color: #e7cfa0; }
+
+/* ===== سربرگ استودیو داخل کادر؛ برچسب عرض/طول دقیقاً بالای فیلد خودش ===== */
+@media (min-width: 761px) {
+  .builder > section.panel > .head {
+    box-sizing: border-box;
+    padding-inline: 14px;
+    background: var(--cara-surface, #fff);
+    border: 1px solid var(--line, #ddd6e6);
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(34, 26, 44, .06);
+  }
+}
+@media (max-width: 760px) {
+  .builder > section.panel > .head {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--cara-surface, #fff);
+    border: 1px solid var(--line, #ddd6e6);
+    border-radius: 16px;
+  }
+  .builder > section.panel > .head > div:first-child {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .builder > section.panel > .head .page-title {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.35;
+  }
+  .builder > section.panel > .head .dims {
+    width: 100%;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .builder > section.panel > .head .dims label {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--cara-muted, #6c6478);
+  }
+  .builder > section.panel > .head .dims label > span {
+    display: block;
+    text-align: center;
+  }
+  .builder > section.panel > .head .dims input {
+    width: 72px;
+    height: 44px;
+  }
+}

@@ -112,6 +112,7 @@ jobs:
             mirror -R --only-newer --parallel=4 --verbose=1 dist/site/img/works-thumbs \"${FTP_DIR:-public_html}/img/works-thumbs\";
             mirror -R --only-newer --parallel=4 --verbose=1 dist/site/img/works-view \"${FTP_DIR:-public_html}/img/works-view\";
             mirror -R --only-newer --parallel=4 --verbose=1 dist/site/img/works-cutouts \"${FTP_DIR:-public_html}/img/works-cutouts\";
+            mirror -R --only-newer --parallel=4 --verbose=1 dist/site/img/beads \"${FTP_DIR:-public_html}/img/beads\";
             bye
           "
 
@@ -123,6 +124,11 @@ jobs:
             "https://caraw.ir/img/works-thumbs/%D9%85%D8%A7%D8%B1%DB%8C%D9%88-480.webp" \
             "https://caraw.ir/img/works-view/%D9%85%D8%A7%D8%B1%DB%8C%D9%88.webp" \
             "https://caraw.ir/img/works-cutouts/%D8%AF%D9%88%20%DA%AF%D8%B1%D8%A8%D9%87.jpg" \
+            "https://caraw.ir/img/beads/DB0659.jpg" \
+            "https://caraw.ir/img/beads/DB2037.jpg" \
+            "https://caraw.ir/img/beads/DB2133.jpg" \
+            "https://caraw.ir/img/beads/DB2404.jpg" \
+            "https://caraw.ir/img/beads/DB0281.jpg" \
             "https://caraw.ir/media/cara-weaving.MP4" \
             "https://caraw.ir/media/cara-weaving-backstage-portrait.mp4" \
             "https://caraw.ir/img/cara-weaving-loom-poster-540.webp" \
