@@ -1,4 +1,4 @@
-const CACHE_NAME = "cara-pwa-v53";
+const CACHE_NAME = "cara-pwa-v55";
 const CORE_ASSETS = [
   "/",
   "/gallery.html",
@@ -66,25 +66,18 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
-      const cached = await cache.match(request);
-      if (!cached) {
-        try {
-          const response = await fetch(request);
-          if (response && response.ok) cache.put(request, response.clone());
-          return response;
-        } catch {
-          return (await cache.match("/")) || (await cache.match("/offline.html"));
-        }
-      }
-      /* Serve the cached page immediately and refresh it in the background.
-         Waiting even four seconds for the network made every navigation feel
-         broken on slow mobile connections. */
-      const refresh = fetch(request).then((response) => {
+      try {
+        /* Network first so a deploy shows up on the next visit. Fall back to
+           the cached page after 2.5s on slow connections. */
+        const response = await Promise.race([
+          fetch(request),
+          new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 2500)),
+        ]);
         if (response && response.ok) cache.put(request, response.clone());
         return response;
-      }).catch(() => null);
-      event.waitUntil(refresh);
-      return cached;
+      } catch {
+        return (await cache.match(request)) || (await cache.match("/")) || (await cache.match("/offline.html"));
+      }
     })());
     return;
   }
