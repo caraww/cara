@@ -1470,3 +1470,25 @@ html[data-theme="dark"] .head-price strong { color: #e7cfa0; }
     height: 44px;
   }
 }
+
+/* ===== فیلدهای عرض/طول: برچسب و ورودی داخل یک کادر واحد ===== */
+.builder .dims label {
+  padding: 2px 8px 3px;
+  background: var(--cara-surface, #fff);
+  border: 1px solid var(--line, #ddd6e6);
+  border-radius: 14px;
+  box-shadow: 0 1px 0 rgba(34, 26, 44, .03);
+}
+.builder .dims label:focus-within {
+  border-color: #b8975a;
+  box-shadow: 0 0 0 3px rgba(184, 151, 90, .18);
+}
+.builder .dims label input {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.builder .dims label input:focus { outline: none; box-shadow: none; }
+
+/* آیکن دستیار روی استودیو کنار ابزارها می‌افتاد؛ در استودیو پنهان است. */
+body.builder-page #cara-ai { display: none !important; }

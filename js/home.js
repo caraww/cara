@@ -95,7 +95,7 @@ try {
       <path d="M22 45c1 5 5 8 10 10" stroke="rgba(255,255,255,.55)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
       /* js/beads.js (با tools/build-beads.js ساخته می‌شه) می‌گه کدوم عکس‌ها واقعاً هستن؛ بدون اون همون امتحان پسوندها انجام می‌شه */
       const BF = CARA.beadFiles;
-      const BEAD_VER = "?v=20261210-beads5";
+      const BEAD_VER = "?v=20261210-beads6";
       const bead = (p, i) =>
         !BF
           ? `<img src="img/beads/${p.code}.${EXTS[0]}${BEAD_VER}" data-e="0" alt="${p.name}" loading="lazy">`
