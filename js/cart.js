@@ -156,7 +156,14 @@
 
   async function load() {
     try { const cart = await api("/api/cart"); render(cart); message(cart.items.length ? "" : addError); }
-    catch (error) { message(error.message); }
+    catch (error) {
+      $("cartEmpty").hidden = true;
+      message(error.message);
+      const retry = document.createElement("button");
+      retry.type = "button"; retry.className = "btn"; retry.textContent = "تلاش دوباره";
+      retry.addEventListener("click", () => { message("دارم سبدت رو میارم…"); load(); });
+      $("cartMessage").append(" ", retry);
+    }
   }
 
   async function changeQuantity(id, quantity) {

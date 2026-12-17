@@ -20,5 +20,8 @@
     if (event.target.closest(".cookie-bar__accept, .cookie-bar__close")) close();
   });
   document.addEventListener("keydown", onKey);
-  document.body.appendChild(bar);
+  // در استودیو بنر داخل جریان صفحه می‌آید تا روی بوم و ابزارها نیفتد.
+  const main = document.body.classList.contains("builder-page") && document.querySelector("main");
+  if (main) { bar.classList.add("cookie-bar--inline"); main.before(bar); }
+  else document.body.appendChild(bar);
 })();

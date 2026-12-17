@@ -1385,3 +1385,12 @@ html[data-theme="dark"] body :is(.btn.dark, .btn.accent, .btn.plum)[aria-disable
     line-height: 1.7;
   }
 }
+
+/* بنر کوکی: روی دسکتاپ کارت کوچک گوشه؛ در استودیو داخل صفحه. */
+@media (min-width: 641px) {
+  html body .cookie-bar { left: auto; right: 16px; margin: 0; width: min(360px, calc(100% - 32px)); transform: none; }
+}
+html body.builder-page .cookie-bar.cookie-bar--inline {
+  position: static; width: auto; transform: none; margin: calc(var(--hdr, 72px) + 8px) 10px 8px;
+}
+html body.builder-page .cookie-bar--inline + main { padding-top: 0; }

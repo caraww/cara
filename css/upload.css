@@ -546,6 +546,8 @@
     box-shadow: 0 8px 18px rgba(27, 18, 38, 0.12);
   }
   .ws-sticky .preview canvas { max-height: calc(40svh - 60px); }
+  /* تا وقتی عکسی انتخاب نشده، پیش‌نمایش نچسبد و فیلدها را نپوشاند. */
+  .ws-sticky:has(canvas#out[hidden]) { position: static; order: 0; }
 }
 
 
