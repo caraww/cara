@@ -1520,3 +1520,23 @@ html[data-theme="dark"] .wk-count {
     clip-path: none !important;
   }
 }
+
+/* کارت‌های گالری: عکس کمی بزرگ‌تر و قاب جمع‌وجورتر، بدون بریدن طرح. */
+html body main.wrap #wkGrid > .wk-card > img {
+  aspect-ratio: 4 / 4.5 !important;
+  padding: 8px 5px 4px !important;
+}
+@media (max-width: 560px) {
+  html body main.wrap #wkGrid > .wk-card > img {
+    aspect-ratio: 4 / 4.4 !important;
+    padding: 6px 4px 3px !important;
+  }
+}
+html body main.wrap #wkGrid > .wk-card > img {
+  transform: scale(1.05) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html body main.wrap #wkGrid > .wk-card:hover > img {
+    transform: scale(1.09) !important;
+  }
+}
